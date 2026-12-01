@@ -177,6 +177,12 @@ SH.melee = (t, lt) => {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   abTitle('CHARGE !', '#FFD93B', 330, 560, 120, lt, 0.05, 0.95);
 };
+function bladeContact(B, C) { // point le plus proche entre les deux lames
+  let best = [1e9, [540, 900]];
+  for (let i = 2; i <= 20; i++) { const a = bladePoint(B, 0.8, false, i / 20 * 1.02);
+    for (let j = 2; j <= 20; j++) { const c = bladePoint(C, 0.82, true, j / 20 * 1.02), d = Math.hypot(a[0] - c[0], a[1] - c[1]); if (d < best[0]) best = [d, [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]]; } }
+  return best[1];
+}
 function duelShot(t, lt, bobK, capK, cam, clashes, opts = {}) {
   // positions du moment (pour la caméra et les étincelles)
   const b = interpTrack(bobK, lt), c = interpTrack(capK, lt);
@@ -187,9 +193,10 @@ function duelShot(t, lt, bobK, capK, cam, clashes, opts = {}) {
   duelBg(t);
   if (opts.melee !== false) bgMelee(t, 0.5);
   if (opts.jitter) { const j = Math.sin(lt * 70) * 5; bobK = bobK.map(k => k.hx !== undefined && k.t < opts.jitter ? { ...k, hx: k.hx + j } : k); capK = capK.map(k => k.hx !== undefined && k.t < opts.jitter ? { ...k, hx: k.hx - j } : k); }
-  const B = fencerWithTrail(t, 'bob', bobK, lt), C = fencerWithTrail(t, 'cap', capK, lt);
-  clashes.forEach(f => { if (lt >= f && lt < f + 0.3) { const p1 = bladePoint(interpTrack(bobK, f), 0.8, false, 0.7), p2 = bladePoint(interpTrack(capK, f), 0.82, true, 0.7); abSpark((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, lt, f, 1.3); } });
-  if (opts.grind && lt < opts.grind) { const p1 = bladePoint(B, 0.8, false, 0.55), p2 = bladePoint(C, 0.82, true, 0.55); const k = (lt * 30) % 1; abSpark((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, k, 0, 0.7); }
+  const { B, C } = drawDuelPair(t, bobK, capK, lt);
+  // étincelles au point de contact réel des deux lames
+  clashes.forEach(f => { if (lt >= f && lt < f + 0.3) { const S = duelStates(bobK, capK, f), q = bladeContact(S.B, S.C); abSpark(q[0], q[1], lt, f, 1.3); } });
+  if (opts.grind && lt < opts.grind) { const q = bladeContact(B, C); abSpark(q[0], q[1], (lt * 30) % 1, 0, 0.7); }
   return { B, C };
 }
 SH.duel1 = (t, lt) => {
@@ -293,6 +300,7 @@ SH.fin = (t, lt) => {
 };
 
 function abFrame(t) {
+  initDuel();
   let i = SHOTS.length - 1; while (i > 0 && t < SHOTS[i][1]) i--;
   const [name, a] = SHOTS[i];
   ctx.save(); SH[name](t, t - a); ctx.restore();

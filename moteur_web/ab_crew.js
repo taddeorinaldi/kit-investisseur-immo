@@ -50,7 +50,7 @@ function drawPirate(t, x, y, s, o = {}) {
 // un pirate contre un matelot corsaire, en arrière-plan
 function drawMeleePair(t, x, y, s, v, ph = 0) {
   drawPirate(t, x - 80 * s, y, s, { v, act: 'fight', phase: ph });
-  drawSailor(t, x + 90 * s, y + 10 * s, s * 0.85, { fight: true, flip: true, phase: ph + 3.1 });
+  drawSailor(t, x + 90 * s, y + 10 * s, s * 0.85, { fight: true, flip: true, phase: ph });   // même tempo, en miroir : les épées se rencontrent au milieu
   const k = Math.sin(t * 9 + ph); if (k > 0.97) abSpark(x + 10 * s, y + 10 * s, t, t - 0.05, 0.5);
 }
 
@@ -120,76 +120,175 @@ function drawFencer(t, who, st, ghosts) {
   }
   ctx.restore();
 }
-function fencerWithTrail(t, who, keys, lt) {
-  const st = interpTrack(keys, lt);
-  const g = [1, 2, 3, 4].map(k => interpTrack(keys, lt - k * 0.022));
-  const moving = Math.abs(g[1].sw - st.sw) > 0.12 || Math.hypot(g[1].aR[2] - st.aR[2], g[1].aR[3] - st.aR[3]) > 30;
-  drawFencer(t, who, st, moving ? g : []);
-  return st;
+function drawDuelPair(t, bobK, capK, lt) {
+  const now = duelStates(bobK, capK, lt), gh = [1, 2, 3, 4].map(k => duelStates(bobK, capK, lt - k * 0.022));
+  const mov = (a, b) => Math.abs(a.sw - b.sw) > 0.12 || Math.hypot(a.aR[2] - b.aR[2], a.aR[3] - b.aR[3]) > 30;
+  drawFencer(t, 'bob', now.B, mov(now.B, gh[1].B) ? gh.map(g => g.B) : []);
+  drawFencer(t, 'cap', now.C, mov(now.C, gh[1].C) ? gh.map(g => g.C) : []);
+  return now;
 }
 
 // ---------- chorégraphie du duel (temps local du plan) ----------
+// Une clé peut contenir aim: [fracAdverse, monFrac] : l'angle de la lame est alors CALCULÉ pour que le point
+// « monFrac » de ma lame touche le point « fracAdverse » de la lame adverse (contact lame contre lame).
 const GUARD = [150, 40, 250, 30], BAL = [-150, 60, -210, -40];
 const FLOOR = 1520;
+const PARRY_HI = [120, -60, 200, -150];
 const BOB_KEYS = [
-  // 1) avance, parade haute, riposte en fente
-  { t: 0.00, hx: 250, hy: 1335, lean: 0.06, fF: [370, FLOOR], fB: [150, FLOOR], aR: GUARD, aL: BAL, sw: -0.35, mood: 'angry' },
-  { t: 0.35, hx: 320, fF: [450, FLOOR], fB: [220, FLOOR] },
-  { t: 0.52, aR: [120, -70, 190, -170], sw: -1.45, lean: -0.04 },
-  { t: 0.66, hx: 300, lean: -0.12 },
-  { t: 0.92, hx: 430, hy: 1380, lean: 0.28, fF: [610, FLOOR], fB: [250, FLOOR], aR: [190, 0, 335, -15], sw: -0.06 },
-  { t: 1.30, hx: 360, hy: 1340, lean: 0.05, fF: [480, FLOOR], fB: [240, FLOOR], aR: GUARD, sw: -0.4 },
+  { t: 0.00, hx: 200, hy: 1335, lean: 0.06, fF: [320, FLOOR], fB: [100, FLOOR], aR: GUARD, aL: BAL, sw: -0.55, mood: 'angry' },
+  { t: 0.30, hx: 250, fF: [370, FLOOR], fB: [150, FLOOR] },
+  { t: 0.50, aR: PARRY_HI, sw: -1.2, lean: -0.04 },
+  { t: 0.62, lean: -0.08 },
+  { t: 0.72, hx: 235, lean: -0.1 },
+  { t: 0.92, hx: 310, hy: 1375, lean: 0.24, fF: [470, FLOOR], fB: [170, FLOOR], aR: [190, 0, 320, -20], sw: -0.18 },
+  { t: 1.02, sw: -0.18 },
+  { t: 1.30, hx: 250, hy: 1338, lean: 0.05, fF: [370, FLOOR], fB: [150, FLOOR], aR: GUARD, sw: -0.55 },
 ];
 const CAP_KEYS = [
-  { t: 0.00, hx: 830, hy: 1335, lean: 0.06, fF: [710, FLOOR], fB: [940, FLOOR], aR: GUARD, aL: BAL, sw: -0.35, mood: 'angry' },
-  { t: 0.30, hx: 770, fF: [650, FLOOR], fB: [880, FLOOR] },
-  { t: 0.58, hx: 650, hy: 1378, lean: 0.3, fF: [500, FLOOR], aR: [190, 0, 330, -12], sw: 0.04 },
-  { t: 0.78, hx: 760, hy: 1338, lean: 0.04, fF: [650, FLOOR], fB: [880, FLOOR], aR: GUARD, sw: -0.4 },
-  { t: 0.96, aR: [120, -70, 190, -170], sw: -1.45, lean: -0.08 },
-  { t: 1.30, hx: 800, aR: GUARD, sw: -0.4, lean: 0.04, fF: [690, FLOOR], fB: [910, FLOOR] },
+  { t: 0.00, hx: 860, hy: 1335, lean: 0.06, fF: [740, FLOOR], fB: [970, FLOOR], aR: GUARD, aL: BAL, sw: -0.55, mood: 'angry' },
+  { t: 0.30, hx: 820, fF: [700, FLOOR], fB: [930, FLOOR] },
+  { t: 0.58, hx: 740, hy: 1375, lean: 0.24, fF: [590, FLOOR], aR: [190, 0, 320, -20], sw: -0.18 },
+  { t: 0.62, sw: -0.18 },
+  { t: 0.80, hx: 820, hy: 1338, lean: 0.04, fF: [700, FLOOR], fB: [930, FLOOR], aR: GUARD, sw: -0.55 },
+  { t: 0.94, aR: PARRY_HI, sw: -1.2, lean: -0.06 },
+  { t: 1.02, lean: -0.08 },
+  { t: 1.30, hx: 850, aR: GUARD, sw: -0.55, lean: 0.04, fF: [730, FLOOR], fB: [960, FLOOR] },
 ];
-// 2) corps-à-corps, lames croisées (plan serré)
+// 2) corps-à-corps : lames croisées près des gardes, au-dessus des têtes
 const BIND_BOB = [
-  { t: 0.00, hx: 385, hy: 1345, lean: 0.18, fF: [510, FLOOR], fB: [270, FLOOR], aR: [150, -110, 230, -250], aL: [-120, 20, -60, 100], sw: -0.95, mood: 'angry', m: 0.6 },
-  { t: 0.55, hx: 398, lean: 0.22 },
-  { t: 0.62, hx: 350, lean: -0.18, fF: [450, FLOOR], fB: [230, FLOOR], aR: [130, -40, 220, -60], sw: -0.6, mood: 'shock', m: 0 },
-  { t: 0.90, hx: 370, lean: 0.05 },
+  { t: 0.00, hx: 360, hy: 1345, lean: 0.12, fF: [480, FLOOR], fB: [250, FLOOR], aR: [150, -120, 215, -270], aL: [-120, 20, -60, 100], sw: -1.05, mood: 'angry', m: 0.6 },
+  { t: 0.55, hx: 372, lean: 0.16 },
+  { t: 0.62, hx: 330, lean: -0.16, fF: [430, FLOOR], fB: [210, FLOOR], aR: [140, -60, 220, -110], sw: -0.9, mood: 'shock', m: 0 },
+  { t: 0.90, hx: 340, lean: 0.04 },
 ];
 const BIND_CAP = [
-  { t: 0.00, hx: 715, hy: 1345, lean: 0.18, fF: [590, FLOOR], fB: [830, FLOOR], aR: [150, -110, 230, -250], aL: [-120, 20, -60, 100], sw: -0.95, mood: 'angry', m: 0.6 },
-  { t: 0.55, hx: 703, lean: 0.26 },
-  { t: 0.62, hx: 640, lean: 0.34, fF: [520, FLOOR], aR: [170, -40, 300, -40], sw: -0.3 },
-  { t: 0.90, hx: 670, lean: 0.1 },
+  { t: 0.00, hx: 740, hy: 1345, lean: 0.12, fF: [620, FLOOR], fB: [850, FLOOR], aR: [150, -120, 215, -270], aL: [-120, 20, -60, 100], mood: 'angry', m: 0.6 },
+  { t: 0.55, hx: 728, lean: 0.16 },
+  { t: 0.62, hx: 700, lean: 0.24, fF: [590, FLOOR], aR: [160, -100, 240, -170], sw: -0.9 },
+  { t: 0.90, hx: 720, lean: 0.08 },
 ];
-// 3) coup de taille du capitaine, Bob se baisse et contre-attaque
+// 3) coup de taille du capitaine au-dessus de Bob baissé, puis contre-attaque parée
 const DUCK_BOB = [
-  { t: 0.00, hx: 380, hy: 1338, lean: 0.06, fF: [500, FLOOR], fB: [260, FLOOR], aR: GUARD, aL: BAL, sw: -0.4, mood: 'angry' },
-  { t: 0.20, hy: 1450, lean: 0.42, fF: [540, FLOOR], fB: [230, FLOOR], aR: [150, 80, 210, 140], sw: 0.5, mood: 'shock' },
-  { t: 0.42, hy: 1450 },
-  { t: 0.58, hy: 1290, lean: 0.12, aR: [160, -130, 215, -290], sw: -1.55, mood: 'angry', m: 0.7 },
-  { t: 0.85, hy: 1338, aR: GUARD, sw: -0.4, m: 0 },
+  { t: 0.00, hx: 260, hy: 1338, lean: 0.06, fF: [380, FLOOR], fB: [150, FLOOR], aR: GUARD, aL: BAL, sw: -0.55, mood: 'angry' },
+  { t: 0.20, hy: 1455, lean: 0.38, fF: [410, FLOOR], fB: [130, FLOOR], aR: [130, 80, 170, 150], sw: 1.2, mood: 'shock' },
+  { t: 0.44, hy: 1455 },
+  { t: 0.60, hy: 1300, lean: 0.1, aR: [160, -130, 220, -260], sw: -1.0, mood: 'angry', m: 0.7 },
+  { t: 0.90, hy: 1338, aR: GUARD, sw: -0.55, m: 0 },
 ];
 const DUCK_CAP = [
-  { t: 0.00, hx: 780, hy: 1338, lean: 0.06, fF: [670, FLOOR], fB: [900, FLOOR], aR: GUARD, aL: BAL, sw: -0.4, mood: 'angry' },
-  { t: 0.16, aR: [40, -150, -60, -220], sw: -2.7, lean: -0.15, m: 0.6 },
-  { t: 0.36, aR: [190, -60, 330, -130], sw: 0.15, lean: 0.2, hx: 740, fF: [610, FLOOR] },
-  { t: 0.58, hx: 860, hy: 1290, lean: -0.25, fF: [760, FLOOR], fB: [980, FLOOR], aR: [140, 0, 220, 60], sw: 0.3, mood: 'shock', m: 0 },
-  { t: 0.80, hy: 1338, lean: 0.0, aR: GUARD, sw: -0.4 },
+  { t: 0.00, hx: 820, hy: 1338, lean: 0.06, fF: [700, FLOOR], fB: [930, FLOOR], aR: GUARD, aL: BAL, sw: -0.55, mood: 'angry' },
+  { t: 0.16, aR: [40, -150, -60, -220], sw: -2.8, lean: -0.15, m: 0.6 },
+  { t: 0.36, aR: [190, -110, 320, -200], sw: 0.0, lean: 0.12, hx: 790, fF: [670, FLOOR] },
+  { t: 0.50, aR: [170, -40, 260, 40], sw: 0.9 },
+  { t: 0.64, hx: 790, hy: 1300, lean: -0.2, fF: [690, FLOOR], fB: [910, FLOOR], aR: PARRY_HI, sw: -1.3, mood: 'shock', m: 0 },
+  { t: 0.90, hy: 1338, lean: 0.0, aR: GUARD, sw: -0.55 },
 ];
-// 5) coup final de haut en bas, lier la lame et désarmer
+// 5) coup final de haut en bas bloqué lame contre lame, liement, désarmement
 const FIN_BOB = [
-  { t: 0.00, hx: 380, hy: 1338, lean: 0.05, fF: [500, FLOOR], fB: [260, FLOOR], aR: GUARD, aL: BAL, sw: -0.4, mood: 'angry' },
+  { t: 0.00, hx: 240, hy: 1338, lean: 0.05, fF: [360, FLOOR], fB: [130, FLOOR], aR: GUARD, aL: BAL, sw: -0.55, mood: 'angry' },
   { t: 0.18, aR: [90, -170, 30, -310], sw: -2.3, lean: -0.12, m: 0.8 },
-  { t: 0.42, hx: 470, hy: 1365, lean: 0.26, fF: [600, FLOOR], fB: [300, FLOOR], aR: [190, -50, 300, -80], sw: -0.3, m: 0 },
-  { t: 0.62, aR: [180, -80, 290, -120], sw: -0.45 },
-  { t: 0.84, aR: [150, -150, 230, -300], sw: -1.75, lean: 0.1, mood: 'mis' },
-  { t: 1.20, hx: 440, hy: 1340, aR: [160, -40, 260, -60], sw: -0.3 },
+  { t: 0.42, hx: 330, hy: 1365, lean: 0.22, fF: [470, FLOOR], fB: [190, FLOOR], aR: [190, -80, 300, -150], sw: -0.35, m: 0 },
+  { t: 0.62, aR: [180, -100, 290, -170], sw: -0.6 },
+  { t: 0.84, aR: [150, -160, 230, -300], sw: -1.6, lean: 0.08, mood: 'mis' },
+  { t: 1.20, hx: 300, hy: 1340, aR: [160, -40, 260, -60], sw: -0.3 },
 ];
 const FIN_CAP = [
-  { t: 0.00, hx: 780, hy: 1338, lean: 0.05, fF: [670, FLOOR], fB: [900, FLOOR], aR: GUARD, aL: BAL, sw: -0.4, mood: 'angry', armed: true },
-  { t: 0.30, aR: [140, -150, 200, -250], sw: -0.15, lean: -0.05 },
-  { t: 0.46, hy: 1360, lean: -0.12 },
-  { t: 0.62, aR: [150, -140, 210, -240], sw: -0.6 },
+  { t: 0.00, hx: 840, hy: 1338, lean: 0.05, fF: [720, FLOOR], fB: [950, FLOOR], aR: GUARD, aL: BAL, sw: -0.55, mood: 'angry', armed: true },
+  { t: 0.30, aR: [140, -150, 210, -260], sw: -0.25, lean: -0.05 },
+  { t: 0.42, hy: 1360, lean: -0.1 },
   { t: 0.84, aR: [140, -170, 190, -310], sw: -1.6, armed: false, mood: 'shock' },
-  { t: 1.20, hx: 820, aR: [140, -60, 180, -200], aL: [-140, -60, -180, -200], lean: -0.1 },
+  { t: 1.20, hx: 880, aR: [140, -60, 180, -200], aL: [-140, -60, -180, -200], lean: -0.1 },
 ];
+// calcule les angles « aim » : la lame passe par le point visé de la lame adverse
+function toLocal(st, s, flip, P) { // point monde -> repère du personnage
+  const u = (flip ? -1 : 1) * (P[0] - st.hx), v = P[1] - st.hy, c = Math.cos(st.lean), sn = Math.sin(st.lean);
+  return [(u * c + v * sn) / s, (-u * sn + v * c) / s + 330];
+}
+function resolveAims(defK, attK, defWho) {
+  const sD = defWho === 'bob' ? 0.8 : 0.82, fD = defWho !== 'bob', sA = defWho === 'bob' ? 0.82 : 0.8, fA = !fD;
+  defK.forEach(k => {
+    if (!k.aim) return;
+    const attWho = defWho === 'bob' ? 'cap' : 'bob';
+    const attSt = clearBlade(interpTrack(attK, k.t), attWho, interpTrack(defK, k.t), defWho);
+    const target = bladePoint(attSt, sA, fA, k.aim[0]);
+    const st = interpTrack(defK.map(x => x === k ? { ...x, sw: 0 } : x), k.t);
+    let hand = fencerMap(st, sD, fD, [st.aR[2], st.aR[3]]);
+    let dx = target[0] - hand[0], dy = target[1] - hand[1], d = Math.hypot(dx, dy);
+    const reach = 200 * sD * k.aim[1];
+    // la main se place pour que le point « monFrac » de la lame tombe pile sur la cible
+    const nh = [target[0] - dx / d * reach, target[1] - dy / d * reach];
+    let hl = toLocal(st, sD, fD, nh);
+    const sh = [58, -22], arm = Math.hypot(hl[0] - sh[0], hl[1] - sh[1]), maxArm = 300;
+    if (arm > maxArm) hl = [sh[0] + (hl[0] - sh[0]) / arm * maxArm, sh[1] + (hl[1] - sh[1]) / arm * maxArm];
+    const el = [(sh[0] + hl[0]) / 2 + 25, (sh[1] + hl[1]) / 2 + 45];
+    k.aR = [el[0], el[1], hl[0], hl[1]];
+    hand = fencerMap({ ...st, aR: k.aR }, sD, fD, hl);
+    dx = target[0] - hand[0]; dy = target[1] - hand[1];
+    const lx = (fD ? -1 : 1) * dx, c = Math.cos(st.lean), sn = Math.sin(st.lean);
+    k.sw = Math.atan2(-lx * sn + dy * c, lx * c + dy * sn);
+  });
+}
+// ---------- sécurité : une lame ne traverse jamais le corps adverse ----------
+function inPolyPt(pt, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) c = !c; } return c; }
+function fencerBody(st, who) {
+  const bob = who === 'bob', s = bob ? 0.8 : 0.82, f = !bob;
+  return { coat: (bob ? [[-70, -50], [70, -50], [128, 365], [-128, 365]] : [[-66, -48], [66, -48], [112, 345], [-112, 345]]).map(q => fencerMap(st, s, f, q)),
+    head: fencerMap(st, s, f, bob ? [0, -160] : [0, -150]), hr: (bob ? 130 : 115) * s,
+    legs: [st.fF, st.fB] };
+}
+function bladeHits(st, who, opp, oppWho) {
+  if (st.armed === false) return false;
+  const s = who === 'bob' ? 0.8 : 0.82, f = who !== 'bob', B = fencerBody(opp, oppWho);
+  for (let k = 2; k <= 10; k++) { const q = bladePoint(st, s, f, k / 10 * 1.02); if (inPolyPt(q, B.coat) || Math.hypot(q[0] - B.head[0], q[1] - B.head[1]) < B.hr) return true; }
+  return false;
+}
+function clearBlade(st, who, opp, oppWho) {
+  let n = 0; const o = { ...st };
+  while (bladeHits(o, who, opp, oppWho) && n < 40) { o.sw -= 0.05; n++; }      // la lame est déviée vers le haut
+  return o;
+}
+function duelStates(bobK, capK, lt) {
+  let B = interpTrack(bobK, lt), C = interpTrack(capK, lt);
+  B = clearBlade(B, 'bob', C, 'cap'); C = clearBlade(C, 'cap', B, 'bob');
+  return { B, C };
+}
+// ---------- contacts lame contre lame ----------
+// c = point de contact (monde) ; bob / cap = [angle de la lame dans le monde, fraction de la lame qui touche]
+// La main et l'angle de chaque épée sont calculés pour que les deux lames passent exactement par c.
+function applyContacts(bobK, capK, contacts) {
+  const setFor = (keys, who, t, c, ang, frac, hold) => {
+    const s = who === 'bob' ? 0.8 : 0.82, flip = who !== 'bob';
+    const st = interpTrack(keys, t), L = 200 * s * frac;
+    const hand = [c[0] - Math.cos(ang) * L, c[1] - Math.sin(ang) * L];
+    const hl = toLocal(st, s, flip, hand), sh = [58, -22];
+    const el = [(sh[0] + hl[0]) / 2 + 20, (sh[1] + hl[1]) / 2 + 45];
+    const u = flip ? -Math.cos(ang) : Math.cos(ang), v = Math.sin(ang), co = Math.cos(st.lean), sn = Math.sin(st.lean);
+    const sw = Math.atan2(-u * sn + v * co, u * co + v * sn);
+    const key = { t, aR: [el[0], el[1], hl[0], hl[1]], sw };
+    const arm = Math.hypot(hl[0] - sh[0], hl[1] - sh[1]);
+    if (arm > 330) console.warn('bras trop tendu', who, t, Math.round(arm));
+    [key, { ...key, t: t + hold }].forEach(k => { const i = keys.findIndex(x => Math.abs(x.t - k.t) < 1e-6); if (i >= 0) Object.assign(keys[i], k); else keys.push(k); });
+    keys.sort((a, b) => a.t - b.t);
+  };
+  contacts.forEach(k => { setFor(bobK, 'bob', k.t, k.c, k.bob[0], k.bob[1], k.hold || 0.08); setFor(capK, 'cap', k.t, k.c, k.cap[0], k.cap[1], k.hold || 0.08); });
+}
+let duelReady = false;
+function initDuel() { // appelé quand le moteur est chargé (interpTrack a besoin de ease())
+  if (duelReady) return; duelReady = true;
+  const PI = Math.PI;
+applyContacts(BOB_KEYS, CAP_KEYS, [
+  { t: 0.62, c: [470, 1085], cap: [PI - 0.12, 0.75], bob: [-1.15, 0.45] },      // estoc du capitaine, parade haute de Bob
+  { t: 1.02, c: [590, 1085], bob: [0.12, 0.75], cap: [PI + 1.15, 0.45] },       // riposte de Bob, parade du capitaine
+]);
+applyContacts(BIND_BOB, BIND_CAP, [
+  { t: 0.00, c: [550, 885], bob: [-1.0, 0.32], cap: [PI + 1.0, 0.32], hold: 0.3 },   // lames croisées au-dessus des têtes
+  { t: 0.30, c: [545, 880], bob: [-1.05, 0.3], cap: [PI + 0.95, 0.34], hold: 0.25 },
+]);
+applyContacts(DUCK_BOB, DUCK_CAP, [
+  { t: 0.68, c: [520, 1000], bob: [-1.25, 0.65], cap: [PI + 0.25, 0.5] },       // coup remontant de Bob, bloqué à l'horizontale
+]);
+applyContacts(FIN_BOB, FIN_CAP, [
+  { t: 0.42, c: [585, 930], bob: [0.55, 0.7], cap: [PI + 0.1, 0.5], hold: 0.1 },    // coup de haut en bas bloqué
+  { t: 0.62, c: [590, 950], bob: [0.35, 0.62], cap: [PI + 0.3, 0.5], hold: 0.1 },   // liement avant le désarmement
+]);
+}
