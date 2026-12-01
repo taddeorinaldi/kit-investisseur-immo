@@ -46,14 +46,50 @@ def flutter(d=0.6):
 def rope(d=1.6):
     n=int(d*SR); t=np.arange(n)/SR; x=lp(rng.standard_normal(n),1200)
     am=0.4+0.6*(np.sin(2*np.pi*6*t)>0.3); return x*am*np.minimum(1,t/0.05)*np.minimum(1,(d-t)/0.1)*2.5
+def boom():
+    n=int(1.3*SR); t=np.arange(n)/SR; ph=2*np.pi*np.cumsum(np.linspace(90,38,n))/SR
+    return np.sin(ph)*np.exp(-t/0.35)*1.2 + lp(rng.standard_normal(n),900)*np.exp(-t/0.25)*5 + (rng.standard_normal(n))*np.exp(-t/0.015)*0.8
+def clang():
+    n=int(0.7*SR); t=np.arange(n)/SR
+    y=sum(a*np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,a,d in [(1870,.5,.35),(2650,.35,.25),(3920,.25,.18),(5210,.15,.1)])
+    return (y+rng.standard_normal(n)*np.exp(-t/0.006)*0.6)*np.minimum(1,t/0.001)
+def squawk():
+    n=int(0.4*SR); t=np.arange(n)/SR; f=1300+900*np.sin(2*np.pi*3*t)+300*np.sin(2*np.pi*55*t)
+    y=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*0.5; return lp(y,4000)*np.sin(np.linspace(0,np.pi,n))**0.5*1.4
+def cheer(d=1.8):
+    n=int(d*SR); t=np.arange(n)/SR; x=lp(rng.standard_normal(n),2200)-lp(rng.standard_normal(n),400)
+    am=0.6+0.4*np.abs(np.sin(2*np.pi*2.3*t)*np.sin(2*np.pi*3.7*t)); return x*am*np.minimum(1,t/0.15)*np.minimum(1,(d-t)/0.5)*3
+def sparkle():
+    out=np.zeros(int(1.0*SR))
+    for i,f in enumerate([1568,2093,2637,3136]):
+        n=int(0.5*SR); t=np.arange(n)/SR; i0=int(i*0.07*SR); out[i0:i0+n]+=np.sin(2*np.pi*f*t)*np.exp(-t/0.18)*0.5
+    return out
+def drums(spec):
+    d=spec['drums']; bpm=d['bpm']; beat=60/bpm; t0=d['from']; t1=d['to']; g=d['gain']
+    def kick():
+        n=int(0.3*SR); t=np.arange(n)/SR; return np.sin(2*np.pi*np.cumsum(np.linspace(120,45,n))/SR)*np.exp(-t/0.12)
+    def tom(f):
+        n=int(0.25*SR); t=np.arange(n)/SR; return np.sin(2*np.pi*np.cumsum(np.linspace(f*1.3,f,n))/SR)*np.exp(-t/0.1)*0.7
+    def snare():
+        n=int(0.2*SR); t=np.arange(n)/SR; return (rng.standard_normal(n)-lp(rng.standard_normal(n),900))*np.exp(-t/0.06)*0.5
+    k=0; t=t0
+    while t<t1:
+        step=k%8
+        if step in (0,3,4): add(kick(),t-OFF,g)
+        if step in (2,6): add(snare(),t-OFF,g*0.8)
+        if step==7: add(tom(150),t-OFF,g); add(tom(110),t+beat/2-OFF,g)
+        t+=beat/2; k+=1
 LIB={'whoosh':lambda:whoosh(),'pop':lambda:pop(),'poplow':lambda:pop(380,900,0.11),'scrape':lambda:scrape(0.65),
      'toss':lambda:whoosh(0.5,300,1800),'splash':lambda:splash(),'splashs':lambda:splash(0.6),'crack':crack,
      'thud':lambda:thud(90,0.35,0.3),'thudbig':lambda:thud(55,0.6,0.6),'swish':lambda:whoosh(0.25,1500,5000),
-     'ding':ding,'flutter':lambda:flutter(),'rope':lambda:rope()}
+     'ding':ding,'boom':boom,'clang':clang,'squawk':squawk,'cheer':lambda:cheer(),'sparkle':sparkle,'whiz':lambda:whoosh(0.35,2000,6000),'flutter':lambda:flutter(),'rope':lambda:rope()}
 sea=lp(rng.standard_normal(N),500); sea/=np.abs(sea).max()
 tt=np.arange(N)/SR; out+=sea*(0.6+0.4*np.sin(2*np.pi*tt/7.0))*0.05
 for kind,t,g in spec['events']: add(LIB[kind](),t,g)
+if 'drums' in spec: drums(spec)
 print('peak',float(np.abs(out).max()))
+pk=float(np.abs(out).max())
+if pk>0.95: out*=0.95/pk   # pas d'écrêtage : on baisse tout plutôt que de saturer
 out=np.clip(out,-1,1)
 with wave.open(sys.argv[1],'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype('<i2').tobytes())

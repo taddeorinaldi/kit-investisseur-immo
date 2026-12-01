@@ -65,6 +65,7 @@ function drawSea(t) {
 // flag drawing used on ships: 'pirate' | 'nl' | 'innocent' | 'red'
 function smallFlag(fx, fy, kind) {
   if (kind === 'pirate') { ctx.fillStyle = '#151515'; ctx.fillRect(fx, fy - 2, 34, 24); circle(fx + 17, fy + 8, 5, '#fff'); line(fx + 9, fy + 18, fx + 25, fy + 12, '#fff', 2.5); line(fx + 9, fy + 12, fx + 25, fy + 18, '#fff', 2.5); }
+  else if (kind === 'corsair') { ctx.fillStyle = '#f4f4f4'; ctx.fillRect(fx, fy - 2, 40, 27); ctx.strokeStyle = '#333'; ctx.lineWidth = 1.5; ctx.strokeRect(fx, fy - 2, 40, 27); ctx.save(); ctx.translate(fx + 20, fy + 11); ctx.scale(0.22, 0.22); anchorIcon(); ctx.restore(); }
   else if (kind === 'red') { ctx.fillStyle = '#c8202e'; ctx.fillRect(fx, fy - 2, 36, 25); }
   else if (kind === 'innocent') { ctx.fillStyle = '#fff'; ctx.fillRect(fx, fy - 2, 40, 27); ctx.fillStyle = '#2d6fd0'; ctx.fillRect(fx, fy + 3, 40, 5); ctx.fillRect(fx, fy + 15, 40, 5); ctx.strokeStyle = '#333'; ctx.lineWidth = 1.5; ctx.strokeRect(fx, fy - 2, 40, 27); }
   else { ctx.fillStyle = '#c8202e'; ctx.fillRect(fx, fy - 2, 40, 9); ctx.fillStyle = '#fff'; ctx.fillRect(fx, fy + 7, 40, 9); ctx.fillStyle = '#20449a'; ctx.fillRect(fx, fy + 16, 40, 9); ctx.strokeStyle = '#333'; ctx.lineWidth = 1.5; ctx.strokeRect(fx, fy - 2, 40, 27); }
@@ -136,7 +137,7 @@ function wavingFlag(fx, fy, fw, fh, t, kind) {
   for (let i = 0; i <= 10; i++) { const u = i / 10; ctx.lineTo(fx + fw * u, fy + wave(u)); }
   for (let i = 10; i >= 0; i--) { const u = i / 10; ctx.lineTo(fx + fw * u, fy + fh + wave(u)); }
   ctx.closePath();
-  const col = { fort: '#2453b8', jolly: '#151515', wynn: '#151515', red: '#c8202e', innocent: '#ffffff' }[kind];
+  const col = { fort: '#2453b8', jolly: '#151515', wynn: '#151515', red: '#c8202e', innocent: '#ffffff', corsair: '#f4f4f4' }[kind];
   fs(col, OUT, 3);
   const cx = fx + fw * 0.48, cy = fy + fh * 0.5 + wave(0.48) * 0.5, sc = fh / 135;
   ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc);
@@ -158,10 +159,19 @@ function wavingFlag(fx, fy, fw, fh, t, kind) {
       poly([[-18, -33], [18, -33], [3, 0], [18, 33], [-18, 33], [-3, 0]], '#f4f4f4');
       ctx.restore();
     }
+  } else if (kind === 'corsair') {
+    anchorIcon();
   } else if (kind === 'innocent') {
     ctx.fillStyle = '#2d6fd0'; ctx.fillRect(-fw / sc * 0.48, -38, fw / sc, 20); ctx.fillRect(-fw / sc * 0.48, 18, fw / sc, 20);
   }
   ctx.restore();
+}
+function anchorIcon() { // ancre bleue (drapeau corsaire imaginaire)
+  ctx.strokeStyle = '#2453b8'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(0, 40); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-24, -22); ctx.lineTo(24, -22); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 4, 38, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -52, 11, 0, Math.PI * 2); ctx.stroke();
 }
 function drawFlagPole(t, ts) {
   line(862, 600, 862, 1625, '#7a5128', 12);
@@ -288,16 +298,36 @@ function drawParrot(t) {
   ctx.restore();
 }
 function drawBob(t, ts) {
-  const m = clamp(mouthAt(t), 0, 1);
-  const pose = poseAt(ts), mood = moodAt(ts);
+  drawBobFigure(t, { x: 620, y: 1005 - (EP.bobHop ? EP.bobHop(ts) : 0), s: 1.1, pose: poseAt(ts), mood: moodAt(ts),
+    extra: pose => { if (EP.bobExtra) EP.bobExtra(ts, pose); } });
+}
+// tricorne seul (coordonnées locales de Bob) – réutilisable quand le chapeau s'envole
+function drawHatShape() {
+  ctx.beginPath(); ctx.moveTo(-158, -200); ctx.lineTo(-122, -305); ctx.quadraticCurveTo(-60, -278, 0, -292); ctx.quadraticCurveTo(60, -280, 128, -310); ctx.lineTo(160, -200); ctx.quadraticCurveTo(0, -178, -158, -200); ctx.closePath();
+  fs('#141414', '#d4a437', 7);
+  ellipse(0, -240, 25, 20, 0, '#ffffff'); circle(-9, -242, 5.5, '#141414'); circle(9, -242, 5.5, '#141414'); line(-6, -228, 6, -228, '#141414', 2.5);
+}
+// Bob complet, placé librement : o = { x, y, s, pose, mood, m, shape, flip, hat, legs: 'stand'|'run'|'swing', step, extra }
+function drawBobFigure(t, o) {
+  const m = clamp(o.m !== undefined ? o.m : mouthAt(t), 0, 1);
+  const pose = o.pose, mood = o.mood || 'normal';
   const laughing = pose.name === 'belly', shaking = pose.name === 'nervous';
-  const sway = Math.sin(t * 2.2) * 3 + m * 5 + (laughing ? Math.sin(t * 38) * 4 : 0) + (shaking ? Math.sin(t * 50) * 2 : 0);
+  const sway = (o.still ? 0 : Math.sin(t * 2.2) * 3) + m * 5 + (laughing ? Math.sin(t * 38) * 4 : 0) + (shaking ? Math.sin(t * 50) * 2 : 0);
   ctx.save();
-  ctx.translate(620, 1005 - (EP.bobHop ? EP.bobHop(ts) : 0)); ctx.scale(1.1, 1.1);
-  line(-38, 355, -40, 562, OUT, 11);
-  ellipse(-28, 568, 40, 14, 0, OUT);
-  poly([[26, 355], [58, 355], [51, 560], [35, 560]], '#a8743a', OUT, 5);
-  ellipse(43, 561, 10, 6, 0, '#7d5226', OUT, 3);
+  ctx.translate(o.x, o.y); if (o.rot) ctx.rotate(o.rot); ctx.scale(o.s * (o.flip ? -1 : 1), o.s);
+  const legs = o.legs || 'stand', st = o.step || 0;
+  if (legs === 'run') {
+    line(-30, 355, -30 - 70 * st, 545, OUT, 11); ellipse(-20 - 70 * st, 552, 40, 14, 0, OUT);
+    poly([[26, 355], [58, 355], [51 + 70 * st, 545], [35 + 70 * st, 545]], '#a8743a', OUT, 5);
+  } else if (legs === 'swing') {
+    line(-30, 355, 40, 520, OUT, 11); ellipse(55, 528, 40, 14, 0.5, OUT);
+    poly([[26, 355], [58, 355], [120, 500], [104, 510]], '#a8743a', OUT, 5);
+  } else {
+    line(-38, 355, -40, 562, OUT, 11);
+    ellipse(-28, 568, 40, 14, 0, OUT);
+    poly([[26, 355], [58, 355], [51, 560], [35, 560]], '#a8743a', OUT, 5);
+    ellipse(43, 561, 10, 6, 0, '#7d5226', OUT, 3);
+  }
   ctx.translate(0, sway * 0.5);
   const coat = () => { ctx.beginPath(); ctx.moveTo(-64, -42); ctx.lineTo(64, -42); ctx.lineTo(120, 360); ctx.lineTo(-120, 360); ctx.closePath(); };
   coat(); fs('#a3222b', OUT, 6);
@@ -314,7 +344,7 @@ function drawBob(t, ts) {
   ctx.quadraticCurveTo(50, -112, 0, -118); ctx.quadraticCurveTo(-50, -112, -108, -138); ctx.closePath();
   fs('#161616', OUT, 4);
   if (m > 0.08) {
-    const shp = shapeAt(t);
+    const shp = o.shape || shapeAt(t);
     let ry = 6 + 30 * m, rx = 30 + 6 * m;
     if (shp === 'O') { ry = 9 + 24 * m; rx = 15 + 8 * m; }
     if (shp === 'E') { ry = 5 + 15 * m; rx = 34 + 5 * m; }
@@ -351,14 +381,12 @@ function drawBob(t, ts) {
   circle(-40, -180, 33, '#141414');
   ctx.beginPath(); ctx.arc(-48, -190, 12, Math.PI * 1.1, Math.PI * 1.5); ctx.strokeStyle = '#555'; ctx.lineWidth = 4; ctx.stroke();
   circle(111, -150, 13, null, GOLD, 5);
-  ctx.beginPath(); ctx.moveTo(-158, -200); ctx.lineTo(-122, -305); ctx.quadraticCurveTo(-60, -278, 0, -292); ctx.quadraticCurveTo(60, -280, 128, -310); ctx.lineTo(160, -200); ctx.quadraticCurveTo(0, -178, -158, -200); ctx.closePath();
-  fs('#141414', '#d4a437', 7);
-  ellipse(0, -240, 25, 20, 0, '#ffffff'); circle(-9, -242, 5.5, '#141414'); circle(9, -242, 5.5, '#141414'); line(-6, -228, 6, -228, '#141414', 2.5);
+  if (o.hat !== false) drawHatShape();
   ctx.restore();
-  drawParrot(t);
+  if (o.coco !== false) drawParrot(t);
   drawArm(shL, pose.L[0], pose.L[1], pose.fL, 0);
   drawArm(shR, pose.R[0], pose.R[1], pose.fR, pose.hookR);
-  if (EP.bobExtra) EP.bobExtra(ts, pose);
+  if (o.extra) o.extra(pose);
   ctx.restore();
 }
 
@@ -406,6 +434,7 @@ function unwarp(t) {
   const [vl, rl] = K[K.length - 1]; return vl + (t - rl);
 }
 window.draw = function (t) {
+  if (EP.frame) { ctx.setTransform(1, 0, 0, 1, 0, 0); EP.frame(t); return; }   // épisode à plans libres
   const ts = unwarp(t) - (EP.off || 0);
   const cam = camAt(ts);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
