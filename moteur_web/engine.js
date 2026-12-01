@@ -395,8 +395,18 @@ function boxCard(lines, ts, a, b, small) {
 }
 
 // ---------------- frame ----------------
+// EP.warp : points [tempsÉpisode, tempsVidéo] (coupes et étirements). Le minutage de l'épisode reste écrit
+// dans son temps d'origine ; on convertit le temps de la vidéo vers ce temps-là.
+function unwarp(t) {
+  const K = EP.warp; if (!K) return t;
+  for (let i = 0; i + 1 < K.length; i++) {
+    const [v0, r0] = K[i], [v1, r1] = K[i + 1];
+    if (r1 > r0 && t >= r0 && t < r1) return v0 + (t - r0) * (v1 - v0) / (r1 - r0);
+  }
+  const [vl, rl] = K[K.length - 1]; return vl + (t - rl);
+}
 window.draw = function (t) {
-  const ts = t - (EP.off || 0);
+  const ts = unwarp(t) - (EP.off || 0);
   const cam = camAt(ts);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#6fbdee'; ctx.fillRect(0, 0, W, H);

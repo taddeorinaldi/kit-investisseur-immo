@@ -8,11 +8,13 @@
 // Épisode : Pourquoi le drapeau pirate est noir ?  (voix = prise 1, minutage issu de la transcription)
 window.EP = {
   off: 0,
-  total: 73.0,
+  total: 70.2,
+  // coupe « Souvent, le navire… » (12,10 → 16,10) ; la réplique « Quoi ?! … » remplace « Enfin… presque »
+  warp: [[0, 0], [12.10, 12.10], [16.10, 12.10], [63.6, 59.6], [65.30, 62.50]],
   scenes: [
     { a: 0.00,  cam: 'wide',  title: 'LE DRAPEAU PIRATE', sub: '= POURQUOI NOIR ?' },
     { a: 6.60,  cam: 'close', title: 'DRAPEAU NOIR',      sub: '= RENDEZ-VOUS, ET VOUS VIVREZ' },
-    { a: 16.25, cam: 'wide',  title: 'DRAPEAU ROUGE',     sub: '= PAS DE QUARTIER' },
+    { a: 16.10, cam: 'wide',  title: 'DRAPEAU ROUGE',     sub: '= PAS DE QUARTIER' },
     { a: 23.85, cam: 'close', title: 'JOLLY ROGER',       sub: '= « JOLI ROUGE » ?' },
     { a: 31.95, cam: 'wide',  title: 'EMANUEL WYNN',      sub: '= PREMIÈRE TÊTE DE MORT (1700)' },
     { a: 44.95, cam: 'close', title: 'LA RUSE',           sub: '= UN FAUX DRAPEAU' },
@@ -24,7 +26,7 @@ window.EP = {
     [0.08, 1.55, 'AHOY !', '#FFD93B', 300, 700, 110],
     [4.96, 6.5, 'ACCROCHE-TOI !', '#FFD93B', 330, 700, 70],
     [9.84, 12.3, 'RENDEZ-VOUS', '#FFFFFF', 300, 640, 74],
-    [11.36, 16.1, 'VIE SAUVE', '#7CE36A', 290, 760, 84],
+    [11.36, 12.0, 'VIE SAUVE', '#7CE36A', 290, 760, 84],
     [14.2, 16.1, 'SANS COMBAT', '#FFD93B', 300, 640, 74],
     [17.2, 19.0, 'RÉSISTANCE ?', '#FFFFFF', 300, 640, 72],
     [20.88, 23.7, 'PAS DE QUARTIER', '#FF4B4B', 320, 640, 72],
@@ -37,7 +39,7 @@ window.EP = {
     [50.16, 52.6, 'INNOCENT', '#FFFFFF', 300, 640, 80],
     [52.72, 54.8, 'SURPRISE !', '#FFD93B', 300, 640, 90],
     [57.76, 60.3, 'VICTOIRE !', '#7CE36A', 300, 640, 92],
-    [62.85, 65.6, '?!', '#FFFFFF', 330, 680, 130],
+    [63.45, 65.25, '?!', '#FFFFFF', 330, 680, 130],
   ],
   poses: [
     [0, 'wave'], [1.6, 'pointUp'], [4.9, 'hat'], [6.7, 'pointL'], [9.7, 'explain'], [11.3, 'up'], [12.5, 'pointL'], [14.1, 'hips'],
@@ -45,11 +47,11 @@ window.EP = {
     [23.95, 'pointUp'], [25.6, 'pointL'], [29.8, 'shrug'],
     [32.0, 'hips'], [33.7, 'pointUp'], [35.6, 'pointL'], [42.1, 'pointUp'], [43.1, 'pointL'],
     [45.0, 'hips'], [47.5, 'pointL'], [49.6, 'rest'], [51.2, 'pointL'], [52.7, 'up'], [53.6, 'pointL'],
-    [55.0, 'hips'], [55.4, 'pointFlag'], [57.7, 'up'], [59.0, 'hips'], [62.8, 'pointFlag'], [63.6, 'nervous'],
+    [55.0, 'hips'], [55.4, 'pointFlag'], [57.7, 'up'], [59.0, 'hips'], [63.4, 'pointFlag'], [64.1, 'shrug'],
     [65.85, 'pointViewer'], [68.2, 'belly'], [69.3, 'pointViewer'], [70.0, 'up'],
   ],
   moods: [[0, 'happy'], [1.6, 'mis'], [6.7, 'normal'], [16.3, 'serious'], [20.8, 'angry'], [23.9, 'curious'], [32.0, 'serious'],
-          [45.0, 'mis'], [49.6, 'happy'], [52.7, 'mis'], [55.0, 'happy'], [60.4, 'smug'], [62.8, 'shock'], [63.6, 'worried'], [65.8, 'mis']],
+          [45.0, 'mis'], [49.6, 'happy'], [52.7, 'mis'], [55.0, 'happy'], [60.4, 'smug'], [63.4, 'shock'], [64.05, 'angry'], [65.8, 'mis']],
   hook: { lines: [['POURQUOI LE', '#ffffff'], ['DRAPEAU PIRATE', '#FFD93B'], ['EST NOIR ?', '#FFD93B']], until: 4.9 },
   end: { lines: [['ABONNE-TOI,', '#FFD93B'], ['MOUSSAILLON !', '#FFD93B']], from: 69.3, small: 'La prochaine énigme arrive bientôt' },
   mainShipFlag: ts => (ts >= 19.0 && ts < 23.85) ? 'red' : (ts >= 47.5 && ts < 52.72) ? 'innocent' : 'pirate',
@@ -65,11 +67,11 @@ window.EP = {
     return { kind: 'fort', lower: 0 };
   },
   worldFront: (ts, t) => drawSoldier(ts),
-  bobHop: ts => { const u = (ts - 62.8) / 0.32; return (u > 0 && u < 1) ? 55 * Math.sin(Math.PI * u) : 0; },
+  bobHop: ts => { const u = (ts - 63.4) / 0.32; return (u > 0 && u < 1) ? 55 * Math.sin(Math.PI * u) : 0; },
   shake: ts => { if (ts > 52.72 && ts < 53.0) { const u = (ts - 52.72) / 0.28; return [Math.sin(ts * 90) * 10 * (1 - u), Math.cos(ts * 70) * 8 * (1 - u)]; } return [0, 0]; },
   screen: ts => {
     // S2 – drapeau noir (gros plan)
-    flagProp(ts, 6.88, 16.15, 'jolly', 105, 820, 270, 180);
+    flagProp(ts, 6.88, 12.0, 'jolly', 105, 820, 270, 180);
     // S3 – drapeau rouge (plan large, sur le rempart)
     flagProp(ts, 19.0, 23.75, 'red', 95, 960, 250, 165);
     // S4 – « joli rouge » (gros plan)
@@ -84,11 +86,13 @@ window.EP = {
 
 // soldier of the fort: walks in, lowers Bob's black flag, raises the fort flag, salutes
 function drawSoldier(ts) {
-  if (ts < 60.4) return;
-  const walkT = clamp((ts - 60.4) / 0.85, 0, 1);
-  const x = lerp(1220, 965, walkT), walking = walkT < 1;
-  const pulling = ts >= 61.25 && ts < 62.6, saluting = ts >= 62.6;
-  const step = walking ? Math.sin(ts * 22) : 0;
+  // entre, remet le drapeau du fort, puis file en douce avant que Bob se retourne
+  if (ts < 60.4 || ts > 63.25) return;
+  const walkT = clamp((ts - 60.4) / 0.85, 0, 1), runT = clamp((ts - 62.65) / 0.55, 0, 1);
+  const x = ts < 62.65 ? lerp(1220, 965, walkT) : lerp(965, 1300, runT * runT);
+  const walking = walkT < 1 || ts >= 62.65;
+  const pulling = ts >= 61.25 && ts < 62.65, saluting = false;
+  const step = walking ? Math.sin(ts * (ts >= 62.65 ? 34 : 22)) : 0;
   ctx.save(); ctx.translate(x, 1612 - Math.abs(step) * 8); const SC = 1.25; ctx.scale(SC, SC);
   // rope along the pole while pulling
   if (pulling) line((872 - x) / SC, -800, (872 - x) / SC, -200, '#d8c9a3', 4);
