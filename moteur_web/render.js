@@ -22,12 +22,21 @@ function mouthEnvelope(audio) {
 
 (async () => {
   const [pageFile, voice] = process.argv.splice(2, 2);
+  // options : --words transcript.json  --insert 60.40:3.0 (silence inséré dans la voix après la transcription)
+  const opt = k => { const i = process.argv.indexOf(k); if (i < 0) return null; const v = process.argv[i + 1]; process.argv.splice(i, 2); return v; };
+  const wordsFile = opt('--words'), inserts = (opt('--insert') || '').split(',').filter(Boolean).map(x => x.split(':').map(Number));
   const mode = process.argv[2];
-  const mouth = mouthEnvelope(voice);
+  let mouth = mouthEnvelope(voice), mshape = [];
+  if (wordsFile) {
+    const { buildLipsync } = require('./lipsync.js');
+    const words = JSON.parse(fs.readFileSync(wordsFile, 'utf8')).words;
+    const ls = buildLipsync(words, mouth, mouth.length, FPS, inserts);
+    mouth = ls.open; mshape = ls.shape;
+  }
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.resolve(DIR, pageFile));
-  await page.evaluate(m => { window.MOUTH = m; }, mouth);
+  await page.evaluate(([m, sh]) => { window.MOUTH = m; window.MSHAPE = sh; }, [mouth, mshape]);
   await page.evaluate(() => window.ready);
   const total = await page.evaluate(() => window.TOTAL);
   const grab = async t => {

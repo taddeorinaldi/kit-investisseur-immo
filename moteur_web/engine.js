@@ -250,6 +250,10 @@ function poseAt(ts) {
   return o;
 }
 function moodAt(ts) { let m = 'normal'; for (const [tt, mm] of EP.moods) if (ts >= tt) m = mm; return m; }
+function shapeAt(t) {
+  const S = window.MSHAPE; if (!S || !S.length) return 'A';
+  return S[Math.min(Math.round(t * FPS), S.length - 1)] || 'A';
+}
 function mouthAt(t) {
   const M = window.MOUTH; if (!M.length) return 0;
   const f = t * FPS, i = Math.floor(f), u = f - i;
@@ -310,7 +314,11 @@ function drawBob(t, ts) {
   ctx.quadraticCurveTo(50, -112, 0, -118); ctx.quadraticCurveTo(-50, -112, -108, -138); ctx.closePath();
   fs('#161616', OUT, 4);
   if (m > 0.08) {
-    const ry = 6 + 30 * m, rx = 30 + 6 * m, cy = -82 + ry * 0.35;
+    const shp = shapeAt(t);
+    let ry = 6 + 30 * m, rx = 30 + 6 * m;
+    if (shp === 'O') { ry = 9 + 24 * m; rx = 15 + 8 * m; }
+    if (shp === 'E') { ry = 5 + 15 * m; rx = 34 + 5 * m; }
+    const cy = -82 + ry * 0.35;
     ctx.save(); ctx.beginPath(); ctx.ellipse(10, cy, rx, ry, 0, 0, Math.PI * 2); ctx.closePath();
     ctx.fillStyle = '#6a0f14'; ctx.fill(); ctx.clip();
     ctx.fillStyle = '#ffffff'; ctx.fillRect(-40, cy - ry, 100, ry * 0.55);
