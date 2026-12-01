@@ -1,0 +1,193 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Épisode : La planche, mythe ou réalité ?  (voix = "Ahoy !" puis prise 1, décalée de OFF secondes)
+const OFF = 1.15;
+window.EP = {
+  off: OFF,
+  total: 69.0 + OFF,
+  scenes: [
+    { a: 0.00,  cam: 'wide',  title: 'LA PLANCHE',       sub: '= MYTHE OU RÉALITÉ ?' },
+    { a: 7.10,  cam: 'close', title: 'LA PLANCHE',       sub: '= PERTE DE TEMPS' },
+    { a: 15.85, cam: 'wide',  title: 'VRAIES PUNITIONS', sub: "= LE FOUET OU L'ÎLE" },
+    { a: 24.30, cam: 'close', title: '1788',             sub: '= LE MOT APPARAÎT' },
+    { a: 33.30, cam: 'wide',  title: '1829',             sub: '= UN VRAI CAS' },
+    { a: 43.62, cam: 'close', title: 'LE COUPABLE',      sub: '= LES ROMANS' },
+    { a: 53.86, cam: 'wide',  title: 'VERDICT',          sub: '= TRÈS RARE' },
+    { a: 61.30, cam: 'close', title: 'CAPITAINE BOB',    sub: '= ET TOI, MOUSSAILLON ?' },
+    { a: 64.90, cam: 'wide',  title: 'CAPITAINE BOB',    sub: '= ET TOI, MOUSSAILLON ?' },
+  ],
+  keys: [
+    [-0.95, -0.05, 'AHOY !', '#FFD93B', 300, 700, 110],
+    [5.52, 7.05, 'ACCROCHE-TOI !', '#FFD93B', 330, 700, 70],
+    [9.44, 12.0, 'PERTE DE TEMPS', '#FF4B4B', 300, 640, 74],
+    [12.93, 15.8, 'HOP !', '#FFD93B', 250, 640, 96],
+    [13.36, 15.8, 'PAR-DESSUS BORD', '#FFFFFF', 330, 760, 66],
+    [17.84, 19.5, 'LE FOUET', '#FF4B4B', 280, 620, 80],
+    [19.64, 24.2, 'ÎLE DÉSERTE', '#FFD93B', 300, 620, 76],
+    [23.12, 24.2, '1 SEULE BALLE', '#FFFFFF', 300, 735, 62],
+    [27.28, 33.2, '1788', '#FFD93B', 270, 650, 130],
+    [29.48, 33.2, 'ARGOT ANGLAIS', '#FFFFFF', 300, 780, 64],
+    [35.56, 43.5, '1829', '#FFD93B', 260, 610, 120],
+    [37.92, 43.5, 'NAVIRE HOLLANDAIS', '#FFFFFF', 330, 735, 56],
+    [41.80, 43.5, 'BOULETS AUX PIEDS !', '#FF4B4B', 340, 1210, 58],
+    [46.28, 53.8, 'LES ROMANS !', '#FF4B4B', 300, 640, 76],
+    [55.64, 57.0, 'ELLE A EXISTÉ', '#7CE36A', 290, 640, 66],
+    [59.80, 61.2, 'TON CAPITAINE !', '#FF4B4B', 310, 640, 68],
+    [63.36, 65.0, '?!', '#FFFFFF', 320, 700, 120],
+  ],
+  poses: [
+    [-5, 'wave'], [0, 'up'], [1.45, 'pointDown'], [5.5, 'hat'], [7.15, 'belly'], [8.25, 'explain'], [11.4, 'pointL'],
+    [12.75, 'throwBack'], [12.95, 'throw'], [13.9, 'pointL'], [15.0, 'rest'],
+    [16.0, 'hips'], [17.6, 'whip'], [18.7, 'pointL'], [21.0, 'pointUpL'], [23.4, 'pointL'],
+    [24.4, 'shrug'], [25.3, 'pointUp'], [27.2, 'pointL'], [31.5, 'up'], [32.4, 'pointL'],
+    [33.35, 'hips'], [35.5, 'pointUp'], [37.6, 'pointL'], [41.6, 'pointL'],
+    [43.65, 'shrug'], [46.2, 'pointL'], [49.9, 'pointL'], [51.5, 'hook'], [52.3, 'pointL'],
+    [53.9, 'hips'], [55.5, 'pointUp'], [57.0, 'pointL'], [58.2, 'hips'], [59.7, 'pointViewer'],
+    [61.4, 'hips'], [62.3, 'pointViewer'], [64.85, 'belly'], [65.6, 'pointDown'], [67.2, 'up'],
+  ],
+  moods: [[-5, 'happy'], [0, 'mis'], [7.1, 'happy'], [15.9, 'serious'], [24.4, 'curious'], [33.3, 'serious'], [43.6, 'mis'], [53.9, 'normal'], [59.6, 'angry'], [61.3, 'mis']],
+  hook: { lines: [['LES PIRATES FAISAIENT-ILS', '#ffffff', 64], ['MARCHER SUR', '#FFD93B'], ['LA PLANCHE ?', '#FFD93B']], until: 5.3 },
+  end: { lines: [['ABONNE-TOI,', '#FFD93B'], ['MOUSSAILLON !', '#FFD93B']], from: 66.0, small: 'La prochaine énigme arrive bientôt' },
+  shipOffset: ts => -520 * ease(Math.max(vis(ts, 19.2, 24.25, 0.6, 0.6), vis(ts, 37.2, 43.6, 0.6, 0.6))),
+  shake: ts => { if (ts > 57.04 && ts < 57.35) { const u = (ts - 57.04) / 0.31; return [Math.sin(ts * 90) * 12 * (1 - u), Math.cos(ts * 70) * 10 * (1 - u)]; } return [0, 0]; },
+  worldBack: (ts, t) => { drawIsland(ts, t); drawDutchShip(ts, t); drawSplash(ts, 300, 1035, 14.25, 1.0); drawSplash(ts, 70 + 0.95 * 372 + 82, 1010, 43.05, 0.5); drawPrisoner(ts); },
+  worldMid: ts => drawPlank(ts),
+  bobExtra: (ts, pose) => drawWhip(ts, pose),
+  screen: ts => { drawBottlePistol(ts); drawBook1788(ts); drawNovels(ts); drawStamp(ts); },
+};
+
+function drawPlank(t) {
+  const p = ease(Math.max(vis(t, 3.3, 7.0, 0.6, 0.5), vis(t, 65.5, 99, 0.7, 0.1))); if (p <= 0) return;
+  const x1 = 470, x0 = lerp(470, 120, p), y = 1062;
+  ctx.beginPath(); ctx.moveTo(x0, y - 2); ctx.lineTo(x1, y + 6); ctx.lineTo(x1, y + 36); ctx.lineTo(x0, y + 26); ctx.closePath();
+  fs('#b07a3e', OUT, 5);
+  ctx.strokeStyle = '#7d5226'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0 + 8, y + 12); ctx.lineTo(x1, y + 20); ctx.stroke();
+  [x0 + 25, x1 - 30].forEach(nx => circle(nx, y + 18, 4, '#3a2a1a'));
+}
+function drawPrisoner(t) {
+  const a = 12.93, b = 14.25; if (t < a || t > b) return;
+  const u = (t - a) / (b - a);
+  const x = lerp(420, 330, u), y = lerp(880, 1060, u) - Math.sin(Math.PI * u) * (lerp(880, 1060, .5) - 600);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(u * 7); ctx.scale(.9, .9);
+  rr(-32, -10, 64, 80, 10); fs('#ffffff', OUT, 5);
+  ctx.save(); rr(-32, -10, 64, 80, 10); ctx.clip(); for (let i = 0; i < 5; i++) { ctx.fillStyle = '#1f4fa0'; ctx.fillRect(-32, -2 + i * 16, 64, 7); } ctx.restore();
+  rr(-32, -10, 64, 80, 10); fs(null, OUT, 5);
+  circle(0, -45, 34, SKIN, OUT, 5); circle(-10, -50, 5, OUT); circle(12, -50, 5, OUT); ellipse(0, -32, 9, 11, 0, '#7a1414');
+  line(-30, 5, -70, -35, OUT, 7); line(30, 5, 70, -35, OUT, 7); line(-15, 70, -25, 120, OUT, 7); line(15, 70, 25, 120, OUT, 7);
+  ctx.restore();
+}
+function drawIsland(ts, t) {
+  const v = vis(ts, 19.5, 24.25, 0.5, 0.4); if (v <= 0) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(-600, 0, 2000, 1058); ctx.clip();
+  ctx.translate(0, (1 - easeOut(v)) * 120);
+  ctx.beginPath(); ctx.moveTo(268, 1010); ctx.quadraticCurveTo(250, 900, 300, 800); ctx.lineWidth = 22; ctx.strokeStyle = OUT; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.lineWidth = 14; ctx.strokeStyle = '#9b6a35'; ctx.stroke();
+  const sw = Math.sin(t * 2) * 0.06;
+  [-2.6, -1.9, -1.2, -0.5, 0.2].forEach(ang => { ctx.save(); ctx.translate(300, 800); ctx.rotate(ang + sw); ellipse(60, 0, 70, 20, 0, '#3aa649', OUT, 5); ctx.restore(); });
+  circle(292, 812, 11, '#7a4a22', OUT, 3); circle(312, 816, 11, '#7a4a22', OUT, 3);
+  ctx.beginPath(); ctx.ellipse(270, 1020, 175, 55, 0, Math.PI, 0); ctx.closePath(); fs('#f2d68e', OUT, 6);
+  ctx.restore();
+}
+function drawDutchShip(ts, t) {
+  const v = vis(ts, 37.5, 43.6, 1.0, 0.5); if (v <= 0) return;
+  const x = lerp(-420, 70, easeOut(v));
+  drawShip(x, 960, 0.95, t + 1, { flag: 'nl' });
+  if (ts > 39.3) {
+    const k = easeOut((ts - 39.3) / 0.4);
+    ctx.save(); ctx.translate(x + 0.95 * 372, 945);
+    rr(0, -6, 95 * k, 12, 3); fs('#b07a3e', OUT, 3);
+    const w = clamp((ts - 39.6) / 1.8, 0, 1), fall = clamp((ts - 42.4) / 0.7, 0, 1);
+    if (fall < 1) {
+      ctx.translate(20 + 62 * w, -32 + fall * fall * 140); ctx.rotate(fall * 1.4); ctx.scale(.42, .42);
+      rr(-22, -10, 44, 52, 8); fs('#ffffff', OUT, 5);
+      ctx.save(); rr(-22, -10, 44, 52, 8); ctx.clip(); for (let i = 0; i < 4; i++) { ctx.fillStyle = '#c8202e'; ctx.fillRect(-22, -4 + i * 13, 44, 6); } ctx.restore();
+      circle(0, -34, 24, SKIN, OUT, 5); circle(-7, -36, 4, OUT); circle(8, -36, 4, OUT);
+      line(-8, 42, -10, 78, OUT, 6); line(8, 42, 10, 78, OUT, 6);
+      if (ts > 41.8) { line(0, 78, 0, 100, '#555', 3); circle(0, 112, 18, '#2b2c30', OUT, 4); }
+    }
+    ctx.restore();
+  }
+}
+function drawWhip(ts, pose) {
+  if (!(ts > 17.6 && ts < 19.3)) return;
+  const h = pose.L[1], k = clamp((ts - 17.75) / 0.25, 0, 1);
+  ctx.save(); ctx.translate(h[0], h[1]);
+  rr(-8, -60, 16, 60, 6); fs('#5d3a1d', OUT, 4);
+  ctx.beginPath(); ctx.moveTo(0, -60); ctx.bezierCurveTo(-60, -140 + 80 * k, -180, -60 - 40 * k, -260 + 40 * k, -10 - 60 * k);
+  ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 7; ctx.stroke();
+  if (k >= 1 && ts < 18.3) [0, 0.6, -0.6].forEach(a => { ctx.save(); ctx.translate(-220, -70); ctx.rotate(a + Math.PI); line(30, 0, 70, 0, '#ffffff', 7); ctx.restore(); });
+  ctx.restore();
+}
+function drawBottlePistol(t) {
+  const v1 = vis(t, 21.2, 24.2, .01, .3), v2 = vis(t, 22.12, 24.2, .01, .3);
+  if (v1 > 0) {
+    ctx.save(); ctx.globalAlpha = Math.min(1, v1 * 4); ctx.translate(130, 1190); ctx.scale(popScale(t, 21.2), popScale(t, 21.2)); ctx.rotate(-0.15);
+    rr(-34, -40, 68, 110, 18); fs('#3fae6b', OUT, 6); rr(-14, -85, 28, 50, 6); fs('#3fae6b', OUT, 6); rr(-12, -102, 24, 22, 4); fs('#b5874d', OUT, 5);
+    ctx.fillStyle = 'rgba(80,170,255,.8)'; ctx.fillRect(-28, 10, 56, 55); rr(-34, -40, 68, 110, 18); fs(null, OUT, 6);
+    ctx.restore();
+  }
+  if (v2 > 0) {
+    ctx.save(); ctx.globalAlpha = Math.min(1, v2 * 4); ctx.translate(370, 1195); ctx.scale(popScale(t, 22.12), popScale(t, 22.12)); ctx.rotate(-0.1);
+    rr(-90, -22, 150, 30, 8); fs('#5f6670', OUT, 6);
+    ctx.beginPath(); ctx.moveTo(40, -20); ctx.quadraticCurveTo(110, -10, 105, 70); ctx.lineTo(70, 75); ctx.quadraticCurveTo(70, 20, 25, 8); ctx.closePath(); fs('#8a5527', OUT, 6);
+    rr(18, -40, 18, 22, 4); fs('#3d3f44', OUT, 4);
+    ctx.beginPath(); ctx.arc(28, 20, 14, 0, Math.PI); ctx.strokeStyle = OUT; ctx.lineWidth = 5; ctx.stroke();
+    circle(-140, -8, 15, '#2b2c30', OUT, 4);
+    ctx.restore();
+  }
+}
+function drawBook1788(t) {
+  const v = vis(t, 27.28, 33.2, .01, .3); if (v <= 0) return;
+  const s = popScale(t, 27.28);
+  ctx.save(); ctx.globalAlpha = Math.min(1, v * 4); ctx.translate(250, 1080); ctx.scale(s, s); ctx.rotate(-0.06);
+  rr(-215, -150, 430, 300, 14); fs('#6b3f1d', OUT, 7);
+  rr(-200, -138, 196, 276, 6); fs('#f6ecd2', OUT, 4); rr(4, -138, 196, 276, 6); fs('#f6ecd2', OUT, 4);
+  ctx.fillStyle = '#3a2a1a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 26px SignSC'; ctx.fillText('DICTIONARY', -102, -90);
+  ctx.font = '700 19px SignSC'; ctx.fillText('of the', -102, -58); ctx.fillText('VULGAR TONGUE', -102, -30);
+  ctx.font = '900 40px SignSC'; ctx.fillText('1788', -102, 40);
+  line(-160, 80, -44, 80, '#3a2a1a', 3);
+  for (let i = 0; i < 7; i++) if (i !== 3) line(30, -105 + i * 36, 175 - (i % 3) * 22, -105 + i * 36, '#9b8c70', 5);
+  const hl = clamp((t - 31.6) / 0.35, 0, 1);
+  if (hl > 0) { ctx.fillStyle = 'rgba(255,217,59,.95)'; ctx.fillRect(22, 0, 166 * hl, 36); }
+  ctx.fillStyle = '#2a1a0a'; ctx.font = '900 16px Pop'; ctx.fillText('WALKING THE PLANK', 104, 19);
+  ctx.restore();
+}
+function drawNovels(t) {
+  const book = (a, x, y, rot, col, title, sub, year, hook) => {
+    const v = vis(t, a, 53.8, .01, .3); if (v <= 0) return;
+    const s = popScale(t, a);
+    ctx.save(); ctx.globalAlpha = Math.min(1, v * 4); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(rot);
+    rr(-95, -135, 190, 270, 10); fs(col, OUT, 7); rr(-80, -120, 160, 240, 6); fs(null, '#e7c25a', 4);
+    ctx.fillStyle = '#f7ead2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 27px SignSC'; title.forEach((l, i) => ctx.fillText(l, 0, -80 + i * 32));
+    ctx.font = '700 18px SignSC'; ctx.fillText(sub, 0, 100);
+    if (hook) { ctx.beginPath(); ctx.arc(0, 0, 30, Math.PI * 0.45, Math.PI * 1.9); ctx.strokeStyle = '#d7dde3'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke(); rr(-8, 28, 16, 30, 4); fs('#d7dde3'); }
+    else { line(-26, -8, 26, 44, '#e0453f', 9); line(26, -8, -26, 44, '#e0453f', 9); }
+    if (t > a + 1.0) {
+      const k = backOut(clamp((t - a - 1.0) / 0.3, 0, 1));
+      ctx.save(); ctx.translate(0, 172); ctx.scale(k, k); rr(-80, -32, 160, 64, 16); fs('#1d1d1d');
+      ctx.fillStyle = '#FFD93B'; ctx.font = '900 46px Pop'; ctx.fillText(year, 0, 3); ctx.restore();
+    }
+    ctx.restore();
+  };
+  book(47.2, 170, 1020, -0.08, '#9b2b25', ["L'ÎLE", 'AU', 'TRÉSOR'], 'STEVENSON', '1883', 0);
+  book(50.16, 400, 1090, 0.07, '#2f7a3c', ['PETER', 'PAN'], 'BARRIE', '1904', 1);
+}
+function drawStamp(t) {
+  const a = 57.04; const v = vis(t, a, 61.2, .01, .3); if (v <= 0) return;
+  const k = clamp((t - a) / 0.16, 0, 1), s = lerp(2.3, 1, easeOut(k));
+  ctx.save(); ctx.globalAlpha = Math.min(1, v * 2) * (0.35 + 0.65 * k); ctx.translate(300, 860); ctx.rotate(-0.2); ctx.scale(s, s);
+  rr(-230, -75, 460, 150, 16); fs('rgba(255,255,255,.75)', '#d3202b', 12);
+  rr(-212, -57, 424, 114, 10); fs(null, '#d3202b', 4);
+  ctx.fillStyle = '#d3202b'; ctx.font = '900 84px Pop'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('TRÈS RARE', 0, 6);
+  ctx.restore();
+}
+</script>
+<script src="engine.js"></script>
+</body></html>

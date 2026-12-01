@@ -1,0 +1,9 @@
+# fichiers générés (vidéos, voix, images de test)
+*.mp4
+*.mp3
+*.wav
+*.npy
+timeline.json
+audio/
+st_*/
+__pycache__/

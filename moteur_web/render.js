@@ -1,0 +1,53 @@
+// usage: node render.js <page.html> <voice.wav> stills out_dir t1 t2 ...   |   ... video out.mp4
+const { chromium } = require('playwright');
+const { execFileSync, spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const DIR = __dirname, FPS = 30;
+
+function mouthEnvelope(audio) {
+  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', audio, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
+  const s = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
+  const sr = 16000, n = Math.ceil(s.length / sr * FPS) + 2, out = [];
+  for (let i = 0; i < n; i++) {
+    const c = Math.floor(i / FPS * sr), a = Math.max(0, c - 400), b = Math.min(s.length, c + 700);
+    let e = 0; for (let j = a; j < b; j++) e += s[j] * s[j];
+    const db = 10 * Math.log10(e / Math.max(1, b - a) + 1e-10);
+    out.push(Math.max(0, Math.min(1, (db + 42) / 26)));
+  }
+  // light smoothing + articulation (close briefly between syllables)
+  const sm = out.map((v, i) => 0.25 * (out[i - 1] ?? v) + 0.5 * v + 0.25 * (out[i + 1] ?? v));
+  return sm.map(v => v < 0.12 ? 0 : v);
+}
+
+(async () => {
+  const [pageFile, voice] = process.argv.splice(2, 2);
+  const mode = process.argv[2];
+  const mouth = mouthEnvelope(voice);
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  await page.goto('file://' + path.resolve(DIR, pageFile));
+  await page.evaluate(m => { window.MOUTH = m; }, mouth);
+  await page.evaluate(() => window.ready);
+  const total = await page.evaluate(() => window.TOTAL);
+  const grab = async t => {
+    const url = await page.evaluate(t => { window.draw(t); return document.getElementById('c').toDataURL('image/png'); }, t);
+    return Buffer.from(url.split(',')[1], 'base64');
+  };
+  if (mode === 'stills') {
+    const out = process.argv[3]; fs.mkdirSync(out, { recursive: true });
+    for (const ts of process.argv.slice(4)) fs.writeFileSync(path.join(out, `t_${String(ts).padStart(5, '0')}.png`), await grab(parseFloat(ts)));
+  } else {
+    const out = process.argv[3];
+    const n = Math.round(total * FPS);
+    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let i = 0; i < n; i++) {
+      const buf = await grab(i / FPS);
+      if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+      if (i % 150 === 0) console.log(`frame ${i}/${n}`);
+    }
+    ff.stdin.end(); await new Promise(r => ff.on('close', r));
+  }
+  await browser.close();
+})();

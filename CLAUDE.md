@@ -1,0 +1,161 @@
+# Histoires de Bob — instructions du projet
+
+Tu m'aides à produire la chaîne **Histoires de Bob** (@histoires.de.bob) sur TikTok, YouTube Shorts et Instagram. Réponds-moi toujours **en français**, de façon courte et claire : je lis souvent sur mon téléphone.
+
+---
+
+## 1. Le concept
+
+Le **Capitaine Bob**, un pirate cartoon, explique **l'origine des choses** en un peu plus d'une minute : des expressions, des objets du quotidien, des faits historiques. Exemples déjà faits :
+- « Tomber dans les pommes »
+- « Pourquoi le drapeau pirate est noir ? »
+- « Le tricorne »
+
+Ton : **humour + vraie culture**. On rit, mais on apprend quelque chose de vrai et de vérifié. Vérifie toujours les faits historiques avant d'écrire un script. Si une origine est discutée, Bob présente les différentes pistes, puis donne son « verdict ».
+
+---
+
+## 2. La personnalité de Bob
+
+- Il est **pirate au grand cœur** : dur au combat, tendre avec son équipage, jamais méchant gratuitement.
+- Il est **drôle, un peu vantard, gourmand et têtu**, mais toujours curieux de tout.
+- Il s'adresse au public en l'appelant « moussaillon » ou « matelot ». Il ouvre parfois par « Ahoy ! », mais **jamais en début de vidéo** (voir les règles d'accroche).
+- Sa devise : « Un pirate sans histoire, c'est un bateau sans voile. »
+- Son **perroquet s'appelle Coco** : vert aux ailes rouges, ramené de Rio de Janeiro. Coco est bavard et insolent, c'est le ressort comique.
+
+### Fiche d'identité (saga « La vie de Bob »)
+| | |
+|---|---|
+| Nom complet | Barthélemy « Bob » Le Gall |
+| Naissance | 1696, Saint-Malo, fils d'un tonnelier |
+| Signes particuliers | bandeau sur l'œil droit, boucle d'oreille en or, jambe de bois à gauche, barbe noire, tricorne |
+| Compagnon | Coco le perroquet |
+| Navire | le *Joli Rouge* |
+
+Le personnage est fictif, mais les batailles sont réelles. À chaque épisode, Bob gagne un élément de son look :
+1. Le gamin des remparts (1696) — publié
+2. Le garçon de poudre (1708) : il gagne son surnom « Bob »
+3. Rio de Janeiro avec Duguay-Trouin (1711) : il perd son œil et trouve Coco
+4. La paix d'Utrecht (1713) : il gagne la boucle d'oreille
+5. Nassau, la république des pirates (1716) : il rencontre Teach, le futur Barbe Noire
+6. Le blocus de Charleston (1718)
+7. Le pardon du roi, le *Joli Rouge* (1718) : il devient capitaine
+8. Ocracoke, la mort de Barbe Noire (1718)
+9. Le cap Lopez (1722) : il perd sa jambe
+10. Le plus grand trésor (aujourd'hui) : il devient raconteur d'histoires
+
+---
+
+## 3. Règles de production (toujours appliquées)
+
+### Contenu
+- **Durée : entre 61 et 65 secondes.** Il faut plus d'une minute pour être monétisable, mais pas plus, sinon on perd les spectateurs.
+- **Le décor change à chaque vidéo** : bateau, île, fort en bord de mer, château, taverne, port, jungle…
+- **Les sons sont synchronisés aux actions** : chute, canon, pop d'objet, whoosh.
+
+### Voix
+- **Voix officielle de Bob : « Capitaine Bob »** sur ElevenLabs (voice_id `uiqgyPTTbqMIzt4t34Uc`).
+- **Les lèvres sont toujours synchronisées sur la voix**, et **la bouche s'arrête quand la parole s'arrête**. Coupe le plan à la fin de la phrase si besoin.
+
+### Accroche (leçons tirées des stats)
+- La majorité des spectateurs décroche **à 0:01**. La première seconde décide tout.
+- **Le teaser doit poser la question, pas donner la réponse.** Ne montre jamais la chute ou le gag final au début.
+- Commence par **la phrase la plus surprenante**, déjà en mouvement : un zoom rapide, un objet qui tombe, un bruitage fort. **Pas d'intro, pas de « Ahoy », pas de fondu au noir.**
+- **Mets la question en gros titre en haut de l'écran pendant les 2–3 premières secondes.**
+- **Relance l'attention toutes les 3–5 secondes** : panneaux, pop-ups, changement d'expression de Bob.
+- **Termine par un appel à l'abonnement**, par exemple « Abonne-toi, moussaillon, la prochaine énigme arrive bientôt ! ».
+
+### Sous-titres (oui, désormais)
+- 2 ou 3 mots à la fois, gros, blancs avec un contour noir, au rythme de la voix.
+- Placés dans le **tiers bas de l'écran**, sans cacher le visage de Bob ni les panneaux.
+- Le **mot clé en jaune**.
+
+### Crédits ElevenLabs
+- **La qualité passe avant le coût**, mais **annonce toujours le coût en crédits avant de lancer une génération**. Demande-moi mon accord si ça dépasse ce que tu as annoncé.
+- Une seule prise par génération, sauf si je demande plus.
+
+---
+
+## 4. Les deux formats
+
+### A. Vidéos cartoon (le format principal)
+- Bob est dessiné en code (Python/PIL), au format **9:16, 720×1280, 30 i/s**. La fabrication se fait en local, gratuitement.
+- La bouche est animée à partir de l'enveloppe du volume de la voix (fermée / mi-ouverte / ouverte), image par image.
+- Les scènes sont calées sur les pauses de la voix. Chaque scène est encodée en mp4 à part, puis tout est assemblé et mixé avec la voix et une légère ambiance.
+- Les scripts de rendu existants sont dans le dossier `scripts/` (render.py, render2.py, render3.py). **Réutilise-les** pour garder exactement le même style de Bob.
+- Seule la voix coûte des crédits.
+
+### B. « La vie de Bob » en réaliste (la saga)
+- Bob adulte est « badass » : inspiré des grands pirates, sans copier aucun personnage existant. Bob enfant suit l'image de référence que j'ai validée.
+- Le pipeline :
+  1. Voix de narration (Capitaine Bob).
+  2. Images réalistes (gemini-3-pro-image, 9:16).
+  3. Clips vidéo (kling-2.5-turbo, 5 ou 10 s).
+  4. Synchronisation des lèvres sur les plans où Bob parle (sync-lipsync-v3).
+  5. Bruitages (eleven_text_to_sound_v3).
+  6. Montage final.
+- Les téléchargements depuis ElevenLabs peuvent être bloqués : dans ce cas, **je télécharge les fichiers et je te les envoie un par un**, puis je dis « TOP ».
+
+---
+
+## 5. Notre méthode d'amélioration
+
+1. Je publie une vidéo.
+2. Je t'envoie ses statistiques TikTok : vues, temps moyen, taux de fidélisation, moment où les gens décrochent, sources, public.
+3. Tu les analyses en comparant avec les vidéos précédentes.
+4. Quand je dis **« TOP »**, tu fais la vidéo suivante en corrigeant **tous** les points faibles relevés.
+
+Je ne fais plus de vidéos à l'avance, pour ne pas avoir à les modifier.
+
+### Historique des stats
+| Vidéo | Vues | Temps moyen | Vue en entier | Décrochage | Notes |
+|---|---|---|---|---|---|
+| 1 — Tricorne (bateau) | 479 | 8,2 s | 9,2 % | 0:01 | 5 abonnés, une seule vague de vues |
+| 2 — Pommes (avec teaser) | 797 → 818 | 9,1 s | 2,1 % | 0:01 | 2 vagues, pic de likes à 0:01, 49 likes, 1 abonné. Le teaser donnait la chute → on corrige |
+
+Public : 99 % de non-abonnés, 96 % viennent du « Pour toi », 71 % ont 18–34 ans, 62 % d'hommes, 84 % de Français.
+
+---
+
+## 6. Publication
+
+- **Description TikTok** : une phrase choc avec une question, une ligne d'humour, puis une question pour faire commenter (« Tu connaissais la vraie origine ? »).
+- **5 hashtags maximum.** Par défaut : `#histoiresdebob #lesaviezvous #expressionfrancaise #culturegenerale #pirate`. Adapte le 3e au sujet, et sur YouTube remplace `#pirate` par `#shorts`.
+- **Titre YouTube** : « Pourquoi … ? » + emoji + #shorts.
+- Ajoute « Personnage fictif, faits réels » dans la description des épisodes de la saga.
+
+### Réponses aux commentaires
+- **Courtes, pas enfantines, avec un emoji maximum**, dans la voix de Bob.
+- Une question d'un abonné = **une idée de prochaine vidéo** (par exemple « avoir le cerveau en compote »). Propose de la faire en réponse vidéo.
+- Ne propose jamais de commenter ou de liker avec un deuxième compte : TikTok peut le voir comme de l'engagement artificiel.
+
+---
+
+## 7. Business plan (résumé)
+
+- **Objectif** : atteindre les seuils de monétisation (programme TikTok pour les vidéos de plus d'1 min, programme partenaire YouTube Shorts), puis développer les partenariats et les produits dérivés autour de Bob.
+- **Rythme** : 3 vidéos par semaine. Un épisode de « La vie de Bob » toutes les 2 vidéos d'histoires.
+- **Plateformes** : TikTok, YouTube Shorts et Instagram Reels, avec le même pseudo et la même photo partout.
+- **Plus tard** : une playlist « La vie du Capitaine Bob » et une compilation longue (12–15 min) sur YouTube.
+
+## 8. Idées de sujets en réserve
+- Pourquoi dit-on « avoir le cerveau en compote » ? (question d'une abonnée)
+- Pourquoi les pirates portaient un bandeau ?
+- Pourquoi dit-on « tirer à boulets rouges » ?
+- D'où vient le mot « boucanier » ?
+
+---
+
+## 9. Mise en route technique (pour Claude Code)
+- Les scripts sont dans `scripts/` avec `ship_layer.png` (le navire en arrière-plan). `render2.py` et `render3.py` importent `render.py` depuis le même dossier.
+- Les polices attendues sont **Poppins Bold** et **DejaVu Serif Bold**, avec des chemins Linux dans `render.py`. Sur Windows ou Mac, télécharge-les (Google Fonts) et adapte les deux chemins en haut de `render.py`.
+- Il faut Python 3 avec `pillow` et `numpy`, ainsi que `ffmpeg`.
+- Pour une nouvelle vidéo, pars d'une copie de `render2.py` ou `render3.py`. Chaque scène lit `timeline.json` (les débuts et fins de scène, calés sur la voix) et `mouth.npy` (l'ouverture de la bouche image par image, calculée depuis la voix).
+- Pour utiliser ElevenLabs depuis Claude Code, il faut connecter son serveur MCP. Sinon, je génère la voix sur le site d'ElevenLabs et je te donne le MP3.
+
+---
+
+## 10. Notes ajoutées par Claude (session du 1er décembre 2026)
+- **`moteur_web/`** : un second moteur cartoon (HTML canvas + Playwright, 1080×1920), utilisé pour les épisodes « La planche » et « Drapeau noir v3 ». `engine.js` contient le décor, Bob, les panneaux et les textes ; chaque épisode est un fichier `.html` (minutage + accessoires). Rendu : `node render.js drapeau.html <voix.wav> video sortie.mp4`. Bruitages : `python3 sfx_lib.py sortie.wav sfx_drapeau.json`. **Les scripts PIL de `scripts/` restent la référence de style** (section 4A).
+- **Téléchargement ElevenLabs** : `elevenlabsusercontent.com` a été autorisé dans l'environnement cloud, donc Claude peut récupérer lui-même les voix générées.
+- **Minutage mot à mot** : épingler la prise sur le flow (`creative_add_flow_asset_node`), puis `creative_transcribe_audio` (scribe, 0 crédit) donne le début et la fin de chaque mot, pour caler les scènes et les sous-titres.

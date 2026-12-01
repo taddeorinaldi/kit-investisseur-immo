@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Épisode : Pourquoi le drapeau pirate est noir ?  (voix = prise 1, minutage issu de la transcription)
+window.EP = {
+  off: 0,
+  total: 73.0,
+  scenes: [
+    { a: 0.00,  cam: 'wide',  title: 'LE DRAPEAU PIRATE', sub: '= POURQUOI NOIR ?' },
+    { a: 6.60,  cam: 'close', title: 'DRAPEAU NOIR',      sub: '= RENDEZ-VOUS, ET VOUS VIVREZ' },
+    { a: 16.25, cam: 'wide',  title: 'DRAPEAU ROUGE',     sub: '= PAS DE QUARTIER' },
+    { a: 23.85, cam: 'close', title: 'JOLLY ROGER',       sub: '= « JOLI ROUGE » ?' },
+    { a: 31.95, cam: 'wide',  title: 'EMANUEL WYNN',      sub: '= PREMIÈRE TÊTE DE MORT (1700)' },
+    { a: 44.95, cam: 'close', title: 'LA RUSE',           sub: '= UN FAUX DRAPEAU' },
+    { a: 54.95, cam: 'wide',  title: 'CAPITAINE BOB',     sub: '= CONQUÉRANT DU FORT ?' },
+    { a: 65.80, cam: 'close', title: 'CAPITAINE BOB',     sub: '= CONQUÉRANT DU FORT ?' },
+    { a: 68.20, cam: 'wide',  title: 'CAPITAINE BOB',     sub: '= CONQUÉRANT DU FORT ?' },
+  ],
+  keys: [
+    [0.08, 1.55, 'AHOY !', '#FFD93B', 300, 700, 110],
+    [4.96, 6.5, 'ACCROCHE-TOI !', '#FFD93B', 330, 700, 70],
+    [9.84, 12.3, 'RENDEZ-VOUS', '#FFFFFF', 300, 640, 74],
+    [11.36, 16.1, 'VIE SAUVE', '#7CE36A', 290, 760, 84],
+    [14.2, 16.1, 'SANS COMBAT', '#FFD93B', 300, 640, 74],
+    [17.2, 19.0, 'RÉSISTANCE ?', '#FFFFFF', 300, 640, 72],
+    [20.88, 23.7, 'PAS DE QUARTIER', '#FF4B4B', 320, 640, 72],
+    [25.76, 31.8, 'JOLLY ROGER', '#FFFFFF', 300, 640, 74],
+    [28.56, 31.8, 'JOLI ROUGE ?', '#FF4B4B', 300, 760, 74],
+    [33.84, 44.8, '1700', '#FFD93B', 260, 620, 130],
+    [35.28, 37.4, 'PIRATE FRANÇAIS', '#FFFFFF', 330, 745, 62],
+    [41.12, 44.8, 'UN SABLIER', '#FFFFFF', 330, 745, 62],
+    [43.17, 44.8, 'TON TEMPS EST COMPTÉ !', '#FF4B4B', 400, 1215, 54],
+    [50.16, 52.6, 'INNOCENT', '#FFFFFF', 300, 640, 80],
+    [52.72, 54.8, 'SURPRISE !', '#FFD93B', 300, 640, 90],
+    [57.76, 60.3, 'VICTOIRE !', '#7CE36A', 300, 640, 92],
+    [62.85, 65.6, '?!', '#FFFFFF', 330, 680, 130],
+  ],
+  poses: [
+    [0, 'wave'], [1.6, 'pointUp'], [4.9, 'hat'], [6.7, 'pointL'], [9.7, 'explain'], [11.3, 'up'], [12.5, 'pointL'], [14.1, 'hips'],
+    [16.35, 'hips'], [18.4, 'pointL'], [20.8, 'shrug'], [21.4, 'pointL'],
+    [23.95, 'pointUp'], [25.6, 'pointL'], [29.8, 'shrug'],
+    [32.0, 'hips'], [33.7, 'pointUp'], [35.6, 'pointL'], [42.1, 'pointUp'], [43.1, 'pointL'],
+    [45.0, 'hips'], [47.5, 'pointL'], [49.6, 'rest'], [51.2, 'pointL'], [52.7, 'up'], [53.6, 'pointL'],
+    [55.0, 'hips'], [55.4, 'pointFlag'], [57.7, 'up'], [59.0, 'hips'], [62.8, 'pointFlag'], [63.6, 'nervous'],
+    [65.85, 'pointViewer'], [68.2, 'belly'], [69.3, 'pointViewer'], [70.0, 'up'],
+  ],
+  moods: [[0, 'happy'], [1.6, 'mis'], [6.7, 'normal'], [16.3, 'serious'], [20.8, 'angry'], [23.9, 'curious'], [32.0, 'serious'],
+          [45.0, 'mis'], [49.6, 'happy'], [52.7, 'mis'], [55.0, 'happy'], [60.4, 'smug'], [62.8, 'shock'], [63.6, 'worried'], [65.8, 'mis']],
+  hook: { lines: [['POURQUOI LE', '#ffffff'], ['DRAPEAU PIRATE', '#FFD93B'], ['EST NOIR ?', '#FFD93B']], until: 4.9 },
+  end: { lines: [['ABONNE-TOI,', '#FFD93B'], ['MOUSSAILLON !', '#FFD93B']], from: 69.3, small: 'La prochaine énigme arrive bientôt' },
+  mainShipFlag: ts => (ts >= 19.0 && ts < 23.85) ? 'red' : (ts >= 47.5 && ts < 52.72) ? 'innocent' : 'pirate',
+  // fort flag: blue castle, lowered then replaced by the black flag when Bob takes the fort
+  poleFlag: ts => {
+    if (ts < 55.6) return { kind: 'fort', lower: 0 };
+    if (ts < 56.4) return { kind: 'fort', lower: ease((ts - 55.6) / 0.8) };
+    if (ts < 57.4) return { kind: 'jolly', lower: 1 - ease((ts - 56.4) / 1.0) };
+    if (ts < 61.3) return { kind: 'jolly', lower: 0 };
+    // ... until the fort's soldier puts his own flag back up
+    if (ts < 61.9) return { kind: 'jolly', lower: ease((ts - 61.3) / 0.6) };
+    if (ts < 62.6) return { kind: 'fort', lower: 1 - ease((ts - 61.9) / 0.7) };
+    return { kind: 'fort', lower: 0 };
+  },
+  worldFront: (ts, t) => drawSoldier(ts),
+  bobHop: ts => { const u = (ts - 62.8) / 0.32; return (u > 0 && u < 1) ? 55 * Math.sin(Math.PI * u) : 0; },
+  shake: ts => { if (ts > 52.72 && ts < 53.0) { const u = (ts - 52.72) / 0.28; return [Math.sin(ts * 90) * 10 * (1 - u), Math.cos(ts * 70) * 8 * (1 - u)]; } return [0, 0]; },
+  screen: ts => {
+    // S2 – drapeau noir (gros plan)
+    flagProp(ts, 6.88, 16.15, 'jolly', 105, 820, 270, 180);
+    // S3 – drapeau rouge (plan large, sur le rempart)
+    flagProp(ts, 19.0, 23.75, 'red', 95, 960, 250, 165);
+    // S4 – « joli rouge » (gros plan)
+    flagProp(ts, 28.56, 31.8, 'red', 105, 860, 250, 165);
+    // S5 – drapeau d'Emanuel Wynn (plan large)
+    flagProp(ts, 37.44, 44.85, 'wynn', 95, 950, 300, 195, ts > 41.12 && ts < 42.0);
+    // S6 – la ruse : faux drapeau qui se retourne en drapeau noir
+    const kind = ts < 52.72 ? 'innocent' : 'jolly';
+    flagProp(ts, 48.72, 54.85, kind, 105, 840, 270, 180, false, 52.72);
+  },
+};
+
+// soldier of the fort: walks in, lowers Bob's black flag, raises the fort flag, salutes
+function drawSoldier(ts) {
+  if (ts < 60.4) return;
+  const walkT = clamp((ts - 60.4) / 0.85, 0, 1);
+  const x = lerp(1220, 965, walkT), walking = walkT < 1;
+  const pulling = ts >= 61.25 && ts < 62.6, saluting = ts >= 62.6;
+  const step = walking ? Math.sin(ts * 22) : 0;
+  ctx.save(); ctx.translate(x, 1612 - Math.abs(step) * 8); const SC = 1.25; ctx.scale(SC, SC);
+  // rope along the pole while pulling
+  if (pulling) line((872 - x) / SC, -800, (872 - x) / SC, -200, '#d8c9a3', 4);
+  // legs + boots
+  line(-16, -150, -16 - step * 22, -10, OUT, 10); line(16, -150, 16 + step * 22, -10, OUT, 10);
+  ellipse(-28 - step * 22, -6, 24, 10, 0, '#3a2a1a'); ellipse(4 + step * 22, -6, 24, 10, 0, '#3a2a1a');
+  // coat
+  ctx.beginPath(); ctx.moveTo(-42, -330); ctx.lineTo(42, -330); ctx.lineTo(56, -140); ctx.lineTo(-56, -140); ctx.closePath(); fs('#2453b8', OUT, 5);
+  ctx.save(); ctx.beginPath(); ctx.moveTo(-42, -330); ctx.lineTo(42, -330); ctx.lineTo(56, -140); ctx.lineTo(-56, -140); ctx.closePath(); ctx.clip();
+  line(-40, -325, 50, -150, '#f2f2f2', 12); ctx.restore();
+  rr(-58, -165, 116, 16, 3); fs('#f2f2f2', OUT, 3);
+  // head + helmet + mustache
+  circle(0, -385, 48, SKIN, OUT, 5);
+  ctx.beginPath(); ctx.arc(0, -395, 54, Math.PI, 0); ctx.closePath(); fs('#9aa1a8', OUT, 5);
+  rr(-66, -402, 132, 14, 6); fs('#9aa1a8', OUT, 4);
+  circle(-18, -380, 6, OUT); circle(10, -380, 6, OUT);
+  ctx.beginPath(); ctx.moveTo(-30, -360); ctx.quadraticCurveTo(-8, -372, 14, -360); ctx.quadraticCurveTo(-8, -352, -30, -360); fs(OUT);
+  if (saluting) { ctx.beginPath(); ctx.arc(-6, -352, 12, 0.2, Math.PI - 0.2); ctx.strokeStyle = OUT; ctx.lineWidth = 4; ctx.stroke(); }
+  // arms
+  const arm = (sx, sy, hx, hy) => { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo((sx + hx) / 2 + 10, (sy + hy) / 2 + 20, hx, hy); ctx.strokeStyle = OUT; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.stroke(); circle(hx, hy, 15, SKIN, OUT, 4); };
+  if (pulling) {
+    const r = (872 - x) / SC, ph = Math.sin(ts * 12);
+    arm(-30, -315, r + 4, -400 + ph * 45); arm(30, -315, r + 4, -330 - ph * 45);
+  } else if (saluting) {
+    arm(30, -315, 60, -190); arm(-30, -315, -40, -415);
+  } else {
+    arm(-30, -315, -45 + step * 20, -200); arm(30, -315, 45 - step * 20, -200);
+  }
+  ctx.restore();
+}
+
+// flag on a short pole, popping in at a, flipping (squash) at flipAt
+function flagProp(ts, a, b, kind, px, top, fw, fh, pulse, flipAt) {
+  const v = vis(ts, a, b, .01, .3); if (v <= 0) return;
+  const s = popScale(ts, a);
+  ctx.save(); ctx.globalAlpha = Math.min(1, v * 4);
+  ctx.translate(px, top + fh + 140); ctx.scale(s, s); ctx.translate(-px, -(top + fh + 140));
+  line(px, top - 10, px, top + fh + 160, '#7a5128', 12);
+  circle(px, top - 14, 11, GOLD, OUT, 4);
+  let sx = 1;
+  if (flipAt) sx = Math.max(0.02, clamp(Math.abs(ts - flipAt) / 0.15, 0, 1));
+  const pz = pulse ? 1 + 0.06 * Math.sin(ts * 18) : 1;
+  ctx.save(); ctx.translate(px, top); ctx.scale(sx * pz, pz); ctx.translate(-px, -top);
+  wavingFlag(px + 6, top, fw, fh, ts, kind);
+  ctx.restore();
+  ctx.restore();
+}
+</script>
+<script src="engine.js"></script>
+</body></html>
