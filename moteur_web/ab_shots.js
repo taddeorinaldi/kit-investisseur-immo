@@ -1,5 +1,7 @@
 // ================= Les plans du bonus « À l'abordage ! » (temps local lt de chaque plan) =================
 const SH = {};
+// lèvres : Bob = window.MOUTH (via mouthAt), capitaine = window.MOUTH2
+function capM(t) { const M = window.MOUTH2; if (!M || !M.length) return 0; return M[Math.min(Math.round(t * 30), M.length - 1)] || 0; }
 function duelBg(t) { abSky(t, 0, 1150); abSea(t, 1150, 50); line(980, -200, 980, 1200, '#7a4a22', 40); abRail(1350); abDeck(t, 1350); }
 function bgMelee(t, s = 0.5) { drawMeleePair(t, 170, 1255, s, 0, 0); drawMeleePair(t, 900, 1262, s, 1, 1.7); }
 
@@ -21,15 +23,15 @@ SH.longuevue = (t, lt) => {
   abSky(t, t * 400, 1250); abSea(t, 1250, 260);
   drawShip(760, 1240, 0.5, t, { flag: 'corsair' });
   abSpeedLines(t, 10, 0, 'rgba(255,255,255,.55)');
-  drawPirate(t, 150, 1390, 0.8, { v: 0, act: 'point' }); drawPirate(t, 930, 1375, 0.78, { v: 1, act: lt > 0.9 ? 'cheer' : 'idle', flip: true });
-  const up = lt < 0.85;
+  drawPirate(t, 150, 1390, 0.8, { v: 0, act: 'point' }); drawPirate(t, 930, 1375, 0.78, { v: 1, act: lt > 1.2 ? 'cheer' : 'idle', flip: true });
+  const up = lt < 0.55;
   const pose = up ? pz([[-110, 60], [-40, 140]], [[150, -70], [76, -188]]) : pz([[-150, 85], [-82, 190]], [[150, 85], [82, 190]]);
-  drawBobFigure(t, { x: 500, y: 1180, s: 1.05, pose, mood: up ? 'serious' : 'mis', m: 0,
+  drawBobFigure(t, { x: 500, y: 1180, s: 1.05, pose, mood: up ? 'serious' : 'mis',
     extra: p => { if (up) { ctx.save(); ctx.translate(p.R[1][0], p.R[1][1] + 2); rr(-10, -16, 90, 32, 6); fs('#8a5527', OUT, 4); rr(78, -20, 80, 40, 6); fs(GOLD, OUT, 4); rr(156, -24, 30, 48, 6); fs('#8a5527', OUT, 4); ctx.restore(); } } });
   abBulwark(t, 1560);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  abTitle('EN VUE !', '#FFD93B', 300, 620, 96, lt, 0.1, 0.8);
-  abTitle('HÉ HÉ…', '#FFFFFF', 300, 620, 84, lt, 0.95, 1.55);
+  abTitle('EN VUE !', '#FFD93B', 300, 620, 96, lt, 0.05, 0.45);
+  abTitle('HÉ HÉ…', '#FFFFFF', 300, 620, 84, lt, 0.6, 1.95);
 };
 SH.canons = (t, lt) => {
   let [sx, sy] = [0, 0]; [0.3, 0.5, 0.7].forEach(f => { const s2 = abShake(lt, f, 26, 0.3); sx += s2[0]; sy += s2[1]; });
@@ -53,21 +55,21 @@ SH.canons = (t, lt) => {
   abTitle('BOUM !', '#FF4B4B', 540, 380, 150, lt, 0.3, 1.35);
 };
 SH.boulet = (t, lt) => {
-  const hit = 0.9, after = lt - hit;
+  const hit = 1.3, after = lt - hit;
   const [sx, sy] = abShake(lt, hit, 30, 0.4);
   abCam(540, 960, 1.0, sx, sy);
   abSky(t, lt * 2200, 2000);
   abSpeedLines(t, 12, 0.08);
-  const mx = after < 0 ? lerp(1500, 650, clamp((lt - 0.35) / 0.55, 0, 1)) : 650;
+  const mx = after < 0 ? lerp(1500, 650, clamp((lt - 0.75) / 0.55, 0, 1)) : 650;
   ctx.save(); ctx.translate(mx, 0);
   rr(-30, 820, 60, 1300, 10); fs('#7a4a22', OUT, 6);
   const top = () => { rr(-30, -200, 60, 1020, 10); fs('#7a4a22', OUT, 6); ctx.beginPath(); ctx.moveTo(-220, 200); ctx.quadraticCurveTo(0, 240, 220, 200); ctx.lineTo(240, 600); ctx.lineTo(-240, 600); ctx.closePath(); fs('#f4ead2', '#8c7d5c', 5); };
   if (after < 0) top(); else { ctx.save(); ctx.translate(0, 820); ctx.rotate(Math.min(1.5, after * after * 3.5)); ctx.translate(0, -820 - after * after * 300); top(); ctx.restore(); }
   ctx.restore();
-  if (after < 0) abBall(lt < 0.35 ? 420 : lerp(420, mx - 60, (lt - 0.35) / 0.55), 830, 44, 160, 0);
+  if (after < 0) abBall(lt < 0.75 ? 420 : lerp(420, mx - 60, (lt - 0.75) / 0.55), 830, 44, 160, 0);
   abFlash(mx - 20, 830, lt, hit, 1.5); abDebris(mx, 830, lt, hit, 12, 1.2);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  abTitle('CRAC !', '#FFD93B', 380, 520, 150, lt, hit, 1.35);
+  abTitle('CRAC !', '#FFD93B', 380, 520, 150, lt, hit, 1.75);
 };
 SH.riposte = (t, lt) => {
   const [sx, sy] = abShake(lt, 1.15, 24, 0.35);
@@ -76,7 +78,7 @@ SH.riposte = (t, lt) => {
   abRail(1300); abDeck(t, 1300);
   drawSailor(t, 200, 1080, 0.85, { panic: true }); drawSailor(t, 880, 1100, 0.8, { panic: true, flip: true });
   const angry = lt > 0.6;
-  drawCaptain(t, { x: 560, y: 1050, s: 1.05, mood: angry ? 'angry' : 'shock', m: angry && lt < 1.0 ? 0.8 : 0,
+  drawCaptain(t, { x: 560, y: 1050, s: 1.05, mood: angry ? 'angry' : 'shock', m: capM(t),
     arms: angry ? { L: [[-110, 90], [-120, 200]], R: [[160, -40], [300, -120]] } : { L: [[-140, -60], [-180, -200]], R: [[140, -60], [180, -200]] },
     sword: angry, swordAng: -0.6 });
   ctx.save(); ctx.translate(140, 1620); ctx.rotate(0.1);
@@ -98,12 +100,12 @@ SH.chapeau = (t, lt) => {
   const hop = flying ? Math.sin(Math.PI * clamp((lt - knock) / 0.3, 0, 1)) * 50 : 0;
   const bx = 540, by = 1120 - hop, bs = 1.15;
   drawBobFigure(t, { x: bx, y: by, s: bs, pose: flying ? pz([[-140, -60], [-185, -200]], [[140, -60], [185, -200]]) : pz([[-150, 85], [-82, 190]], [[150, 85], [82, 190]]),
-    mood: flying ? 'shock' : (lt > land ? 'smug' : 'mis'), m: 0, hat: !flying });
+    mood: flying ? 'shock' : (lt > land ? 'smug' : 'mis'), hat: !flying });
   if (flying) { const u = (lt - knock) / (land - knock); ctx.save(); ctx.translate(bx, by - Math.sin(u * Math.PI) * 520 * bs); ctx.rotate(u * Math.PI * 4); ctx.scale(bs, bs); ctx.translate(0, 240); drawHatShape(); ctx.restore(); }
   if (lt > 0.2 && lt < 0.6) { const u = (lt - 0.2) / 0.4; abBall(lerp(1300, -200, u), 760, 30, 200, 0); }
   abBulwark(t, 1560);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  abTitle('RATÉ !', '#FFD93B', 300, 560, 120, lt, land + 0.05, 1.55);
+  abTitle('RATÉ !', '#FFD93B', 300, 560, 120, lt, land + 0.05, 2.1);
 };
 SH.grappins = (t, lt) => {
   const close = easeOut(clamp((lt - 0.75) / 0.5, 0, 1)) * 140;
@@ -126,11 +128,11 @@ SH.cri = (t, lt) => {
   const [sx, sy] = abShake(lt, 0.1, 14, 1.3);
   abCam(540, 960, 1.0 + 0.06 * lt, sx, sy);
   abBurst(t, 540, 900);
-  drawBobFigure(t, { x: 540, y: 1330, s: 1.95, pose: pz([[-150, 60], [-90, 160]], [[160, -130], [205, -300]]), mood: 'angry', m: 0.95, shape: 'A', still: true,
+  drawBobFigure(t, { x: 540, y: 1330, s: 1.95, pose: pz([[-150, 60], [-90, 160]], [[160, -130], [205, -300]]), mood: 'angry', still: true,
     extra: p => abSword(p.R[1][0], p.R[1][1], -1.45, 1.1) });
   drawPirate(t, 110, 1640, 1.05, { v: 0, act: 'cheer' }); drawPirate(t, 975, 1620, 1.05, { v: 1, act: 'cheer', flip: true }); drawPirate(t, 300, 1760, 0.95, { v: 2, act: 'cheer' });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  abTitle("À L'ABORDAGE !", '#FFD93B', 540, 360, 112, lt, 0.1, 1.35);
+  abTitle("À L'ABORDAGE !", '#FFD93B', 540, 360, 112, lt, 0.1, 1.25);
 };
 SH.corde = (t, lt) => {
   const land = 1.5;
@@ -170,7 +172,7 @@ SH.melee = (t, lt) => {
   drawMeleePair(t, 210, 1300, 0.72, 0, 0.4); drawMeleePair(t, 870, 1315, 0.72, 2, 2.2);
   drawCaptain(t, { x: 820, y: 1090, s: 0.82, flip: true, mood: 'angry', arms: { L: [[-110, 90], [-120, 200]], R: [[150, 40], [250, 30]] }, sword: true, swordAng: -0.4 });
   const st = Math.sin(t * 16);
-  drawBobFigure(t, { x: lerp(60, 400, easeOut(lt / 0.9)), y: 1080, s: 0.82, pose: pz([[-150, 60], [-210, -40]], [[160, -40], [260, -60]]), mood: 'angry', m: 0.7, shape: 'A', legs: 'run', step: st, still: true, rot: 0.12,
+  drawBobFigure(t, { x: lerp(60, 400, easeOut(lt / 0.9)), y: 1080, s: 0.82, pose: pz([[-150, 60], [-210, -40]], [[160, -40], [260, -60]]), mood: 'angry', m: 0, legs: 'run', step: st, still: true, rot: 0.12,
     extra: p => abSword(p.R[1][0], p.R[1][1], -0.5, 1.0) });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   abTitle('CHARGE !', '#FFD93B', 330, 560, 120, lt, 0.05, 0.95);
@@ -246,11 +248,11 @@ SH.reddition = (t, lt) => {
   duelBg(t);
   drawSailor(t, 180, 1100, 0.75, { up: true }); drawSailor(t, 900, 1110, 0.72, { up: true, flip: true });
   drawPirate(t, 330, 1200, 0.7, { v: 0, act: 'hold' }); drawPirate(t, 1010, 1210, 0.66, { v: 2, act: 'hold', flip: true });
-  drawCaptain(t, { x: 600, y: 1080, s: 1.0, flip: true, mood: 'sad', hat: false, arms: { L: [[-140, -60], [-180, -200]], R: [[140, -60], [180, -210]] }, hanky: true });
+  drawCaptain(t, { x: 600, y: 1080, s: 1.0, flip: true, mood: 'sad', hat: false, m: capM(t), arms: { L: [[-140, -60], [-180, -200]], R: [[140, -60], [180, -210]] }, hanky: true });
   drawBobFigure(t, { x: 40, y: 1500, s: 1.25, pose: pz([[-150, 85], [-82, 190]], [[170, -20], [300, -60]]), mood: 'smug', m: 0,
     extra: p => abSword(p.R[1][0], p.R[1][1], -0.25, 1.0) });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  abTitle('JE ME RENDS !', '#FFFFFF', 600, 520, 92, lt, 0.3, 1.5);
+  abTitle('JE ME RENDS !', '#FFFFFF', 600, 520, 92, lt, 0.2, 2.15);
 };
 SH.drapeau = (t, lt) => {
   abCam(540, 960, 1.0);
@@ -262,10 +264,10 @@ SH.drapeau = (t, lt) => {
   abRail(1600); abDeck(t, 1600);
   const won = lt > 1.2;
   drawPirate(t, 780, 1330, 0.8, { v: 1, act: won ? 'cheer' : 'idle', flip: true }); drawPirate(t, 960, 1350, 0.78, { v: 2, act: won ? 'cheer' : 'idle', flip: true });
-  drawBobFigure(t, { x: 280, y: 1180, s: 0.9, pose: !won ? pz([[-110, 95], [-122, 205]], [[160, -40], [215, -170]]) : pz([[-140, -125], [-190, -265]], [[140, -125], [190, -265]]), mood: 'happy', m: 0 });
+  drawBobFigure(t, { x: 280, y: 1180, s: 0.9, pose: !won ? pz([[-110, 95], [-122, 205]], [[160, -40], [215, -170]]) : pz([[-140, -125], [-190, -265]], [[140, -125], [190, -265]]), mood: 'happy' });
   if (won) for (let i = 0; i < 24; i++) { const u = lt - 1.2, cx = (i * 97) % 1080, cy = -50 + u * (500 + (i * 53) % 400); ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 6 + i); ctx.fillStyle = ['#FFD93B', '#FF4B4B', '#7CE36A', '#ffffff'][i % 4]; ctx.fillRect(-10, -5, 20, 10); ctx.restore(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  abTitle('VICTOIRE !', '#7CE36A', 540, 480, 120, lt, 1.2, 1.75);
+  abTitle('VICTOIRE !', '#7CE36A', 540, 480, 120, lt, 1.2, 2.1);
 };
 SH.tresor = (t, lt) => {
   const op = clamp((lt - 0.4) / 0.5, 0, 1);
@@ -273,17 +275,17 @@ SH.tresor = (t, lt) => {
   abSky(t, 0, 1150); abSea(t, 1150, 40); abRail(1350); abDeck(t, 1350);
   drawPirate(t, 150, 1180, 0.85, { v: 0, act: op >= 1 ? 'cheer' : 'idle' }); drawPirate(t, 940, 1200, 0.8, { v: 2, act: op >= 1 ? 'cheer' : 'idle', flip: true });
   drawBobFigure(t, { x: 540, y: 960, s: 1.0, pose: op < 1 ? pz([[-140, 120], [-150, 250]], [[140, 120], [150, 250]]) : pz([[-140, -125], [-190, -265]], [[140, -125], [190, -265]]),
-    mood: op < 1 ? 'curious' : 'shock', m: lt > 1.3 && lt < 1.9 ? 0.5 : 0, shape: 'O' });
+    mood: op < 1 ? 'curious' : 'shock' });
   abChest(t, 540, 1560, 1.25, ease(op), op);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  abTitle('LE VRAI TRÉSOR…', '#FFD93B', 540, 430, 92, lt, 1.0, 2.4);
-  abTitle('LE FROMAGE !', '#FFFFFF', 540, 540, 92, lt, 1.3, 2.4);
+  abTitle('LE VRAI TRÉSOR…', '#FFD93B', 540, 430, 92, lt, 0.9, 3.0);
+  abTitle('LE FROMAGE !', '#FFFFFF', 540, 540, 92, lt, 2.55, 3.0);
 };
 SH.fin = (t, lt) => {
   abCam(540, 960, 1.0);
   abSky(t, t * 20, 1150); abSea(t, 1150, 30); abRail(1350); abDeck(t, 1350);
   drawPirate(t, 150, 1170, 0.82, { v: 1, act: 'cheer' }); drawPirate(t, 940, 1190, 0.82, { v: 0, act: 'cheer', flip: true });
-  drawBobFigure(t, { x: 540, y: 1000, s: 1.0, pose: pz([[-105, 95], [-122, 205]], [[150, -110], [200 + Math.sin(t * 14) * 30, -250]]), mood: 'happy', m: 0 });
+  drawBobFigure(t, { x: 540, y: 1000, s: 1.0, pose: pz([[-105, 95], [-122, 205]], [[150, -110], [200 + Math.sin(t * 14) * 30, -250]]), mood: 'happy' });
   abChest(t, 540, 1600, 1.0, 1, 0.6);
   drawPirate(t, 260, 1700, 0.9, { v: 2, act: 'cheer' });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
