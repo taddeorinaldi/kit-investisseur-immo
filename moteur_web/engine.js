@@ -316,7 +316,8 @@ function drawBobFigure(t, o) {
   ctx.save();
   ctx.translate(o.x, o.y); if (o.rot) ctx.rotate(o.rot); ctx.scale(o.s * (o.flip ? -1 : 1), o.s);
   const legs = o.legs || 'stand', st = o.step || 0;
-  if (legs === 'run') {
+  if (legs === 'none') { /* jambes dessinées à part (duel) */ }
+  else if (legs === 'run') {
     line(-30, 355, -30 - 70 * st, 545, OUT, 11); ellipse(-20 - 70 * st, 552, 40, 14, 0, OUT);
     poly([[26, 355], [58, 355], [51 + 70 * st, 545], [35 + 70 * st, 545]], '#a8743a', OUT, 5);
   } else if (legs === 'swing') {
