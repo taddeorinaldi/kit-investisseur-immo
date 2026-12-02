@@ -79,14 +79,57 @@ def drums(spec):
         if step in (2,6): add(snare(),t-OFF,g*0.8)
         if step==7: add(tom(150),t-OFF,g); add(tom(110),t+beat/2-OFF,g)
         t+=beat/2; k+=1
+def hiss(d=1.2):
+    n=int(d*SR); t=np.arange(n)/SR; x=rng.standard_normal(n); y=x-lp(x,3000)
+    crack=(rng.random(n)>0.996)*rng.standard_normal(n)*4
+    return (y*0.5+crack)*np.minimum(1,t/0.05)*np.minimum(1,(d-t)/0.2)
+def cough():
+    out=np.zeros(int(0.7*SR))
+    for k,t0 in enumerate([0.0,0.3]):
+        n=int(0.18*SR); t=np.arange(n)/SR; x=rng.standard_normal(n); y=lp(x,1800)-lp(x,250)
+        i=int(t0*SR); out[i:i+n]+=y*np.exp(-t/0.05)*np.minimum(1,t/0.005)*3
+    return out
+def step():
+    n=int(0.12*SR); t=np.arange(n)/SR; return (np.sin(2*np.pi*np.cumsum(np.linspace(140,80,n))/SR)*0.6+lp(rng.standard_normal(n),900)*1.5)*np.exp(-t/0.03)
+def knock():
+    n=int(0.25*SR); t=np.arange(n)/SR
+    return (np.sin(2*np.pi*520*t)*0.7+np.sin(2*np.pi*780*t)*0.4+lp(rng.standard_normal(n),3000)*0.6)*np.exp(-t/0.04)
+def ghost(d=2.2):
+    n=int(d*SR); t=np.arange(n)/SR; f=520+180*np.sin(2*np.pi*t/d*1.0)+12*np.sin(2*np.pi*6*t)
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.linspace(0,np.pi,n))*0.6
+def town(d):
+    n=int(d*SR); t=np.arange(n)/SR; x=lp(rng.standard_normal(n),1200)-lp(rng.standard_normal(n),250)
+    am=0.5+0.5*np.abs(np.sin(2*np.pi*0.7*t)*np.sin(2*np.pi*1.3*t+1)); return x*am*1.5
+def gull():
+    n=int(0.5*SR); t=np.arange(n)/SR; f=1800-900*t/0.5+120*np.sin(2*np.pi*14*t)
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.linspace(0,np.pi,n))**2*0.5
+def music(spec):
+    m=spec['music']; beat=60/m['bpm']; e=beat/2; t=m['from']; g=m['gain']; bar=0
+    def clave():
+        n=int(0.08*SR); tt=np.arange(n)/SR; return np.sin(2*np.pi*2500*tt)*np.exp(-tt/0.015)
+    def bongo(f):
+        n=int(0.18*SR); tt=np.arange(n)/SR; return np.sin(2*np.pi*np.cumsum(np.linspace(f*1.25,f,n))/SR)*np.exp(-tt/0.06)
+    def bass(f):
+        n=int(0.35*SR); tt=np.arange(n)/SR; return (np.sin(2*np.pi*f*tt)+0.3*np.sin(4*np.pi*f*tt))*np.exp(-tt/0.18)*np.minimum(1,tt/0.01)
+    roots=[110,146.8,164.8,110]
+    while t<m['to']:
+        for k in range(16):                     # 2 mesures en croches, clave son 3-2
+            tk=t+k*e
+            if tk>=m['to']: break
+            if k in (0,3,6,10,12): add(clave(),tk-OFF,g*0.9)
+            add(bongo(330 if k%2 else 250),tk-OFF,g*(0.5 if k%2 else 0.35))
+            if k in (3,7,11,15): add(bass(roots[(bar+k//8)%4]),tk-OFF,g*1.1)
+        t+=16*e; bar+=2
 LIB={'whoosh':lambda:whoosh(),'pop':lambda:pop(),'poplow':lambda:pop(380,900,0.11),'scrape':lambda:scrape(0.65),
      'toss':lambda:whoosh(0.5,300,1800),'splash':lambda:splash(),'splashs':lambda:splash(0.6),'crack':crack,
      'thud':lambda:thud(90,0.35,0.3),'thudbig':lambda:thud(55,0.6,0.6),'swish':lambda:whoosh(0.25,1500,5000),
-     'ding':ding,'boom':boom,'clang':clang,'squawk':squawk,'cheer':lambda:cheer(),'sparkle':sparkle,'whiz':lambda:whoosh(0.35,2000,6000),'flutter':lambda:flutter(),'rope':lambda:rope()}
+     'ding':ding,'hiss':lambda:hiss(),'cough':cough,'step':step,'knock':knock,'ghost':lambda:ghost(),'gull':gull,'boom':boom,'clang':clang,'squawk':squawk,'cheer':lambda:cheer(),'sparkle':sparkle,'whiz':lambda:whoosh(0.35,2000,6000),'flutter':lambda:flutter(),'rope':lambda:rope()}
 sea=lp(rng.standard_normal(N),500); sea/=np.abs(sea).max()
 tt=np.arange(N)/SR; out+=sea*(0.6+0.4*np.sin(2*np.pi*tt/7.0))*0.05
 for kind,t,g in spec['events']: add(LIB[kind](),t,g)
 if 'drums' in spec: drums(spec)
+if 'music' in spec: music(spec)
+if 'town' in spec: add(town(spec['town'][1]-spec['town'][0]),spec['town'][0]-OFF,spec['town'][2])
 print('peak',float(np.abs(out).max()))
 pk=float(np.abs(out).max())
 if pk>0.95: out*=0.95/pk   # pas d'écrêtage : on baisse tout plutôt que de saturer
