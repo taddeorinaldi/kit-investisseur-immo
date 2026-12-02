@@ -48,7 +48,9 @@ function estMouth(who, t) {
   }
   return [0, 'A'];
 }
-function bobMouth(t) { if (window.MOUTH && window.MOUTH.length) return [mouthAt(t), undefined]; return estMouth('bob', t); }
+// Bob parle à l'écran pendant ses répliques ET pendant la voix off (il raconte face caméra)
+let _realMouth = null;   // vraie voix chargée ? (une piste muette ne compte pas)
+function bobMouth(t) { if (_realMouth === null) _realMouth = !!(window.MOUTH && window.MOUTH.some(v => v > 0)); if (_realMouth) return [mouthAt(t), undefined]; const a = estMouth('bob', t); return a[0] > 0 ? a : estMouth('vo', t); }
 // ---------- sous-titres : 2–3 mots, tiers bas, mot clé en jaune ----------
 const CHUNKS = [];
 LINES.forEach((L, i) => {
@@ -82,7 +84,7 @@ const HIPS = pz([[-150, 85], [-82, 190]], [[150, 85], [82, 190]]);
 const SHRUG = pz([[-135, 50], [-215, -25]], [[135, 50], [215, -25]]);
 const BOBY = GROUND + 10 - 568 * 0.95;
 function bobAt(t, x, o = {}) {
-  const [m, shape] = o.speak ? bobMouth(t) : [0, undefined];
+  const [m, shape] = o.mute ? [0, undefined] : bobMouth(t);
   drawBobFigure(t, { x, y: o.y || BOBY, s: o.s || 0.95, pose: o.pose || REST, mood: o.mood || 'happy', m, shape, legs: o.walk ? 'run' : 'stand', step: o.walk ? Math.sin(t * 9) * 0.45 : 0, still: !!o.walk, extra: o.extra });
 }
 const NPCY = GROUND + 10 - 566 * 0.92;
