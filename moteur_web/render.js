@@ -27,6 +27,8 @@ function mouthEnvelope(audio) {
   const wordsFile = opt('--words'), inserts = (opt('--insert') || '').split(',').filter(Boolean).map(x => x.split(':').map(Number));
   // second personnage (ex. le capitaine) : --voice2 voix.wav --words2 mots.json -> window.MOUTH2 / MSHAPE2
   const voice2 = opt('--voice2'), words2 = opt('--words2');
+  // plusieurs personnages : --mouths fichier.json  {qui: {voice, words}} -> window.MOUTHS[qui] = {open, shape}
+  const mouthsFile = opt('--mouths');
   const mode = process.argv[2];
   let mouth = mouthEnvelope(voice), mshape = [];
   if (wordsFile) {
@@ -39,6 +41,11 @@ function mouthEnvelope(audio) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.resolve(DIR, pageFile));
   await page.evaluate(([m, sh]) => { window.MOUTH = m; window.MSHAPE = sh; }, [mouth, mshape]);
+  if (mouthsFile) {
+    const { buildLipsync } = require('./lipsync.js'); const M = JSON.parse(fs.readFileSync(mouthsFile, 'utf8')), out = {};
+    for (const [who, o] of Object.entries(M)) { const env = mouthEnvelope(o.voice); const ls = buildLipsync(JSON.parse(fs.readFileSync(o.words, 'utf8')).words, env, env.length, FPS, []); out[who] = { open: ls.open, shape: ls.shape }; }
+    await page.evaluate(m => { window.MOUTHS = m; }, out);
+  }
   if (voice2) {
     const env2 = mouthEnvelope(voice2); let m2 = env2, s2 = [];
     if (words2) { const { buildLipsync } = require('./lipsync.js'); const ls = buildLipsync(JSON.parse(fs.readFileSync(words2, 'utf8')).words, env2, env2.length, FPS, []); m2 = ls.open; s2 = ls.shape; }

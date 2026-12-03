@@ -20,7 +20,9 @@ const LINES = [
   { who: 'bob', a: 52.7, d: 2.2, text: "Ça, matelot… c'est une autre histoire !", keys: ['autre histoire'] },
   { who: 'bob', a: 55.2, d: 3.0, text: 'Abonne-toi, moussaillon : la prochaine énigme arrive bientôt !', keys: ['Abonne-toi'] },
 ];
-const SN_TOTAL = 63.0;
+// minutage réel des voix (sn_timing.js, produit par sn_build.py) : il remplace l'estimation
+if (window.SN_T) { SN_T.lines.forEach((o, i) => { LINES[i].a = o.a; LINES[i].d = o.d; }); window.WORDS = SN_T.words; }
+const SN_TOTAL = window.SN_T ? SN_T.total : 63.0;
 
 // ---------- minutage des mots : réel (window.WORDS[i]) ou estimé depuis le texte ----------
 const norm = w => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z'-]/g, '');
@@ -123,7 +125,7 @@ SH.hookB = (t, lt) => { // Bob tousse dans la fumée
   for (let j = 0; j < 7; j++) { const u = (lt * 0.7 + j / 7) % 1; ctx.save(); ctx.globalAlpha = 0.75 * (1 - u); circle(cx - 250 + Math.sin(j * 2.3 + lt) * 160, BOBY - 120 - u * 300, 40 + u * 70, '#d9d9d9'); ctx.restore(); }
 };
 SH.walk = (t, lt) => {
-  const camx = lerp(500, 1650, lt / 5.1); abCam(camx, 960, 1.0);
+  const wd = window.SN_T ? (SN_T.shots[3][1] - SN_T.shots[2][1]) : 5.1, camx = lerp(500, 1650, lt / wd); abCam(camx, 960, 1.0);
   havScene(t, camx, {}); bobAt(t, camx - 60, { walk: true });
 };
 SH.teach2 = (t, lt) => encounter(t, lt, 'teach', { npc: { mood: 'angry' } });
@@ -132,13 +134,13 @@ SH.jack2 = (t, lt) => encounter(t, lt, 'jack', { npc: { mood: 'happy' } });
 SH.jackCU = (t, lt) => closeUp(t, 'jack', { npc: { mood: 'happy', arms: { L: [[-150, 85], [-82, 190]], R: [[150, -60], [120, -230]] } } });
 SH.olon2 = (t, lt) => encounter(t, lt, 'olonnais', { npc: { mood: 'happy' } });
 SH.olonCU = (t, lt) => closeUp(t, 'olonnais', { npc: { mood: 'happy' } });
-SH.clerc2 = (t, lt) => encounter(t, lt, 'leclerc', { npc: { mood: 'happy' }, bobPose: lt > 4.6 ? pz([[-105, 95], [-122, 205]], [[140, 160], [70, 300]]) : POINT_R });
+SH.clerc2 = (t, lt) => encounter(t, lt, 'leclerc', { npc: { mood: 'happy' }, bobPose: lt > (window.SN_T ? SN_T.clercPoint : 4.6) ? pz([[-105, 95], [-122, 205]], [[140, 160], [70, 300]]) : POINT_R });
 SH.knock = (t, lt) => { // les deux jambes de bois se cognent
-  const b = ENC.leclerc, cx = doorX(b), [sx, sy] = [0.25, 0.6].reduce((a, f) => { const s2 = abShake(lt, f, 10, 0.2); return [a[0] + s2[0], a[1] + s2[1]]; }, [0, 0]);
+  const b = ENC.leclerc, cx = doorX(b), [sx, sy] = [0.12, 0.42].reduce((a, f) => { const s2 = abShake(lt, f, 10, 0.2); return [a[0] + s2[0], a[1] + s2[1]]; }, [0, 0]);
   abCam(cx - 20, 1150, 1.25, sx, sy); havScene(t, cx, { [b]: SIGNS[b] });
   const hop = f => (lt > f && lt < f + 0.25) ? Math.sin(Math.PI * (lt - f) / 0.25) * 30 : 0;
-  npcAt(t, 'leclerc', cx + 90, { mood: 'happy', float: hop(0.25) + hop(0.6) });
-  bobAt(t, cx - 150, { pose: HIPS, mood: 'happy', y: BOBY - hop(0.25) - hop(0.6) });
+  npcAt(t, 'leclerc', cx + 90, { mood: 'happy', float: hop(0.12) + hop(0.42) });
+  bobAt(t, cx - 150, { pose: HIPS, mood: 'happy', y: BOBY - hop(0.12) - hop(0.42) });
 };
 SH.anne2 = (t, lt) => encounter(t, lt, 'anne', { npc: { mood: 'happy' } });
 SH.anneCU = (t, lt) => closeUp(t, 'anne', { npc: { mood: 'happy', arms: { L: [[-150, 85], [-82, 190]], R: [[150, -40], [230, -120]] } } });
@@ -175,10 +177,10 @@ SH.cta = (t, lt) => {
   npcAt(t, 'anne', 760, { s: 0.8, mood: 'happy' });
   bobAt(t, 420, { speak: true, s: 0.92, pose: pz([[-105, 95], [-122, 205]], [[150, -110], [200 + Math.sin(t * 14) * 30, -250]]), mood: 'happy' });
 };
-const SN_SHOTS = [['hookA', 0], ['hookB', 1.45], ['walk', 2.75], ['teach2', 7.85], ['teachCU', 13.35], ['jack2', 14.9], ['jackCU', 19.65], ['olon2', 21.3], ['olonCU', 25.3],
+const SN_SHOTS = window.SN_T ? SN_T.shots : [['hookA', 0], ['hookB', 1.45], ['walk', 2.75], ['teach2', 7.85], ['teachCU', 13.35], ['jack2', 14.9], ['jackCU', 19.65], ['olon2', 21.3], ['olonCU', 25.3],
   ['clerc2', 26.7], ['knock', 32.85], ['anne2', 34.2], ['anneCU', 39.25], ['jacq2', 41.1], ['jacqCU', 45.15], ['jacqGhost', 46.8], ['group', 50.9], ['bobCU', 52.6], ['cta', 55.0]];
 // petits textes de réaction (relances toutes les 3–5 s)
-const POPS = [[13.9, 14.85, 'KOF ! KOF !', '#FFFFFF', 330, 520, 96], [33.05, 34.1, 'TOC ! TOC !', '#FFD93B', 540, 480, 110], [48.2, 50.7, 'OUUUH…', '#FFFFFF', 760, 480, 100], [51.9, 52.55, '?!', '#FFFFFF', 400, 520, 120]];
+const POPS = window.SN_T ? SN_T.pops : [[13.9, 14.85, 'KOF ! KOF !', '#FFFFFF', 330, 520, 96], [33.05, 34.1, 'TOC ! TOC !', '#FFD93B', 540, 480, 110], [48.2, 50.7, 'OUUUH…', '#FFFFFF', 760, 480, 100], [51.9, 52.55, '?!', '#FFFFFF', 400, 520, 120]];
 function snFrame(t) {
   let i = SN_SHOTS.length - 1; while (i > 0 && t < SN_SHOTS[i][1]) i--;
   const [name, a] = SN_SHOTS[i];
@@ -187,7 +189,7 @@ function snFrame(t) {
   if (i > 0 && t - a < 1 / 30) { ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(0, 0, 1080, 1920); }
   POPS.forEach(([a0, b0, txt, col, x, y, sz]) => abTitle(txt, col, x, y, sz, t, a0, b0));
   boxCard([["D'OÙ VIENNENT", '#FFFFFF'], ['LES SURNOMS PIRATES ?', '#FFD93B', 72]], t, -99, 2.6, 'Énigme pirate n°4');
-  boxCard([['ABONNE-TOI,', '#FFD93B'], ['MOUSSAILLON !', '#FFD93B']], t, 58.4, 99, 'Énigme pirate n°5 très bientôt…');
+  boxCard([['ABONNE-TOI,', '#FFD93B'], ['MOUSSAILLON !', '#FFD93B']], t, window.SN_T ? SN_T.endcard : 58.4, 99, 'Énigme pirate n°5 très bientôt…');
   drawSubs(t);
   if (t > SN_TOTAL - 0.4) { ctx.fillStyle = `rgba(0,0,0,${(t - (SN_TOTAL - 0.4)) / 0.4})`; ctx.fillRect(0, 0, 1080, 1920); }
 }

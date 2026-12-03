@@ -4,9 +4,10 @@
 </head>
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<script src="sn_timing.js"></script>
 <script>
 // Épisode 4 : « D'où viennent les surnoms pirates ? » — La Havane (aperçu sans voix)
-window.EP = { total: 63.0, frame: t => snFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+window.EP = { total: window.SN_T ? SN_T.total : 63.0, frame: t => snFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
 </script>
 <script src="ab_tools.js"></script>
 <script src="sn_world.js"></script>
