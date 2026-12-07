@@ -113,11 +113,15 @@ Je ne fais plus de vidéos à l'avance, pour ne pas avoir à les modifier.
 | 1 — Tricorne (bateau) | 479 | 8,2 s | 9,2 % | 0:01 | 5 abonnés, une seule vague de vues |
 | 2 — Pommes (avec teaser) | 797 → 818 | 9,1 s | 2,1 % | 0:01 | 2 vagues, pic de likes à 0:01, 49 likes, 1 abonné. Le teaser donnait la chute → on corrige |
 | 3 — Drapeau noir (fort, 1 min 10) | 214 (3 h) → 241 (28 h) | 11,4 s | 3,6 % | 0:02 | Une seule vague (TikTok arrête de pousser après ~4 h), pas de 2e vague. Pic de likes à 0:01 (25 %), 0 abonné, 16 % de la vidéo vue en moyenne, 9,6 % de visites du profil. La moitié part à 0:02, juste après « Ahoy, moussaillon ! » → plus jamais de salutation au début. Trop long (70 s), pas de sous-titres, plan d'ouverture statique. Le temps moyen ne suffit pas : c'est la rétention des 2 premières secondes qui décide de la diffusion. |
+| 4 — Surnoms pirates (La Havane, 64 s, 7 voix) | 257 (4 j) | 12,9 s | 4,1 % | 0:01 | Meilleur temps moyen et 20 % de la vidéo vue (record). 1 abonné. 21 % de spectateurs récurrents (nouveau). 1,7 % via la recherche (« pirate », « surnom pirate », « histoire bob lennon »). Toujours bloqué vers 250 vues : la moitié part avant 0:02. 1re image peu lisible (visage de Barbe Noire caché par le chapeau, la fumée grise et le titre), phrase d'accroche trop longue (3 s avant le mot fort). |
 
 Public : 99 % de non-abonnés, 96 % viennent du « Pour toi », 71 % ont 18–34 ans, 62 % d'hommes, 84 % de Français.
+Vidéo 4 (4 j) : 97 % de non-abonnés, 79 % de nouveaux spectateurs et 21 % de récurrents, 89 % « Pour toi », 75 % ont 18–34 ans, 69 % d'hommes, 85 % de Français.
 Vidéo 3 (28 h) : 97 % de non-abonnés, 87 % « Pour toi », 10 % profil, 75 % ont 18–34 ans, 69 % d'hommes, 79 % de Français.
 
-**À appliquer à la vidéo 4 (leçons de la vidéo 3)** : phrase choc + zoom + bruitage fort dès 0:00 (ni « Ahoy » ni salutation) ; changement de plan vers 1,5–2 s ; annoncer une récompense dès le début (« …et la fin va te surprendre ») ; sous-titres 2–3 mots ; 61–65 s maximum ; identité de série (« Énigme pirate n°4 ») et question en commentaire épinglé.
+**À appliquer à la vidéo 5 (leçons de la vidéo 4)** : 1re image lisible comme une miniature (un seul sujet net au centre, couleurs vives, pas de fumée ni de titre sur le visage) ; titre court sur une ligne ; mot choc dans la 1re seconde (phrase d'accroche de 5–6 mots max, ex. « Du feu sous son chapeau ! ») ; mouvement + bruitage dès l'image 0 et changement de plan vers 1 s ; mots-clés cherchés (« pirate ») dans le titre à l'écran et la description.
+
+**Appliqué à la vidéo 4 (leçons de la vidéo 3)** : phrase choc + zoom + bruitage fort dès 0:00 (ni « Ahoy » ni salutation) ; changement de plan vers 1,5–2 s ; annoncer une récompense dès le début (« …et la fin va te surprendre ») ; sous-titres 2–3 mots ; 61–65 s maximum ; identité de série (« Énigme pirate n°4 ») et question en commentaire épinglé.
 
 ---
 
