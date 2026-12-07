@@ -37,12 +37,19 @@ if total>65:
     T=1.0+ (total-64.5)/sum((p[2]-p[1]) for p in parts if p[0]=='bob'); T=round(min(T,1.12),3)
     lines,words,parts,total=build(T); print('Bob accéléré',T,'-> total',total)
 open('lp_timing.js','w').write('window.LP_T = '+json.dumps({'lines':lines,'words':{str(k):v for k,v in words.items()},'total':total},ensure_ascii=False)+';\n')
-def track(ps,out):
-    inputs=[];fc=[];lab=[]
-    for k,(who,a,b,d,tempo) in enumerate(ps):
-        inputs+=['-i',A+who+'.mp3']; fc.append(f"[{k}:a]aresample=44100,atrim={a}:{b},asetpts=N/SR/TB"+(f",atempo={tempo}" if tempo!=1 else "")+f",afade=t=in:d=0.02,adelay={int(d*1000)}:all=1[s{k}]"); lab.append(f"[s{k}]")
-    fc=";".join(fc)+";"+"".join(lab)+f"amix=inputs={len(ps)}:normalize=0,apad=whole_dur={total},atrim=0:{total}"
-    subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc,'-ac','1','-ar','44100',out],check=True)
+import numpy as np, wave
+def dec(f):
+    r=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar','44100','-'],capture_output=True,check=True).stdout
+    return np.frombuffer(r,np.int16).astype(np.float32)/32768
+def track(ps,out):            # placement à l'échantillon près (numpy) : plus de décalage
+    SR=44100; buf=np.zeros(int(total*SR)+1,np.float32); cache={}
+    for who,a,b,d,tempo in ps:
+        assert tempo==1, 'tempo non géré'
+        x=cache.setdefault(who,dec(A+who+'.mp3'))[int(a*SR):int(b*SR)].copy()
+        f=min(len(x),int(0.02*SR)); x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f)
+        i=int(round(d*SR)); n=min(len(x),len(buf)-i); buf[i:i+n]+=x[:n]
+    w=wave.open(out,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((np.clip(buf,-1,1)*32767).astype(np.int16).tobytes()); w.close()
 whos=sorted(set(p[0] for p in parts)); mouths={}
 for who in whos:
     ps=[p for p in parts if p[0]==who]; track(ps,A+f'track_{who}.wav')
@@ -50,5 +57,5 @@ for who in whos:
     json.dump({'words':ws},open(A+f'words_{who}.json','w'))
     if who!='bob': mouths[who]={'voice':A+f'track_{who}.wav','words':A+f'words_{who}.json'}
 json.dump(mouths,open(A+'mouths.json','w'))
-subprocess.run(['ffmpeg','-v','error','-y',*sum([['-i',A+f'track_{w}.wav'] for w in whos],[]),'-filter_complex',f"amix=inputs={len(whos)}:normalize=0",'-ac','1',A+'voices.wav'],check=True)
+mixv=sum(dec(A+f'track_{w}.wav') for w in whos); w_=wave.open(A+'voices.wav','wb'); w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(44100); w_.writeframes((np.clip(mixv,-1,1)*32767).astype(np.int16).tobytes()); w_.close()
 print('lignes',[(i,l['a'],round(l['a']+l['d'],2)) for i,l in enumerate(lines)])

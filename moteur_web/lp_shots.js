@@ -60,7 +60,7 @@ LINES.forEach((L, i) => {
   let cur = []; const push = () => { if (cur.length) CHUNKS.push({ line: i, words: cur, s: cur[0].s }); cur = []; };
   ALLW[i].forEach(w => { cur.push(w); if (cur.length >= 3 || /[.!?…:,]$/.test(w.w) || cur.map(x => x.w).join(' ').length > 16) push(); }); push();
 });
-CHUNKS.forEach((c, k) => { const nx = CHUNKS[k + 1]; c.e = nx && nx.line === c.line ? nx.s : Math.min(LEND(c.line) + 0.25, nx ? nx.s : 99); });
+CHUNKS.forEach((c, k) => { const nx = CHUNKS[k + 1]; c.s -= 0.04; c.e = Math.min(c.words[c.words.length - 1].e + 0.4, nx ? nx.s - 0.04 : 99); });
 function drawSubs(t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const L = LINES[c.line], k = backOut(clamp((t - c.s) / 0.12, 0, 1));
