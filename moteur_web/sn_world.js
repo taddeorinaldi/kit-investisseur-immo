@@ -164,6 +164,7 @@ function drawNPC(t, who, o) {
   if (sp.hat === 'plume') { ctx.beginPath(); ctx.ellipse(0, -232, 160, 34, 0, 0, 7); fs('#2f5d8a', OUT, 5); ctx.beginPath(); ctx.ellipse(0, -262, 80, 50, 0, Math.PI, 0); fs('#2f5d8a', OUT, 5); ctx.beginPath(); ctx.moveTo(40, -290); ctx.quadraticCurveTo(170, -420, 210, -270); ctx.quadraticCurveTo(140, -320, 50, -270); fs('#f2a93b', OUT, 3); }
   if (sp.hat === 'wide') { ctx.beginPath(); ctx.ellipse(0, -235, 175, 36, 0, 0, 7); fs('#5a3a1e', OUT, 5); ctx.beginPath(); ctx.ellipse(0, -262, 85, 55, 0, Math.PI, 0); fs('#5a3a1e', OUT, 5); rr(-85, -262, 170, 14, 3); fs('#2b1b10'); }
   if (sp.hat === 'morion') { ctx.beginPath(); ctx.moveTo(-170, -215); ctx.quadraticCurveTo(-120, -195, -90, -230); ctx.arc(0, -230, 90, Math.PI, 0); ctx.quadraticCurveTo(120, -195, 170, -215); ctx.quadraticCurveTo(0, -180, -170, -215); fs('#b9c2c9', OUT, 5); line(0, -320, 0, -235, '#8d969d', 8); }
+  if (sp.drawExtra) sp.drawExtra(t, o, m);   // chapeaux / accessoires propres à un épisode
   if (sp.fuses) { // mèches allumées sous le chapeau + fumée
     [[-120, -210], [-80, -200], [90, -200], [125, -212]].forEach(([fx, fy], i) => {
       line(fx, fy, fx + (i < 2 ? -14 : 14), fy + 46, '#6b5a3a', 6); const tx = fx + (i < 2 ? -14 : 14), ty = fy + 46;

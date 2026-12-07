@@ -120,10 +120,24 @@ def music(spec):
             add(bongo(330 if k%2 else 250),tk-OFF,g*(0.5 if k%2 else 0.35))
             if k in (3,7,11,15): add(bass(roots[(bar+k//8)%4]),tk-OFF,g*1.1)
         t+=16*e; bar+=2
+def boing():
+    n=int(0.5*SR); t=np.arange(n)/SR; f=420-260*t/0.5+60*np.sin(2*np.pi*18*t)*np.exp(-t/0.25)
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t/0.22)*0.9
+def tick():
+    n=int(0.04*SR); t=np.arange(n)/SR; return np.sin(2*np.pi*3200*t)*np.exp(-t/0.006)
+def trombone():
+    out=np.zeros(int(2.2*SR))
+    for k,(f,d) in enumerate([(233,0.35),(220,0.35),(208,0.35),(196,1.0)]):
+        n=int(d*SR); t=np.arange(n)/SR; fv=f*(1+0.012*np.sin(2*np.pi*5.5*t)*(k==3))
+        y=sum(np.sin(2*np.pi*np.cumsum(fv)/SR*h)/h for h in range(1,7))*np.minimum(1,t/0.03)*np.minimum(1,(d-t)/0.08)
+        i=int(sum(x[1] for x in [(233,0.35),(220,0.35),(208,0.35)][:k])*SR); out[i:i+n]+=lp(y,1400)*0.5
+    return out
+def clink():
+    n=int(0.6*SR); t=np.arange(n)/SR; return sum(np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,d in [(2400,.2),(3700,.12),(5200,.08)])*0.5
 LIB={'whoosh':lambda:whoosh(),'pop':lambda:pop(),'poplow':lambda:pop(380,900,0.11),'scrape':lambda:scrape(0.65),
      'toss':lambda:whoosh(0.5,300,1800),'splash':lambda:splash(),'splashs':lambda:splash(0.6),'crack':crack,
      'thud':lambda:thud(90,0.35,0.3),'thudbig':lambda:thud(55,0.6,0.6),'swish':lambda:whoosh(0.25,1500,5000),
-     'ding':ding,'hiss':lambda:hiss(),'cough':cough,'step':step,'knock':knock,'ghost':lambda:ghost(),'gull':gull,'boom':boom,'clang':clang,'squawk':squawk,'cheer':lambda:cheer(),'sparkle':sparkle,'whiz':lambda:whoosh(0.35,2000,6000),'flutter':lambda:flutter(),'rope':lambda:rope()}
+     'ding':ding,'boing':boing,'tick':tick,'trombone':trombone,'clink':clink,'hiss':lambda:hiss(),'cough':cough,'step':step,'knock':knock,'ghost':lambda:ghost(),'gull':gull,'boom':boom,'clang':clang,'squawk':squawk,'cheer':lambda:cheer(),'sparkle':sparkle,'whiz':lambda:whoosh(0.35,2000,6000),'flutter':lambda:flutter(),'rope':lambda:rope()}
 sea=lp(rng.standard_normal(N),500); sea/=np.abs(sea).max()
 tt=np.arange(N)/SR; out+=sea*(0.6+0.4*np.sin(2*np.pi*tt/7.0))*0.05
 for kind,t,g in spec['events']: add(LIB[kind](),t,g)
