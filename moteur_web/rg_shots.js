@@ -259,7 +259,7 @@ window.RG_SFX = (function () {
   add('thudbig', wordT(2, /^Faux/, 2.4), 0.22); add('scrape', A(3) - 0.05, 0.1);
   [4, 7, 8, 9, 11].forEach(i => add('pop', A(i) + 0.1, 0.14));
   add('cheer', A(5) + 0.7, 0.08); add('trombone', A(6) + 0.9, 0.13); add('thudbig', A(6) + 1.0, 0.2);
-  [0, 0.18, 0.33].forEach(d => add('knock', A(7) - 0.15 + d, 0.2)); add('thudbig', wordT(7, /^dés/, 1.6), 0.22);
+  [0, 0.15, 0.27].forEach(d => add('knock', A(7) - 0.5 + d, 0.14)); add('thudbig', wordT(7, /^dés/, 1.6), 0.22);
   [0, 0.3, 0.6].forEach(d => add('hiss', wordT(8, /^feux/, 1.1) + d, 0.1));
   for (let k = 0; k < 6; k++) add('step', A(10) + 0.5 + k * 0.2, 0.05);
   add('crack', TF, 0.35); add('crack', TF + 0.08, 0.3);
