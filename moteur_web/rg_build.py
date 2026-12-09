@@ -26,14 +26,20 @@ def seg_info(ws, x, nxt, prv=0.0):
         out.append({'w': t, 's': s, 'e': e})
     real = [w for w in ws if not re.fullmatch(PUN, w[0])]
     env, dt = rms_env(x); thr = 0.02
-    k = int(real[0][1] / dt); lo_k = int(max(0, prv) / dt); quiet = 0
+    if isinstance(prv, tuple):           # coupe calée sur le vrai silence entre deux répliques de la même voix
+        a = max(0, prv[1] - 0.04)
+        if out: out[0]['s'] = min(out[0]['s'], a + 0.04)
+        prv = None
+    else: a = None
+    k = int(real[0][1] / dt); lo_k = int(max(0, prv or 0) / dt); quiet = 0
     while k > lo_k:                      # on remonte tant qu'il y a du son (trous < 0,08 s tolérés)
         if env[k - 1] > thr: quiet = 0
         else:
             quiet += 1
             if quiet * dt >= 0.08: break
         k -= 1
-    a = max(prv, (k + quiet) * dt - 0.04, 0)
+    if a is None: a = max(prv, (k + quiet) * dt - 0.04, 0)
+    if isinstance(nxt, tuple): nxt = min(nxt[1], nxt[0] + 0.12) + 0.02   # fin = début du silence (+0,1 s)
     lo, hi = int(real[-1][1] / dt), min(len(env) - 1, int(min(nxt, ws[-1][2] + 0.4) / dt))
     last = lo
     for k in range(lo, hi + 1):
@@ -47,12 +53,25 @@ def build(T):
     segs = {'bob': split(scale(BOB)), 'coco': split(W.COCO), 'qm': split(W.QM)}
     order = ['bob', 'coco', 'bob', 'bob', 'bob', 'qm', 'bob', 'bob', 'bob', 'bob', 'qm', 'bob', 'bob', 'bob', 'bob', 'bob', 'bob']
     PAUSE = {4: 0.12, 7: 0.12, 9: 0.12, 11: 0.12, 13: 0.3, 15: 0.12}
+    CUT = {}                             # plus long silence entre la fin d'une réplique et le début de la suivante
+    for who, ss in segs.items():
+        env, dt = rms_env(X[who])
+        for j in range(len(ss) - 1):
+            r0 = [w for w in ss[j] if not re.fullmatch(PUN, w[0])][-1][1]
+            r1 = [w for w in ss[j + 1] if not re.fullmatch(PUN, w[0])][0][2]
+            best = (0, r0, r0); k0 = None
+            for k in range(int(r0 / dt), int(r1 / dt) + 1):
+                if env[k] < 0.02:
+                    if k0 is None: k0 = k
+                    if (k - k0 + 1) > best[0]: best = (k - k0 + 1, k0 * dt, (k + 1) * dt)
+                else: k0 = None
+            CUT[who, j] = best[1:]
     k = {'bob': 0, 'coco': 0, 'qm': 0}; src = []
     for who in order: src.append((who, segs[who][k[who]], k[who])); k[who] += 1
     t = 0.12; lines = []; words = {}; parts = []; bend = {}
     for i, (who, ws, j) in enumerate(src):
-        nxt = segs[who][j + 1][0][1] if j + 1 < len(segs[who]) else len(X[who]) / SR
-        prv = (bend[who] + 0.02) if who in bend else 0.0
+        nxt = CUT[who, j] if (who, j) in CUT else len(X[who]) / SR
+        prv = CUT[who, j - 1] if j else 0.0
         a, b, out = seg_info(ws, X[who], nxt, prv); bend[who] = b
         if i: t += 0.22 + PAUSE.get(i, 0)
         d = b - a
@@ -66,11 +85,50 @@ if total > 64.6:
     bob_len = sum(p[2] - p[1] for p in parts if p[0] == 'bob')
     T = round(min(1.12, bob_len / (bob_len - (total - 64.3))), 3)
     X, src, lines, words, parts, total = build(T); print('Bob accéléré x', T, '-> total', total)
-open('rg_timing.js', 'w').write('window.RG_T = ' + json.dumps({'lines': lines, 'words': {str(k): v for k, v in words.items()}, 'total': total, 'tempo': T}, ensure_ascii=False) + ';\n')
 def write(path, buf):
     w = wave.open(path, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(buf, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 NUM = {'20': 'vingt', '1721': 'mille sept cent vingt et un', '1718': 'mille sept cent dix-huit', '1724': 'mille sept cent vingt-quatre', '800': 'huit cents', '1': 'un', '3': 'trois', '4': 'quatre', '8': 'huit', '9': 'neuf'}
 def spoken(w): return re.sub(r'\d+', lambda m: NUM.get(m.group(0), m.group(0)), w)
+
+# ---------- recalage des mots sur le son ----------
+# Le minutage d'ElevenLabs dérive parfois de 0,1 à 0,3 s (mots étirés sur un silence « … », nombres).
+# On repère les zones où la voix sonne vraiment, on range chaque mot dans la zone la plus proche (dans l'ordre),
+# puis on répartit les mots de chaque zone selon leur nombre de syllabes.
+VOWG = re.compile(r"[aàâäeéèêëiîïoôöuùûüyœæ]+")
+def nsyl(w):
+    t = re.sub(r"[^a-zàâäéèêëîïôöùûüçœæ' -]", "", spoken(w).lower()); g = VOWG.findall(t)
+    n = len(g) - (1 if len(g) > 1 and re.search(r"(e|es|ent)$", t.split()[-1] if t.split() else "") else 0)
+    return max(1, n)
+def voiced(buf, thr=0.03, gap=0.12, minlen=0.06):
+    hop = SR // 100; n = len(buf) // hop; r = np.sqrt((buf[:n * hop].reshape(n, hop) ** 2).mean(1))
+    on = r > thr; reg = []; s0 = None
+    for i, v in enumerate(on):
+        if v and s0 is None: s0 = i
+        if not v and s0 is not None: reg.append([s0 / 100, i / 100]); s0 = None
+    if s0 is not None: reg.append([s0 / 100, n / 100])
+    m = []
+    for a, b in reg:
+        if m and a - m[-1][1] < gap: m[-1][1] = b
+        else: m.append([a, b])
+    return [r_ for r_ in m if r_[1] - r_[0] >= minlen]
+def realign(buf, groups):
+    R = voiced(buf)
+    for ws in groups:                       # une réplique à la fois : ses zones sont entre son début et sa fin
+        if not ws: continue
+        a0, b0 = ws[0]['s'] - 0.25, ws[-1]['e'] + 0.25
+        Z = [z for z in R if z[1] > a0 and z[0] < b0]
+        if not Z: continue
+        k = 0; assign = []
+        for w in ws:
+            mid = (w['s'] + w['e']) / 2
+            best = min(range(k, len(Z)), key=lambda j: 0 if Z[j][0] <= mid <= Z[j][1] else min(abs(mid - Z[j][0]), abs(mid - Z[j][1])))
+            k = best; assign.append(best)
+        for j, z in enumerate(Z):
+            idx = [i for i, a in enumerate(assign) if a == j]
+            if not idx: continue
+            tot = sum(nsyl(ws[i]['w']) for i in idx); t = z[0]; span = z[1] - z[0]
+            for i in idx:
+                d = span * nsyl(ws[i]['w']) / tot; ws[i]['s'] = round(t, 3); ws[i]['e'] = round(t + d, 3); t += d
 N = int(total * SR) + 1; tracks = {}; mouths = {}
 for who in ['bob', 'coco', 'qm']:
     buf = np.zeros(N, np.float32)
@@ -79,9 +137,11 @@ for who in ['bob', 'coco', 'qm']:
         x = X[who][int(a * SR):int(b * SR)].copy(); f = min(len(x), int(0.02 * SR)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
         i = int(round(d * SR)); n = min(len(x), N - i); buf[i:i + n] += x[:n]
     write(A + f'track_{who}.wav', buf); tracks[who] = buf
+    realign(buf, [words[i] for i in range(17) if src[i][0] == who])
     ws = [{'text': spoken(w['w']), 'type': 'word', 'start': w['s'], 'end': w['e']} for i in range(17) if src[i][0] == who for w in words[i]]
     json.dump({'words': ws}, open(A + f'words_{who}.json', 'w'))
     if who != 'bob': mouths[who] = {'voice': A + f'track_{who}.wav', 'words': A + f'words_{who}.json'}
 json.dump(mouths, open(A + 'mouths.json', 'w'))
 write(A + 'voices.wav', sum(tracks.values()))
+open('rg_timing.js', 'w').write('window.RG_T = ' + json.dumps({'lines': lines, 'words': {str(k): v for k, v in words.items()}, 'total': total, 'tempo': T}, ensure_ascii=False) + ';\n')
 print('lignes', [(i, l['a'], round(l['a'] + l['d'], 2)) for i, l in enumerate(lines)])
