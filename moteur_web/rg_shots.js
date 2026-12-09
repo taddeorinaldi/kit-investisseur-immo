@@ -74,6 +74,8 @@ function drawSubs(t) {
 }
 
 
+// instant d'un mot dans une réplique (minutage réel si dispo)
+function wordT(i, re, dflt) { const w = ALLW[i].find(o => re.test(o.w)); return w ? w.s : LINES[i].a + dflt; }
 // ---------- mise en scène ----------
 const REST = pz([[-105, 95], [-122, 205]], [[105, 95], [122, 205]]);
 const UP = pz([[-140, -125], [-190, -265]], [[140, -125], [190, -265]]);
@@ -117,10 +119,10 @@ SH.coco = (t, lt) => { abCam(540, 960, 1.0); beach(t, { noShip: true }); const m
   drawCocoTalk(t, 560, 1080, 1.7, m); ctx.save(); ctx.translate(560, 1080); ctx.scale(1.7, 1.7); ctx.translate(0, Math.sin(t * 6) * 6); nightcap(40, -215, 0.85, t, -0.15); ctx.restore(); };
 SH.wide = (t, lt) => { // « pas de règles ? » : l'équipage fait la fête… FAUX !
   abCam(540, 1000, 1.0); beach(t);
-  const faux = t > LEND(2) - 0.6;
+  const faux = t > wordT(2, /^Faux/, 2.4);
   crew(t, 170, 1090, 1.45, 0, faux ? 'idle' : 'cheer'); crew(t, 910, 1090, 1.45, 1, faux ? 'idle' : 'cheer', { flip: true });
   bob(t, 540, 970, 0.95, faux ? POINT_UP : EXPLAIN, faux ? 'serious' : 'smug');
-  ctx.setTransform(1, 0, 0, 1, 0, 0); stampText(t, LEND(2) - 0.6, 540, 640, 'FAUX !', 420);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); stampText(t, wordT(2, /^Faux/, 2.4), 540, 640, 'FAUX !', 420);
 };
 SH.scroll = (t, lt) => { // les articles de Roberts, 1721
   abCam(540, 960, 1.0); beach(t);
@@ -155,17 +157,17 @@ SH.dice = (t, lt) => { // article 3 : pas de jeux d'argent
   const r = clamp(lt / 0.55, 0, 1), hop = Math.abs(Math.sin(r * Math.PI * 3)) * (1 - r) * 120;
   die(430, 1150 - hop, 0.9, 0.3 + (1 - r) * 8, 5); die(540, 1140 - hop * 0.7, 0.9, -0.2 - (1 - r) * 6, 3);
   card(670, 1150, 0.9, 0.4, 'c'); card(760, 1160, 0.9, -0.3, 's'); coin(330, 1170, 0.9, 0.3); coin(360, 1150, 0.9, 1.0);
-  crew(t, 120, 1180, 1.2, 2, t > LINES[7].a + 1.6 ? 'idle' : 'laugh'); crew(t, 970, 1170, 1.2, 0, 'idle', { flip: true });
-  ctx.setTransform(1, 0, 0, 1, 0, 0); abCam(540, 1000, 1.0); stampX(t, LINES[7].a + 1.6, 560, 1150, 170);
+  crew(t, 120, 1180, 1.2, 2, t > wordT(7, /^dés/, 1.6) ? 'idle' : 'laugh'); crew(t, 970, 1170, 1.2, 0, 'idle', { flip: true });
+  ctx.setTransform(1, 0, 0, 1, 0, 0); abCam(540, 1000, 1.0); stampX(t, wordT(7, /^dés/, 1.6), 560, 1150, 170);
 };
 SH.night = (t, lt) => { // article 4 : extinction des feux à 20 h
   abCam(540, 1000, 1.0); beach(t, { night: true });
   line(-40, 640, 1120, 640, '#2b2b2b', 5);
-  [260, 540, 820].forEach((x, i) => { const off = LINES[8].a + 1.1 + i * 0.3; lantern(x, 640 + 66, t, 0.8, t < off ? 1 : 0); smokePuff(x, 750, t, off, 0.8); });
+  [260, 540, 820].forEach((x, i) => { const off = wordT(8, /^feux/, 1.1) + i * 0.3; lantern(x, 640 + 66, t, 0.8, t < off ? 1 : 0); smokePuff(x, 750, t, off, 0.8); });
   signBoard(540, 420, 'ARTICLE 4', 'FEUX ÉTEINTS À 20 H', t, LINES[8].a + 0.1);
   crew(t, 170, 1110, 1.35, 1, 'idle', { cap: true }); crew(t, 930, 1120, 1.3, 0, 'idle', { cap: true, flip: true });
   bob(t, 540, 990, 0.92, SHRUG, 'shock');
-  if (t > LINES[8].a + 1.8) { zzz(230, 950, t); zzz(980, 960, t + 0.5); }
+  if (t > wordT(8, /^feux/, 1.1) + 0.8) { zzz(230, 950, t); zzz(980, 960, t + 0.5); }
 };
 SH.duel = (t, lt) => { // article 8 : pas de bagarre à bord
   abCam(540, 1000, 1.0); beach(t, { shipX: 600 });
@@ -175,7 +177,7 @@ SH.duel = (t, lt) => { // article 8 : pas de bagarre à bord
 };
 SH.duel2 = (t, lt) => { // « Dos à dos… tournez… feu ! »
   abCam(540, 1010, 1.08); beach(t, { shipX: 640 });
-  const tf = LEND(10) - 0.3, sep = clamp((t - (LINES[10].a + 0.5)) / 1.1, 0, 1), turned = t > tf - 0.25;
+  const tf = wordT(10, /^feu/, 1.8), sep = clamp((t - (LINES[10].a + 0.5)) / 1.1, 0, 1), turned = t > tf - 0.25;
   qm(t, 540, 880, 0.6, { mood: t > tf ? 'shock' : 'normal', arms: { L: [[-110, 90], [-120, 200]], R: [[150, -60], [200, -220]] } });
   const x1 = lerp(470, 250, ease(sep)), x2 = lerp(640, 850, ease(sep)), st = sep > 0 && sep < 1 ? Math.sin(t * 12) * 0.4 : 0;
   const d1 = turned ? 1 : -1, d2 = turned ? -1 : 1;
@@ -188,19 +190,19 @@ SH.duel2 = (t, lt) => { // « Dos à dos… tournez… feu ! »
 SH.coins = (t, lt) => { // article 9 : 800 piastres
   abCam(540, 1000, 1.0); beach(t);
   signBoard(540, 430, 'ARTICLE 9', 'UN MEMBRE PERDU = 800 PIASTRES', t, LINES[11].a + 0.1);
-  const rich = t > LEND(11) - 1.0;
+  const rich = t > wordT(11, /^800/, 1.8);
   bob(t, 540, 990, 0.92, rich ? UP : EXPLAIN, rich ? 'happy' : 'serious');
-  ctx.setTransform(1, 0, 0, 1, 0, 0); coinRain(t, LEND(11) - 1.0, 2.2);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); coinRain(t, wordT(11, /^800/, 1.8), 2.2);
 };
 SH.peg = (t, lt) => { // « Ma jambe de bois ? J'attends toujours… »
   abCam(540, 1170, 1.35); beach(t);
   bob(t, 540, 960, 0.95, POINT_PEG, 'mis');
-  ctx.setTransform(1, 0, 0, 1, 0, 0); stampText(t, LINES[12].a + 1.5, 540, 560, 'IMPAYÉ !', 440);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); stampText(t, wordT(12, /^J'attends/, 1.5), 540, 560, 'IMPAYÉ !', 440);
 };
 SH.verdict = (t, lt) => {
   abCam(540, 900, 1.45); beach(t);
   bob(t, 540, 990, 0.95, POINT_UP, 'serious');
-  ctx.setTransform(1, 0, 0, 1, 0, 0); stampText(t, LINES[13].a + 1.0, 540, 560, 'VERDICT : ILS ONT EXISTÉ', 840);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); stampText(t, wordT(13, /^existé/, 1.0), 540, 560, 'VERDICT : ILS ONT EXISTÉ', 840);
 };
 SH.sea = (t, lt) => { // … jetés à la mer avant la capture
   abCam(540, 1000, 1.0); beach(t, { shipX: 700 });
@@ -234,8 +236,9 @@ SH.cta = (t, lt) => { // fin : abonne-toi… et le quartier-maître souffle la l
 // plans ancrés sur les répliques : [plan, réplique, décalage]
 const SHOTDEF = [['hook', 0, -99], ['hook2', 0, 0.95], ['coco', 1, -0.1], ['wide', 2, -0.1], ['scroll', 3, -0.1], ['vote', 4, -0.1], ['qm', 5, -0.1], ['vane', 6, -0.1],
   ['dice', 7, -0.2], ['night', 8, -0.1], ['duel', 9, -0.2], ['duel2', 10, -0.1], ['coins', 11, -0.2], ['peg', 12, -0.1], ['verdict', 13, -0.2], ['sea', 13, 2.4], ['book', 14, -0.1], ['comment', 15, -0.2], ['cta', 16, -0.2]];
-const RG_SHOTS = SHOTDEF.map(([n, i, o]) => [n, Math.max(0, LINES[i].a + o)]);
-const POPS = [[LEND(10) - 0.3, LEND(10) + 0.5, 'PAN !', '#FFD93B', 300, 720, 120], [LEND(10) - 0.22, LEND(10) + 0.5, 'PAN !', '#FFFFFF', 790, 820, 120]];
+const RG_SHOTS = SHOTDEF.map(([n, i, o]) => [n, Math.max(0, n === 'sea' ? wordT(13, /^mais/, 2.4) - 0.05 : LINES[i].a + o)]);
+const TF = wordT(10, /^feu/, 1.8);
+const POPS = [[TF, TF + 0.8, 'PAN !', '#FFD93B', 300, 720, 120], [TF + 0.08, TF + 0.8, 'PAN !', '#FFFFFF', 790, 820, 120]];
 function rgFrame(t) {
   let i = RG_SHOTS.length - 1; while (i > 0 && t < RG_SHOTS[i][1]) i--;
   const [name, a] = RG_SHOTS[i];
@@ -253,16 +256,16 @@ window.RG_SFX = (function () {
   const E = [], L = LINES, A = i => L[i].a, add = (k, t, g) => E.push([k, +t.toFixed(3), g]);
   RG_SHOTS.slice(1).forEach(([n, t]) => add('whoosh', t, 0.14));
   add('thudbig', 0, 0.15); add('hiss', 0.07, 0.3); add('squawk', A(1) + 0.05, 0.12);
-  add('thudbig', LEND(2) - 0.6, 0.22); add('scrape', A(3) - 0.05, 0.1);
+  add('thudbig', wordT(2, /^Faux/, 2.4), 0.22); add('scrape', A(3) - 0.05, 0.1);
   [4, 7, 8, 9, 11].forEach(i => add('pop', A(i) + 0.1, 0.14));
   add('cheer', A(5) + 0.7, 0.08); add('trombone', A(6) + 0.9, 0.13); add('thudbig', A(6) + 1.0, 0.2);
-  [0, 0.18, 0.33].forEach(d => add('knock', A(7) - 0.15 + d, 0.2)); add('thudbig', A(7) + 1.6, 0.22);
-  [0, 0.3, 0.6].forEach(d => add('hiss', A(8) + 1.1 + d, 0.1));
+  [0, 0.18, 0.33].forEach(d => add('knock', A(7) - 0.15 + d, 0.2)); add('thudbig', wordT(7, /^dés/, 1.6), 0.22);
+  [0, 0.3, 0.6].forEach(d => add('hiss', wordT(8, /^feux/, 1.1) + d, 0.1));
   for (let k = 0; k < 6; k++) add('step', A(10) + 0.5 + k * 0.2, 0.05);
-  add('crack', LEND(10) - 0.3, 0.35); add('crack', LEND(10) - 0.22, 0.3);
-  for (let k = 0; k < 10; k++) add('clink', LEND(11) - 0.8 + k * 0.17, 0.12); add('sparkle', LEND(11) - 0.9, 0.1);
-  add('knock', A(12) + 0.3, 0.2); add('knock', A(12) + 0.6, 0.2); add('thudbig', A(12) + 1.5, 0.22);
-  add('thudbig', A(13) + 1.0, 0.22); add('ding', A(13) + 1.05, 0.15); add('toss', A(13) + 2.4 + 0.35, 0.2); add('splash', A(13) + 2.4 + 1.15, 0.25);
+  add('crack', TF, 0.35); add('crack', TF + 0.08, 0.3);
+  for (let k = 0; k < 10; k++) add('clink', wordT(11, /^800/, 1.8) + 0.2 + k * 0.17, 0.12); add('sparkle', wordT(11, /^800/, 1.8), 0.1);
+  add('knock', A(12) + 0.3, 0.2); add('knock', A(12) + 0.6, 0.2); add('thudbig', wordT(12, /^J'attends/, 1.5), 0.22);
+  const SEA = wordT(13, /^mais/, 2.4) - 0.05; add('thudbig', wordT(13, /^existé/, 1.0), 0.22); add('ding', wordT(13, /^existé/, 1.0) + 0.05, 0.15); add('toss', SEA + 0.35, 0.2); add('splash', SEA + 1.15, 0.25);
   add('thud', A(14) - 0.05, 0.25); add('pop', A(15) + 0.2, 0.14); add('pop', A(15) + 1.7, 0.14);
   add('cheer', A(16), 0.08); add('ding', A(16) + 1.3, 0.18); add('hiss', LEND(16) + 0.5, 0.25);
   [2.6, 17, 31, 46].forEach(t => add('gull', t, 0.05));
