@@ -136,6 +136,8 @@ Vidéo 3 (28 h) : 97 % de non-abonnés, 87 % « Pour toi », 10 % profil, 75 % o
 - **Titre YouTube** : « Pourquoi … ? » + emoji + #shorts.
 - Ajoute « Personnage fictif, faits réels » dans la description des épisodes de la saga.
 
+- **Plus de commentaire épinglé** : TikTok ne le permet plus sur ce compte. La question pour les commentaires va dans la vidéo (dite par Bob) et à la fin de la description.
+
 ### Réponses aux commentaires
 - **Courtes, pas enfantines, avec un emoji maximum**, dans la voix de Bob.
 - Une question d'un abonné = **une idée de prochaine vidéo** (par exemple « avoir le cerveau en compote »). Propose de la faire en réponse vidéo.
