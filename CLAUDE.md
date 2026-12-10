@@ -182,3 +182,10 @@ Vidéo 3 (28 h) : 97 % de non-abonnés, 87 % « Pour toi », 10 % profil, 75 % o
 - **Volume des voix secondaires (Coco)** : les prises de Coco sortent 5 à 15 dB plus bas que Bob. Normaliser chaque réplique au niveau de Bob (environ −17 dB RMS, pic limité) avant le mixage.
 - **Mixage** : musique baissée sous la voix (sidechain), environ 16 dB sous la voix ; volume final −14 LUFS pour YouTube.
 - **Avant d'envoyer** : vérifier qu'aucune réplique ne chevauche la suivante et que chaque voix a un niveau proche de celui de Bob.
+
+## 12. « La vie de Bob » : nouvelle formule « décor vivant » (validée le 10 décembre 2026, épisode 2 prévu ce week-end)
+- **Bob en voix off** (le vieux Bob raconte), donc pas de synchro des lèvres. Images réalistes **gemini-3.1-flash-image**, 9:16, 2K, avec la référence Bob enfant (`70JV7UjScsIe5W03nP6l`) branchée. Test réussi : ~460 crédits par image (insister sur les taches de rousseur dans la consigne).
+- **Animation en code** (`saga/parallax_demo.py`) : détourage de Bob (birefnet-v2-bg-removal, ~15 crédits), décor reconstitué derrière lui, effet de profondeur, fumée, lumière qui vacille, braises, flash + tremblement au canon, grain. Bruitages avec `moteur_web/sfx_lib.py`.
+- **Un seul vrai clip** (kling-2.5-turbo, ~2 130 crédits) pour les 2 premières secondes.
+- Budget d'un épisode d'une minute : **environ 8 400 crédits** (contre ~47 000 avec l'ancienne formule). Toujours annoncer le devis exact avant de lancer.
+- Flow ElevenLabs du test : `NT7SxLPMt0pU4Bkqzk87`. Avant de commencer l'épisode 2 : vérifier les faits de 1708 et demander les stats de l'épisode 1 réaliste.
