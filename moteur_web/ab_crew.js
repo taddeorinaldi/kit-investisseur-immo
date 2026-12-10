@@ -39,6 +39,7 @@ function drawPirate(t, x, y, s, o = {}) {
   const arm = (a, h, sword, ang) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(h[0], h[1]); ctx.strokeStyle = OUT; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke(); if (sword) abSword(h[0], h[1], ang, 0.8); circle(h[0], h[1], 15, SKIN, OUT, 4); };
   const w = Math.sin(t * 8 + ph);
   if (act === 'cheer') { arm(sh[0], [-tw - 40, -120 + w * 15], false); arm(sh[1], [tw + 40, -130 - w * 15], true, -1.3); }
+  else if (act === 'fight' && o.hand) { arm(sh[0], [-tw - 30, 80], false); arm(sh[1], o.hand, true, o.swAng); }   // main imposée (duels de fond)
   else if (act === 'fight') { const f = Math.sin(t * 9 + ph); arm(sh[0], [-tw - 30, 80], false); arm(sh[1], [tw + 70 + f * 25, 0 - f * 40], true, -0.4 + f * 0.5); }
   else if (act === 'throw') { const a = t * 14 + ph; arm(sh[0], [-tw - 20, 100], false); arm(sh[1], [tw + Math.cos(a) * 60, -110 + Math.sin(a) * 40], false); }
   else if (act === 'laugh') { arm(sh[0], [-10, th * 0.6], false); arm(sh[1], [10, th * 0.65], false); }

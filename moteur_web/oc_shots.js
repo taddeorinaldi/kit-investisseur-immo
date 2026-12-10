@@ -467,7 +467,8 @@ window.OC_SFX = (function () {
     add('clang', F.tb + 0.45, 0.22); add('boing', F.tb + 0.5, 0.14); add('swish', F.lift - 0.1, 0.14);
     add('swish', F.cut - 0.12, 0.22); add('thud', F.cut, 0.2);
     // mêlée après le signal : un choc à chaque étincelle des paires du premier plan
-    const m0 = F.sig + 0.95, m1 = F.am[1]; [0, 1.3, 2.6].forEach(ph => { for (let k = 0; k < 40; k++) { const tc = (Math.PI / 2 - ph + 2 * Math.PI * k) / 9; if (tc > m0 && tc < m1) add('clang', tc, 0.07); } });
+    const m0 = F.sig + 0.95, m1 = F.am[1]; [0, 1.3, 2.6].forEach(ph => melClashTimes(m0, m1, ph).forEach(tc => add('clang', tc, 0.07)));
+    [[F.fc, [0.3, 1.9]], [F.sw, [0.3, 1.9]], [[F.fa[0], F.f0], [0.9, 2.3]]].forEach(([sp, phs]) => phs.forEach(ph => melClashTimes(sp[0], sp[1], ph).forEach(tc => add('clang', tc, 0.035))));
     add('cheer', m0, 0.1); }
   add('thudbig', wordT('l75', /^s'écroule/, 2.5) + 0.9, 0.35); add('hiss', A('l77') + 0.3, 0.12); add('hiss', wordT('l78', /^justesse/, 4), 0.25);
   add('gull', A('l80') + 1.0, 0.06); add('splash', A('l82') + 0.5, 0.15); add('ghost', wordT('l82', /^nagé/, 4), 0.12);

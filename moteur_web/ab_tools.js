@@ -158,7 +158,8 @@ function drawSailor(t, x, y, s, o = {}) {
   ctx.beginPath(); ctx.arc(0, -55 + b, 52, Math.PI, 0); ctx.closePath(); fs('#2453b8', OUT, 4); circle(0, -108 + b, 9, '#f4f4f4', OUT, 3);
   circle(-16, -42 + b, 6, OUT); circle(16, -42 + b, 6, OUT);
   if (o.panic) ellipse(0, -18 + b, 10, 13, 0, '#6a0f14', OUT, 3); else line(-12, -20 + b, 12, -20 + b, OUT, 4);
-  if (o.fight) { const ph = Math.sin(t * 9 + (o.phase || 0)); line(-40, 20, -70, 110, OUT, 9); circle(-70, 110, 15, SKIN, OUT, 4);
+  if (o.fight && o.hand) { line(-40, 20, -70, 110, OUT, 9); circle(-70, 110, 15, SKIN, OUT, 4); line(40, 20, o.hand[0], o.hand[1], OUT, 9); abSword(o.hand[0], o.hand[1], o.swAng, 0.8); circle(o.hand[0], o.hand[1], 15, SKIN, OUT, 4); }
+  else if (o.fight) { const ph = Math.sin(t * 9 + (o.phase || 0)); line(-40, 20, -70, 110, OUT, 9); circle(-70, 110, 15, SKIN, OUT, 4);
     const hx = 95 + ph * 20, hy = 10 - ph * 40; line(40, 20, hx, hy, OUT, 9); abSword(hx, hy, -0.4 + ph * 0.5, 0.8); circle(hx, hy, 15, SKIN, OUT, 4); }
   else if (o.up) { line(-40, 20, -80, -80 + b, OUT, 9); line(40, 20, 80, -80 + b, OUT, 9); circle(-80, -80 + b, 15, SKIN, OUT, 4); circle(80, -80 + b, 15, SKIN, OUT, 4); }
   else { line(-40, 20, -70, 110, OUT, 9); line(40, 20, 70, 110, OUT, 9); circle(-70, 110, 15, SKIN, OUT, 4); circle(70, 110, 15, SKIN, OUT, 4); }

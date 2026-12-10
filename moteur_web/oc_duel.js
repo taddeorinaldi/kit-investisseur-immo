@@ -62,8 +62,46 @@ function ocDuelPair(t, LK, RK, lt, o = {}) {
   return now;
 }
 // mêlée de fond (pirates contre marins du roi) : pieds sur le pont
-function ocMelee(t, list) { list.forEach(([x, s, v, ph]) => drawMeleePair(t, x, 905 - 255 * s, s, v, ph)); }
-const MELEE_BG = [[170, 0.62, 0, 0.3], [1760, 0.62, 1, 1.9]];
+// ---------- duels de fond : les lames se rencontrent vraiment (attaque, parade, riposte) ----------
+// Repère de la paire : origine = centre de la paire, en haut du torse du pirate ; unités = s.
+// Une clé : u (fraction du cycle), P / S = { h:[x,y], a } (main + angle de lame, monde) ou { c:[x,y], a, f } (point de contact visé),
+// dp / ds = avancée du corps du pirate / du marin.
+const MEL_P = 1.5, MEL_LP = 164, MEL_LS = 156;   // durée d'un cycle, longueur de lame (pirate, marin)
+const MEL_KEYS = [
+  { u: 0.00, P: { h: [-80, 20], a: -0.5 }, S: { h: [80, 25], a: Math.PI + 0.5 }, dp: 0, ds: 0 },
+  { u: 0.17, P: { h: [-100, -40], a: -2.4 }, S: { h: [78, 20], a: Math.PI + 0.75 }, dp: -8, ds: 0 },
+  { u: 0.30, P: { c: [5, -70], a: -0.25, f: 0.55 }, S: { c: [5, -70], a: Math.PI + 1.25, f: 0.45 }, dp: 22, ds: 4, clash: [5, -70] },
+  { u: 0.42, P: { c: [14, -64], a: -0.32, f: 0.5 }, S: { c: [14, -64], a: Math.PI + 1.15, f: 0.42 }, dp: 26, ds: 8 },
+  { u: 0.55, P: { h: [-80, 20], a: -0.5 }, S: { h: [80, 25], a: Math.PI + 0.5 }, dp: 0, ds: 0 },
+  { u: 0.67, P: { h: [-82, 18], a: -0.75 }, S: { h: [100, -40], a: 2 * Math.PI - 0.74 }, dp: 0, ds: 8 },
+  { u: 0.80, P: { c: [-5, -15], a: -1.2, f: 0.45 }, S: { c: [-5, -15], a: Math.PI + 0.15, f: 0.55 }, dp: -4, ds: -22, clash: [-5, -15] },
+  { u: 0.90, P: { c: [-12, -20], a: -1.1, f: 0.42 }, S: { c: [-12, -20], a: Math.PI + 0.22, f: 0.5 }, dp: -8, ds: -26 },
+  { u: 1.00, P: { h: [-80, 20], a: -0.5 }, S: { h: [80, 25], a: Math.PI + 0.5 }, dp: 0, ds: 0 },
+];
+MEL_KEYS.forEach(k => [['P', MEL_LP], ['S', MEL_LS]].forEach(([w, L]) => { const q = k[w]; if (q.c) q.h = [q.c[0] - Math.cos(q.a) * L * q.f, q.c[1] - Math.sin(q.a) * L * q.f]; }));
+function melState(u) {
+  let i = 0; while (i + 1 < MEL_KEYS.length - 1 && MEL_KEYS[i + 1].u <= u) i++;
+  const A = MEL_KEYS[i], B = MEL_KEYS[i + 1], k = ease(clamp((u - A.u) / (B.u - A.u), 0, 1)), L = (a, b) => a + (b - a) * k;
+  return { ph: [L(A.P.h[0], B.P.h[0]), L(A.P.h[1], B.P.h[1])], pa: L(A.P.a, B.P.a), sh: [L(A.S.h[0], B.S.h[0]), L(A.S.h[1], B.S.h[1])], sa: L(A.S.a, B.S.a), dp: L(A.dp, B.dp), ds: L(A.ds, B.ds) };
+}
+const melOff = ph => ph / (2 * Math.PI) * MEL_P;
+function ocMeleePair(t, x, y, s, v, ph) {
+  const tc = t + melOff(ph), u = ((tc % MEL_P) + MEL_P) % MEL_P / MEL_P, M = melState(u);
+  const sc = v === 2 ? 0.85 : 1, kp = s * sc, ks = s * 0.95;   // le pirate n°2 est plus petit : on recale sa lame sur sa taille
+  const px = x + (-150 + M.dp) * s, sx = x + (150 + M.ds) * s, sy = y + 10 * s;
+  const W = q => [x + q[0] * s, y + q[1] * s];
+  // la main du pirate est placée pour que SA lame (plus courte si petit) touche le même point
+  const lp = MEL_LP * kp, pw = W(M.ph), pt = [pw[0] + Math.cos(M.pa) * MEL_LP * s, pw[1] + Math.sin(M.pa) * MEL_LP * s];
+  const phw = [pt[0] - Math.cos(M.pa) * lp, pt[1] - Math.sin(M.pa) * lp];
+  const ls = MEL_LS * s, shw0 = W(M.sh), st = [shw0[0] + Math.cos(M.sa) * MEL_LS * s, shw0[1] + Math.sin(M.sa) * MEL_LS * s];
+  const shw = [st[0] - Math.cos(M.sa) * 205 * 0.8 * ks, st[1] - Math.sin(M.sa) * 205 * 0.8 * ks];
+  drawSailor(t, sx, sy, ks, { fight: true, flip: true, hand: [-(shw[0] - sx) / ks, (shw[1] - sy) / ks], swAng: Math.PI - M.sa });
+  drawPirate(t, px, y, s, { v, act: 'fight', hand: [(phw[0] - px) / kp, (phw[1] - y) / kp], swAng: M.pa });
+  MEL_KEYS.forEach(k => { if (!k.clash) return; const t0 = tc - u * MEL_P + k.u * MEL_P - melOff(ph); const c = W(k.clash); abSpark(c[0], c[1], t, t0, 0.55 * s / 0.6); });
+}
+function melClashTimes(t0, t1, ph) { const out = [], o = melOff(ph); for (let n = Math.floor((t0 + o) / MEL_P) - 1; n * MEL_P - o < t1; n++) MEL_KEYS.forEach(k => { if (k.clash) { const tc = n * MEL_P - o + k.u * MEL_P; if (tc >= t0 && tc < t1) out.push(tc); } }); return out; }
+function ocMelee(t, list) { list.forEach(([x, s, v, ph]) => ocMeleePair(t, x, 905 - 255 * s, s, v, ph)); }
+const MELEE_BG = [[270, 0.6, 0, 0.3], [1650, 0.6, 1, 1.9]];
 // un plan de duel : pistes, chocs (étincelles + secousse), caméra
 function ocDuel(t, lt, LK, RK, clashes, o = {}) {
   const b = interpTrack(LK, lt), c = interpTrack(RK, lt);

@@ -13,7 +13,7 @@ SH.c5_ambush = (t, lt, o) => {
   const u = t - m0; cam(1.02 + 0.02 * u, 960, 560, ...shake(u, 0, 18, 0.4));
   deckL(t, { mood: 'dawn', hatch: 1, hatchX: 960 });
   for (let i = 0; i < 3; i++) abSmoke(250 + i * 700, 650, t, t - ((u + i * 0.5) % 1.5), 1.3);
-  ocMelee(t, [[1600, 0.55, 1, 0.8], [330, 0.55, 2, 2.0]]);
+  ocMelee(t, [[720, 0.5, 1, 0.8], [1290, 0.5, 2, 2.0]]);
   ocMelee(t, [[420, 0.9, 0, 0], [1020, 0.95, 1, 1.3], [1560, 0.9, 2, 2.6]]);
   if (u < 0.05) { scr(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, 1920, 1080); }
   scr(); abTitle('À L\'ABORDAGE !', '#FFD93B', 960, 160, 100, t, m0 + 0.1, m0 + 1.4);
@@ -88,10 +88,10 @@ SH.c5_high = (t, lt) => {
 // 5) LE GÉANT CONTINUE DE SE BATTRE… puis s'écroule en armant un pistolet
 SH.c5_fall = (t, lt) => {
   const F = FTm();
-  if (t < F.f0) return playPlan(t, F.faPlan, { smoke: true, meleeList: [[170, 0.62, 2, 0.9], [1760, 0.62, 0, 2.3]] });
+  if (t < F.f0) return playPlan(t, F.faPlan, { smoke: true, meleeList: [[270, 0.6, 2, 0.9], [1650, 0.6, 0, 2.3]] });
   const u = clamp((t - F.f0) / 0.9, 0, 1);
   cam(1.02, 960, 540, ...shake(t, F.f0 + 0.9, 20, 0.5)); deckL(t, { mood: 'dawn', ropes: false });
-  ocMelee(t, [[200, 0.6, 2, 1.1]]);
+  ocMelee(t, [[270, 0.6, 2, 1.1]]);
   ctx.save(); ctx.translate(DX, DY); ocFencer(t, 'L', 'maynard', interpTrack([K0L({ hx: 200, fF: [320, FLOOR], fB: [90, FLOOR], mood: 'shock', aR: [150, 40, 230, 80], sw: 0.35, bent: 125 })], 0), []); ctx.restore();
   ctx.save(); ctx.translate(1060, 905); ctx.rotate(ease(u) * 1.42);
   drawNPC(t, 'teach', { x: 0, y: -566 * 0.86, s: 0.86, m: 0, mood: u > 0.5 ? 'shock' : 'angry', arms: ARMS.pistol, still: u > 0, flip: true });
