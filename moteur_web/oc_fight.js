@@ -61,6 +61,7 @@ SH.c5_swords = (t, lt) => {
       after: (S) => { const q = beltPt(S.C); abSpark(q[0], q[1], u, 0.45, 1.1); } });
     if (u < 1 / 30) { scr(); ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(0, 0, 1920, 1080); }
     scr(); abTitle('TCHING !', '#ffffff', 700, 200, 100, u, 0.45, 0.9); nameTag('LE SABRE SE TORD !', 960, 960, t, F.tb + 0.6, '#FFD93B', 54);
+    if (u > 0.5) { const q = beltPt(interpTrack(BEND_R, u)), sx = (q[0] + DX - 540 - DX) * 1.25 + 960, sy = (q[1] + DY - 520) * 1.25 + 540; arrowTag('LA CARTOUCHIÈRE', sx, sy, t, F.tb + 0.5); }
     return;
   }
   const u = t - (F.lift - 0.15); // Barbe Noire lève son sabre
@@ -88,7 +89,11 @@ SH.c5_high = (t, lt) => {
 // 5) LE GÉANT CONTINUE DE SE BATTRE… puis s'écroule en armant un pistolet
 SH.c5_fall = (t, lt) => {
   const F = FTm();
-  if (t < F.f0) return playPlan(t, F.faPlan, { smoke: true, meleeList: [[270, 0.6, 2, 0.9], [1650, 0.6, 0, 2.3]] });
+  if (t < F.f0) { // c'est le marin écossais (et les autres) qui continuent le combat ; Maynard, sabre tordu, recule
+    playPlan(t, F.faPlan, { smoke: true, whoL: 'scot', meleeList: [[270, 0.6, 2, 0.9], [1650, 0.6, 0, 2.3]] });
+    if (t - F.fa[0] < 2.2) { scr(); nameTag('LE MARIN ÉCOSSAIS', 520, 140, t, F.fa[0] + 0.1, '#ffffff', 44); }
+    return;
+  }
   const u = clamp((t - F.f0) / 0.9, 0, 1);
   cam(1.02, 960, 540, ...shake(t, F.f0 + 0.9, 20, 0.5)); deckL(t, { mood: 'dawn', ropes: false });
   ocMelee(t, [[270, 0.6, 2, 1.1]]);
@@ -100,3 +105,11 @@ SH.c5_fall = (t, lt) => {
   if (u > 0.2) hatFloat(lerp(1150, 1650, ease((u - 0.2) / 0.8)), 860, 0.5, (u - 0.2) * 6);
   if (t - F.f0 < 1 / 30) { scr(); ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(0, 0, 1920, 1080); }
 };
+
+// étiquette avec flèche pointant un objet (coordonnées écran)
+function arrowTag(txt, x, y, t, t0) {
+  const k = clamp((t - t0) / 0.2, 0, 1); if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = k; const lx = x + 170, ly = y + 170;
+  line(lx - 40, ly - 40, x + 30, y + 30, '#FFD93B', 9); poly([[x + 12, y + 12], [x + 52, y + 22], [x + 22, y + 52]], '#FFD93B');
+  ctx.restore(); nameTag(txt, lx + 120, ly + 10, t, t0, '#FFD93B', 44);
+}

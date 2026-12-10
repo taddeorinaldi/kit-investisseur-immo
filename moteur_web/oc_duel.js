@@ -15,8 +15,29 @@ function bentSword(x, y, ang, straight, bend) { // sabre tordu : la lame plie ap
   circle(-2, 0, 9, '#dfe5ea', OUT, 3);
   ctx.restore();
 }
+// le marin écossais (torse articulé) : marinière, béret à pompon
+function scotTorso(t, s, A, mood, m) {
+  ctx.save(); ctx.translate(0, -330 * s); ctx.scale(s, s);
+  const arm = (a, side) => { const sh = [side * 58, -22]; line(sh[0], sh[1], a[0][0], a[0][1], OUT, 16); line(a[0][0], a[0][1], a[1][0], a[1][1], OUT, 16); };
+  arm(A.L, -1);
+  rr(-72, -45, 144, 380, 22); fs('#ffffff', OUT, 6);
+  ctx.save(); rr(-72, -45, 144, 380, 22); ctx.clip(); for (let i = 0; i < 10; i++) { ctx.fillStyle = '#2453b8'; ctx.fillRect(-80, -30 + i * 38, 160, 15); } ctx.restore();
+  rr(-72, -45, 144, 380, 22); fs(null, OUT, 6);
+  circle(0, -150, 96, SKIN, OUT, 6);
+  const er = mood === 'shock' ? 14 : 10; ellipse(-34, -165, er, er, 0, OUT); ellipse(34, -165, er, er, 0, OUT);
+  const ang = mood === 'angry' ? 1 : 0; line(-58, -195 - ang * 6, -14, -190 + ang * 8, OUT, 7); line(58, -195 - ang * 6, 14, -190 + ang * 8, OUT, 7);
+  [[-40, -120], [40, -120]].forEach(([x, y]) => circle(x, y, 7, '#e9a07a'));   // joues rouges
+  if (m > 0.08) ellipse(0, -95, 20, 8 + 16 * m, 0, '#6a0f14', OUT, 3); else line(-18, -98, 18, -98, OUT, 5);
+  ellipse(0, -232, 118, 36, 0.06, '#2a3f7a', OUT, 5); circle(0, -270, 18, '#c8202e', OUT, 4);
+  arm(A.R, 1); circle(A.L[1][0], A.L[1][1], 17, SKIN, OUT, 4); circle(A.R[1][0], A.R[1][1], 17, SKIN, OUT, 4);
+  ctx.restore();
+}
 function ocLegs(who, hip, knee, f, s, sign) {
-  if (who === 'maynard') {
+  if (who === 'scot') { // marin : pantalon de toile large, pieds nus dans des souliers noirs
+    line(hip[0], hip[1], knee[0], knee[1], '#f4efe4', 28 * s); line(knee[0], knee[1], f[0], f[1] - 30 * s, '#f4efe4', 28 * s);
+    line(hip[0], hip[1], knee[0], knee[1], OUT, 3); line(knee[0], knee[1], f[0], f[1] - 30 * s, OUT, 3);
+    ellipse(f[0] + sign * 14 * s, f[1] - 10 * s, 40 * s, 15 * s, 0, '#1b1b1b', OUT, 3);
+  } else if (who === 'maynard') {
     line(hip[0], hip[1], knee[0], knee[1], '#f2f2f2', 22 * s); line(knee[0], knee[1], f[0], f[1] - 40 * s, '#f2f2f2', 22 * s);
     line(hip[0], hip[1], knee[0], knee[1], OUT, 3); line(knee[0], knee[1], f[0], f[1] - 40 * s, OUT, 3);
     rr(f[0] - 28 * s + sign * 6 * s, f[1] - 52 * s, 56 * s, 56 * s, 10 * s); fs('#1b1b1b');
@@ -42,7 +63,12 @@ function ocFencer(t, side, who, st, ghosts) {
   if (who === 'maynard') {
     drawCaptain(t, { x: 0, y: -330 * s, s, legs: 'none', still: true, mood, hat: false, m: st.m || 0, arms });
     if (st.hat !== false) { ctx.save(); ctx.translate(0, -330 * s); ctx.scale(s, s); ctx.translate(0, 8); ctx.scale(0.95, 0.95); TRICORNE_OR(); ctx.restore(); }
-  } else drawNPC(t, st.hat === false ? 'teachBare' : who, { x: 0, y: -330 * s, s, m: st.m || 0, mood, arms, still: true, noLegs: true });
+  } else if (who === 'scot') scotTorso(t, s, arms, mood, st.m || 0);
+  else {
+    drawNPC(t, st.hat === false ? 'teachBare' : who, { x: 0, y: -330 * s, s, m: st.m || 0, mood, arms, still: true, noLegs: true });
+    // la cartouchière (boîte à munitions en cuir) sur le baudrier : c'est elle que frappe le sabre de Maynard
+    ctx.save(); ctx.translate(0, -330 * s); ctx.scale(s, s); rr(-26, 118, 64, 46, 8); fs('#6b3f1b', OUT, 5); rr(-30, 114, 72, 18, 6); fs('#4e2c12', OUT, 4); circle(6, 140, 6, GOLD, OUT, 2); ctx.restore();
+  }
   ctx.translate(0, -330 * s); ctx.scale(s, s);
   if (st.pistol) { ctx.save(); ctx.translate(st.aR[2], st.aR[3]); ctx.rotate(st.sw); pistol(-10, 0, 0, 1); ctx.restore(); circle(st.aR[2], st.aR[3], 15, SKIN, OUT, 4); }
   else if (st.armed !== false) {
