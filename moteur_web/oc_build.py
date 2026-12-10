@@ -98,18 +98,26 @@ for C in CH:
     cnt = [sum(1 for tk in pt.split() if spoken(tk)) for pt in parts]
     assert len(parts) == len(C['ids']) and sum(cnt) == len(W), (C['name'], len(parts), len(C['ids']), sum(cnt), len(W))
     env = rms_env(buf); thr = max(0.006, 0.03 * np.percentile(np.abs(buf), 99.5))
-    k = 0; segs = []
-    for i, c in zip(C['ids'], cnt):
-        ww = W[k:k + c]; k += c
-        s0, e0 = ww[0]['start'], ww[-1]['end']
-        # resserre sur l'énergie réelle (les fins de mots d'ElevenLabs incluent souvent la pause)
-        f0, f1 = int(max(0, s0 - 0.12) * 100), int(min(dur, e0 + 0.15) * 100)
+    groups = []; k = 0
+    for c in cnt: groups.append(W[k:k + c]); k += c
+    # points de coupe : le creux d'énergie entre la fin d'une réplique et le début de la suivante
+    cutp = [0.0]
+    for g1, g2 in zip(groups, groups[1:]):
+        e1, s2 = g1[-1]['end'], g2[0]['start']
+        lo, hi = min(e1, s2) - 0.12, s2 + 0.02
+        lo = max(lo, g1[-1]['start'] + 0.05)
+        f0, f1 = int(lo * 100), max(int(lo * 100) + 1, int(hi * 100))
+        cutp.append((f0 + int(np.argmin(env[f0:f1]))) / 100 + 0.005)
+    cutp.append(dur)
+    segs = []
+    for j, (i, ww) in enumerate(zip(C['ids'], groups)):
+        L0, L1 = cutp[j], cutp[j + 1]
+        f0, f1 = int(L0 * 100), int(L1 * 100)
         on = np.nonzero(env[f0:f1] > thr)[0]
-        a = (f0 + on[0]) / 100 if len(on) else s0; b = (f0 + on[-1] + 1) / 100 if len(on) else e0
-        a = min(a, s0 + 0.05); b = max(b, ww[-1]['start'] + min(0.35, ww[-1]['end'] - ww[-1]['start']), a + 0.2)
-        if e0 - b > 0.3: print('  fin resserrée', i, round(e0, 2), '->', round(b, 2))
+        a = max(L0, (f0 + on[0]) / 100 - 0.03) if len(on) else ww[0]['start']
+        b = min(L1, (f0 + on[-1] + 1) / 100 + 0.06) if len(on) else min(L1, ww[-1]['end'])
         segs.append((a, b))
-        a0, b0 = max(0, a - 0.04), min(dur, b + 0.10)
+        a0, b0 = a, b
         disp = words_of(LINES[LID[i]]['text']); real = [d for d in disp if ISW(d)]
         if len(real) == len(ww):
             it = iter(ww); ws = []
@@ -121,6 +129,16 @@ for C in CH:
         x = buf[int(a0 * SR):int(b0 * SR)].copy(); f = int(0.015 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
         clips[i] = (x, [(w, s - a0, e - a0) for w, s, e in ws])
     print(C['name'], round(dur, 2), 's', [float(round(b - a, 2)) for a, b in segs])
+
+# ---------- Coco au niveau de Bob : chaque réplique ramenée à -17 dB RMS (pic limité en douceur) ----------
+for L in LINES:
+    if L['who'] != 'coco': continue
+    x, ws = clips[L['id']]; r = np.sqrt((x ** 2).mean()) + 1e-9
+    g = min(10 ** (-17 / 20) / r, 10 ** (16 / 20)); y = x * g
+    pk = np.abs(y).max()
+    if pk > 0.9: y = 0.9 * np.tanh(y / 0.9)
+    print('coco', L['id'], 'gain %+.1f dB' % (20 * np.log10(g)), 'pic %.2f' % pk)
+    clips[L['id']] = (y.astype(np.float32), ws)
 
 # ---------- timeline (même mise en page que l'estimation d'oc_lines.js) ----------
 CARD = 3.0; t = 0.1; lines = []; cards = []; words = []; place = []
