@@ -310,7 +310,7 @@ SH.c5_jump2 = (t, lt) => { const u = clamp(lt / 0.8, 0, 1); cam(1.0, 960, 560, .
 SH.c5_ambush = (t, lt) => { const sig = wordT('l70', /^jaillissent/, 2.5); const op = clamp((t - sig + 0.2) / 0.25, 0, 1); cam(1.0, 960, 560, ...shake(t, sig, 24, 0.6)); deckL(t, { mood: 'dawn', hatch: op, hatchX: 960 });
   npc(t, 'teach', 1500, 360, 0.8, { mood: op > 0 ? 'shock' : 'happy', flip: true });
   for (let i = 0; i < 6; i++) { const u = clamp((t - sig - i * 0.12) / 0.5, 0, 1); if (u <= 0) continue; const x = 960 + (i - 2.5) * 220 * u, y = 760 - Math.sin(u * Math.PI) * 360 - u * 120; sailor(t, x, y, 1.1, { fight: true, flip: i > 2 }); }
-  maynard(t, 560, lerp(900, 380, clamp((t - sig) / 0.5, 0, 1)), 0.8, { mood: 'angry', arms: ARMS.sword, sword: true, swordAng: -1.6 }); deckL._over = true;
+  if (t > sig - 0.05) maynard(t, 560, lerp(900, 380, clamp((t - sig) / 0.5, 0, 1)), 0.8, { mood: 'angry', arms: ARMS.sword, sword: true, swordAng: -1.6 }); deckL._over = true;
   scr(); if (t < sig) abTitle('LE SIGNAL !', '#FFD93B', 960, 160, 100, t, wordT('l70', /^signal/, 1.5), sig); };
 SH.c5_face = (t, lt) => { const p1 = wordT('l72', /^coups/, 3), hit = wordT('l72', /^touché/, 4.5); cam(1.05, 960, 520, ...shake(t, p1, 16, 0.5)); deckL(t, { mood: 'dawn', ropes: false });
   maynard(t, 600, 420, 0.82, { mood: 'angry', arms: ARMS.pistol }); pistolAt(600 + 290 * 0.82, 420 - 20 * 0.82, 1, 0.9);
@@ -421,7 +421,7 @@ const OC_SHOTS = SHOTDEF.map(([n, id, off, o]) => [n, Math.max(0, off instanceof
 CARDS.forEach(c => OC_SHOTS.push(['card', c.a, { n: c.n, title: c.title, card: true }]));
 OC_SHOTS.sort((a, b) => a[1] - b[1]);
 function ocFrame(t) {
-  patchFlags();
+  patchFlags(); initDuel();
   let i = OC_SHOTS.length - 1; while (i > 0 && t < OC_SHOTS[i][1]) i--;
   const [name, a, o] = OC_SHOTS[i];
   ctx.save(); SH[name](t, t - a, o); ctx.restore();
@@ -456,16 +456,27 @@ window.OC_SFX = (function () {
   add('gull', A('l49') + 0.4, 0.06); add('clink', A('l51') + 0.5, 0.12); add('clink', A('l51') + 2.5, 0.12); add('cheer', A('l51') + 0.3, 0.06); add('ghost', wordT('l53', /^diable/, 3), 0.16);
   add('rope', A('l57') + 0.2, 0.12); add('crack', wordT('l57', /^câble/, 1.5), 0.3); add('thudbig', wordT('l58', /^s'échouent/, 2.2), 0.3); for (let k = 0; k < 5; k++) add('splash', wordT('l58', /^jettent/, 3.5) + k * 0.45 + 0.9, 0.12);
   add('clink', A('l59') + 0.3, 0.14);
-  for (let k = 0; k < 8; k++) add('boom', A('l62') + 0.05 + k * 0.07, 0.24); add('crack', A('l63') + 0.3, 0.2); add('boom', A('l64') + 0.1, 0.2);
+  for (let k = 0; k < 8; k++) add('boom', A('l62') + 0.05 + k * 0.07, 0.13); add('crack', A('l63') + 0.3, 0.2); add('boom', A('l64') + 0.1, 0.2);
   add('ding', wordT('l65', /^génie/, 2), 0.16); for (let k = 0; k < 5; k++) add('step', wordT('l65', /^descendre/, 4.5) + k * 0.35, 0.1);
   for (let k = 0; k < 5; k++) { add('toss', A('l68') + 0.2 + k * 0.35, 0.1); add('boom', A('l68') + 1.0 + k * 0.35, 0.18); }
   add('thudbig', A('l69') + 0.8, 0.25); add('thudbig', wordT('l70', /^jaillissent/, 2.5), 0.3); add('cheer', wordT('l70', /^jaillissent/, 2.5) + 0.1, 0.12);
   add('crack', wordT('l72', /^coups/, 3), 0.35); add('crack', wordT('l72', /^coups/, 3) + 0.35, 0.35);
-  for (let k = 0; k < 4; k++) add('clang', A('l73') + 0.2 + k * 0.4, 0.18); add('boing', wordT('l73', /^tord/, 4), 0.14); add('swish', A('l74') + 1.1, 0.2);
+  { const F = ocFightTimes();
+    fightClashes(F.swPlan, F.tb).concat(fightClashes(F.faPlan, F.f0)).forEach(c => add('clang', c, 0.17));
+    F.swPlan.concat(F.faPlan).forEach(([n, a]) => add('swish', a + 0.15, 0.08));
+    add('clang', F.tb + 0.45, 0.22); add('boing', F.tb + 0.5, 0.14); add('swish', F.lift - 0.1, 0.14);
+    add('swish', F.cut - 0.12, 0.22); add('thud', F.cut, 0.2);
+    // mêlée après le signal : un choc à chaque étincelle des paires du premier plan
+    const m0 = F.sig + 0.95, m1 = F.am[1]; [0, 1.3, 2.6].forEach(ph => { for (let k = 0; k < 40; k++) { const tc = (Math.PI / 2 - ph + 2 * Math.PI * k) / 9; if (tc > m0 && tc < m1) add('clang', tc, 0.07); } });
+    add('cheer', m0, 0.1); }
   add('thudbig', wordT('l75', /^s'écroule/, 2.5) + 0.9, 0.35); add('hiss', A('l77') + 0.3, 0.12); add('hiss', wordT('l78', /^justesse/, 4), 0.25);
   add('gull', A('l80') + 1.0, 0.06); add('splash', A('l82') + 0.5, 0.15); add('ghost', wordT('l82', /^nagé/, 4), 0.12);
   add('thudbig', wordT('l85', /^pendus/, 4.5), 0.22); add('crack', wordT('l87', /^tiré/, 1.5), 0.35); add('sparkle', A('l89') + 0.2, 0.14);
   add('thudbig', A('l90') + 0.2, 0.2); [/^piège/, /^boire/, /^gouverneur/].forEach((re, k) => add('pop', wordT('l91', re, 1.5 + k * 1.5), 0.14)); add('splash', A('l92') + 0.2, 0.1); add('ding', wordT('l95', /^pirate/, 2.5), 0.15);
   add('pop', wordT('l96', /^cale/, 4), 0.14); add('pop', wordT('l96', /^pont/, 6), 0.14); add('ding', wordT('l97', /^abonne/, 1.8), 0.18); add('cheer', wordT('l97', /^abonne/, 1.8), 0.08);
-  return { total: OC_TOTAL, off: 0, events: Ev, music: { from: 0, to: OC_TOTAL - 0.6, bpm: 100, gain: 0.03 } };
+  const C = n => (CARDS.find(c => c.n === n) || { a: 0 }).a;
+  const cues = [[0, 'tension'], [C(0), 'title'], [C(1) - 0.2, 'shanty'], [C(2) - 0.2, 'tension'], [C(3) - 0.2, 'sly'], [C(4) - 0.2, 'hunt'], [A('l50') - 0.3, 'night'],
+    [C(5) - 0.2, 'dawn'], [A('l62') - 0.15, 'battle'], [A('l80') - 0.2, 'aftermath'], [C(6) - 0.2, 'sad'], [C(7) - 0.2, 'ending']];
+  Ev.forEach(e => { if (e[0] === 'hiss') e[2] *= 0.07; });   // le souffle de sfx_lib est très fort : on le ramène au niveau des autres
+  return { total: OC_TOTAL, off: 0, events: Ev, cues };
 })();

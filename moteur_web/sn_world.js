@@ -100,7 +100,7 @@ function drawNPC(t, who, o) {
   ctx.translate(o.x, o.y - (o.float || 0)); ctx.scale(s * (o.flip ? -1 : 1), s);
   // jambes
   const st = o.step || 0;
-  if (sp.woman) { line(-30, 350, -32 - 40 * st, 560, OUT, 11); line(30, 350, 32 + 40 * st, 560, OUT, 11); ellipse(-40 - 40 * st, 566, 32, 12, 0, OUT); ellipse(40 + 40 * st, 566, 32, 12, 0, OUT); }
+  if (o.noLegs) {} else if (sp.woman) { line(-30, 350, -32 - 40 * st, 560, OUT, 11); line(30, 350, 32 + 40 * st, 560, OUT, 11); ellipse(-40 - 40 * st, 566, 32, 12, 0, OUT); ellipse(40 + 40 * st, 566, 32, 12, 0, OUT); }
   else {
     line(-36, 350, -40 - 40 * st, 560, OUT, 11); ellipse(-30 - 40 * st, 566, 40, 14, 0, OUT);
     if (sp.peg) { poly([[22, 350], [52, 350], [46 + 40 * st, 558], [32 + 40 * st, 558]], '#a8743a', OUT, 5); }
