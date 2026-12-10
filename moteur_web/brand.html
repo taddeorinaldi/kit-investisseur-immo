@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body style="margin:0">
+<script>
+// Visuels de la chaîne : brand.html?mode=banner (2560×1440, YouTube) ou ?mode=profile (1080×1080, YouTube + TikTok)
+const MODE = new URLSearchParams(location.search).get('mode') || 'banner';
+const SZ = MODE === 'banner' ? [2560, 1440] : [1080, 1080];
+document.write(`<canvas id="c" width="${SZ[0]}" height="${SZ[1]}"></canvas>`);
+window.EP = { W: SZ[0], H: SZ[1], total: 1, frame: t => brandFrame(t), scenes: [{ a: 0, cam: 'wide' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+</script>
+<script src="engine.js"></script>
+<script>
+const pose = n => Object.assign({ fL: 0, fR: 0, hookR: 0 }, P[n], { name: n });
+function cloud(x, y, s, a) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a || 1;
+  ctx.beginPath(); ctx.arc(0, 30, 45, 0, Math.PI * 2); ctx.arc(55, 5, 60, 0, Math.PI * 2); ctx.arc(115, 30, 45, 0, Math.PI * 2); ctx.rect(0, 30, 115, 45);
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+}
+function rays(cx, cy, n, r, c1, c2, rot) {
+  ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < n; i++) {
+    const a0 = rot + i * 2 * Math.PI / n, a1 = a0 + Math.PI / n;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a0) * r, cy + Math.sin(a0) * r); ctx.lineTo(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r); ctx.closePath();
+    ctx.fillStyle = c2; ctx.fill();
+  }
+}
+function outlined(text, x, y, size, fill, stroke, lw, font, align) {
+  ctx.font = `${font || '900'} ${size}px Pop`; ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.strokeText(text, x, y);
+  ctx.fillStyle = fill; ctx.fillText(text, x, y);
+}
+function palm(x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-8, 0); ctx.quadraticCurveTo(10, -90, 30, -170); ctx.lineTo(44, -168); ctx.quadraticCurveTo(22, -90, 10, 0); ctx.closePath(); fs('#9a6a35', OUT, 4);
+  [[-1.1, 90], [-0.5, 100], [0.2, 95], [0.8, 85], [2.6, 80], [3.3, 85]].forEach(([a, l]) => {
+    ctx.save(); ctx.translate(37, -170); ctx.rotate(a);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(l * 0.5, -28, l, 10); ctx.quadraticCurveTo(l * 0.5, -6, 0, 0); fs('#3fae4a', OUT, 4); ctx.restore();
+  });
+  ctx.restore();
+}
+function sea(y0, t) {
+  const g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0, '#2a9ad4'); g.addColorStop(1, '#1c6fa8');
+  ctx.fillStyle = g; ctx.fillRect(0, y0, W, H - y0);
+  ctx.fillStyle = '#58b6e3'; ctx.fillRect(0, y0, W, 12);
+  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let r = 0; r < 9; r++) {
+    const y = y0 + 45 + r * 58, off = (r * 83) % 190;
+    for (let x = -200 + off; x < W + 200; x += 190) { ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 26, y - 11, x + 52, y); ctx.stroke(); }
+  }
+}
+
+function banner() {
+  // ciel lumineux + soleil à rayons derrière Bob (identité de la photo de profil)
+  const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, '#5fb5ec'); g.addColorStop(1, '#cdeafb');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 24; i++) { const a0 = i * Math.PI / 12, a1 = a0 + Math.PI / 24;
+    ctx.beginPath(); ctx.moveTo(740, 700); ctx.lineTo(740 + Math.cos(a0) * 2200, 700 + Math.sin(a0) * 2200); ctx.lineTo(740 + Math.cos(a1) * 2200, 700 + Math.sin(a1) * 2200); ctx.closePath();
+    ctx.fillStyle = '#fff3b0'; ctx.fill(); }
+  ctx.restore();
+  const rg = ctx.createRadialGradient(740, 700, 60, 740, 700, 520); rg.addColorStop(0, 'rgba(255,214,70,.95)'); rg.addColorStop(1, 'rgba(255,214,70,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  [[120, 120, 1.3], [430, 300, 0.9], [1250, 170, 1.1], [1750, 90, 1.4], [2250, 260, 1.0], [2050, 560, 0.7], [320, 620, 0.8]].forEach(([x, y, s]) => cloud(x, y, s, 0.95));
+  sea(905, 0);
+  // île à gauche, navire à droite (visibles sur ordinateur et télé)
+  ctx.beginPath(); ctx.ellipse(250, 930, 260, 60, 0, Math.PI, 0); fs('#f2d38b', OUT, 5);
+  palm(170, 905, 1.3); palm(310, 915, 1.0);
+  drawShip(2060, 900, 1.3, 0, { label: 'JOLI ROUGE', flag: 'pirate' });
+  // Bob (visage dans la zone sûre 1546×423 centrée)
+  drawBobFigure(0.4, { x: 740, y: 880, s: 1.1, pose: pose('wave'), mood: 'normal', m: 0.55, shape: 'A', still: true, hat: false });
+  ctx.save(); ctx.translate(740, 880); ctx.scale(1.1, 1.1); ctx.translate(0, 2 - 22); drawHatShape(); ctx.restore();
+  // titre et accroche
+  const x0 = 1080;
+  outlined('HISTOIRES', x0, 600, 150, '#FFD93B', '#1b1b1b', 26);
+  outlined('DE BOB', x0, 745, 150, '#FFFFFF', '#1b1b1b', 26);
+  // ruban
+  ctx.save(); ctx.translate(x0, 860);
+  rr(0, -36, 950, 72, 36); fs('#a3222b', '#1b1b1b', 7);
+  ctx.font = '800 35px Pop'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText("L'ORIGINE DES CHOSES, RACONTÉE PAR UN PIRATE", 475, 3);
+  ctx.restore();
+  // pseudo (petit, hors zone critique)
+  outlined('@histoires.de.bob', W - 60, 1380, 44, '#ffffff', '#1b1b1b', 10, '800', 'right');
+}
+
+function profile() {
+  rays(540, 560, 28, 1200, '#FDB827', '#FFCC4D', 0.04);
+  const rg = ctx.createRadialGradient(540, 520, 80, 540, 520, 560); rg.addColorStop(0, 'rgba(255,246,200,.75)'); rg.addColorStop(1, 'rgba(255,246,200,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  drawBobFigure(0.4, { x: 540, y: 950, s: 2.25, pose: pose('rest'), mood: 'normal', m: 0.55, shape: 'A', still: true, hat: false });
+  ctx.save(); ctx.translate(540, 950); ctx.scale(2.25, 2.25); ctx.translate(0, 2 - 28); drawHatShape(); ctx.restore();
+}
+window.brandFrame = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); MODE === 'banner' ? banner() : profile(); };
+</script>
+</body></html>
