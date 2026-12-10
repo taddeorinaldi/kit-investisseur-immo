@@ -1,6 +1,6 @@
 // ---------- petits outils ----------
 function abShake(t, t0, amp, dur = 0.35) { const u = (t - t0) / dur; if (u < 0 || u > 1) return [0, 0]; const k = (1 - u) * amp; return [Math.sin(t * 95) * k, Math.cos(t * 77) * k]; }
-function abCam(cx, cy, z, sx = 0, sy = 0) { ctx.setTransform(z, 0, 0, z, 540 - cx * z + sx, 960 - cy * z + sy); }
+function abCam(cx, cy, z, sx = 0, sy = 0) { const hw = ctx.canvas.width / 2, hh = ctx.canvas.height / 2; ctx.setTransform(z, 0, 0, z, hw - cx * z + sx, hh - cy * z + sy); }
 function abSky(t, pan = 0, horizon = 1100) {
   const g = ctx.createLinearGradient(0, -400, 0, horizon); g.addColorStop(0, '#5fb4ea'); g.addColorStop(1, '#cbe9fb');
   ctx.fillStyle = g; ctx.fillRect(-800, -800, 2700, horizon + 800);

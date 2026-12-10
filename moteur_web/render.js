@@ -40,6 +40,8 @@ function mouthEnvelope(audio) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.resolve(DIR, pageFile));
+  const [cw, ch] = await page.evaluate(() => { const c = document.getElementById('c'); return [c.width, c.height]; });
+  if (cw !== 1080 || ch !== 1920) await page.setViewportSize({ width: cw, height: ch });   // format 16:9
   await page.evaluate(([m, sh]) => { window.MOUTH = m; window.MSHAPE = sh; }, [mouth, mshape]);
   if (mouthsFile) {
     const { buildLipsync } = require('./lipsync.js'); const M = JSON.parse(fs.readFileSync(mouthsFile, 'utf8')), out = {};

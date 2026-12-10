@@ -1,6 +1,6 @@
 // ================= Histoires de Bob – moteur 2D =================
 // Un épisode définit window.EP avant de charger ce fichier (voir planche.html / drapeau.html).
-const W = 1080, H = 1920, FPS = 30;
+const W = (window.EP && window.EP.W) || 1080, H = (window.EP && window.EP.H) || 1920, FPS = 30;   // 9:16 par défaut, 16:9 si EP.W/EP.H
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const OUT = '#1b1b1b', SKIN = '#f7ecdc', GOLD = '#e0ad2e', WOOD = '#7a4a22', WOOD_D = '#4e2d12';

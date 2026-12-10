@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body style="margin:0">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="oc_timing.js" onerror="void 0"></script>
+<script>
+// Vidéo longue YouTube : « La dernière bataille de Barbe Noire » (16:9)
+window.EP = { W: 1920, H: 1080, total: 60, frame: t => ocFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="oc_world.js"></script>
+<script src="oc_lines.js"></script>
+<script src="oc_shots.js"></script>
+<script>window.EP.total = OC_TOTAL;</script>
+<script src="engine.js"></script>
+</body></html>

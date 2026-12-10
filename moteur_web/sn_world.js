@@ -124,7 +124,7 @@ function drawNPC(t, who, o) {
   if (sp.ruff) { for (let i = -4; i <= 4; i++) ellipse(i * 20, -40, 16, 22, 0, '#ffffff', OUT, 3); }
   if (sp.scarf) { poly([[-55, -50], [55, -50], [20, 20], [-5, -10]], sp.scarf, OUT, 4); }
   // tête
-  circle(0, -150, 100, SKIN, OUT, 6);
+  circle(0, -150, 100, sp.skin || SKIN, OUT, 6);
   if (sp.freckles) for (const [fx, fy] of [[-50, -130], [-38, -122], [-58, -118], [40, -130], [52, -122], [34, -118]]) circle(fx, fy, 4, '#c97b4e');
   // yeux + sourcils
   const mood = o.mood || 'normal', er = mood === 'shock' ? 15 : 11;
@@ -177,7 +177,7 @@ function drawNPC(t, who, o) {
   ctx.save(); ctx.globalAlpha = o.alpha === undefined ? 1 : o.alpha;
   ctx.translate(o.x, o.y - (o.float || 0) + sway * 0.5 * s); ctx.scale(s * (o.flip ? -1 : 1), s);
   const A = o.arms || { L: [[-110, 90], [-120, 200]], R: [[110, 90], [120, 200]] };
-  [['L', [-56, -20]], ['R', [56, -20]]].forEach(([k, sh]) => { const [e, h] = A[k]; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.quadraticCurveTo(e[0], e[1], h[0], h[1]); ctx.strokeStyle = OUT; ctx.lineWidth = 10; ctx.stroke(); circle(h[0], h[1], 21, SKIN, OUT, 5); });
+  [['L', [-56, -20]], ['R', [56, -20]]].forEach(([k, sh]) => { const [e, h] = A[k]; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.quadraticCurveTo(e[0], e[1], h[0], h[1]); ctx.strokeStyle = OUT; ctx.lineWidth = 10; ctx.stroke(); circle(h[0], h[1], 21, sp.skin || SKIN, OUT, 5); });
   if (sp.pistol && o.pistol) { const h = A.R[1]; ctx.save(); ctx.translate(h[0], h[1]); rr(-10, -14, 110, 22, 6); fs('#5f6670', OUT, 4); rr(-30, -6, 30, 50, 8); fs('#7a4a22', OUT, 4); ctx.restore(); }
   ctx.restore();
 }
