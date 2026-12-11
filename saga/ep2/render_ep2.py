@@ -207,7 +207,7 @@ RAYN = cv2.GaussianBlur(np.tile(RAYN, 3)[None, :], (0, 0), 3)[0, 720:1440]
 def rays(sx, sy, t, strength):
     ang = (np.arctan2(yy - sy, xx - sx) / (2 * np.pi) * 720 + t * 6) % 720
     r = np.sqrt((xx - sx) ** 2 + (yy - sy) ** 2)
-    v = RAYN[ang.astype(np.int32)]; v = np.clip((v - 0.45) * 3, 0, 1)
+    v = RAYN[ang.astype(np.int32) % 720]; v = np.clip((v - 0.45) * 3, 0, 1)
     return (v * np.exp(-r / (H * 0.55)) * strength)[..., None]
 RAYCACHE = {}
 def handheld(t):
