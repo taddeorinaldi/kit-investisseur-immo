@@ -21,29 +21,29 @@ YEL = (255, 214, 0)
 # cam: (zoom, cx, cy) au début et à la fin (cx, cy en fraction de l'image) ; fg: parallaxe du détourage
 S = [
  dict(t=0.00, kind='kling'),
- dict(t=2.30, p='02', c='02', cam=[(1.12, .50, .44), (1.30, .48, .36)], fgz=.06, fx=['motes', 'warm']),
- dict(t=6.95, p='03', c='03', cam=[(1.05, .50, .50), (1.18, .52, .46)], fgz=.07, fx=['motes'],
+ dict(t=2.30, p='02', c='02', cam=[(1.12, .50, .44), (1.30, .48, .36)], fgz=.06, fx=['water', 'rays', 'warm'], sun=(.80, .05), rs=.12),
+ dict(t=6.95, p='03', c='03', cam=[(1.05, .50, .50), (1.18, .52, .46)], fgz=.07, fx=['water', 'rays'], sun=(.85, .0),
       beats=[(9.16, (1.42, .62, .42))]),
- dict(t=13.05, p='04', cam=[(1.04, .50, .48), (1.22, .52, .52)], fx=['rock', 'glints']),
- dict(t=17.85, p='05', cam=[(1.30, .55, .60), (1.06, .50, .55)], fx=['flicker', 'sparkle', 'warm']),
- dict(t=22.10, p='06', c='06', cam=[(1.10, .50, .50), (1.22, .50, .46)], fgz=.10, fx=['smoke', 'embers', 'flicker', 'bounce'],
+ dict(t=13.05, p='04', cam=[(1.04, .50, .48), (1.22, .52, .52)], fx=['rock', 'water', 'clouds']),
+ dict(t=17.85, p='05', cam=[(1.30, .55, .60), (1.06, .50, .55)], fx=['flicker', 'rays', 'warm', 'dust'], sun=(.33, .07)),
+ dict(t=22.10, p='06', c='06', cam=[(1.10, .50, .50), (1.22, .50, .46)], fgz=.10, fx=['smoke', 'flicker', 'bounce', 'rays'], sun=(.95, .15),
       flash=[23.35]),
- dict(t=27.62, p='07', c='07', cam=[(1.08, .45, .55), (1.30, .40, .52)], fgz=.05, fx=['flicker', 'dark', 'spark'],
+ dict(t=27.62, p='07', c='07', cam=[(1.08, .45, .55), (1.30, .40, .52)], fgz=.05, fx=['flicker', 'dark', 'spark', 'rays', 'dust'], sun=(.45, .27),
       flash=[30.37], shake=[30.37]),
- dict(t=31.10, p='08', c='08', cam=[(1.05, .50, .50), (1.10, .48, .52)], fgz=.04, fx=['rock'],
+ dict(t=31.10, p='08', c='08', cam=[(1.05, .50, .50), (1.10, .48, .52)], fgz=.04, fx=['rock', 'water'],
       beats=[(32.47, (1.55, .36, .60))]),
- dict(t=34.30, p='09', cam=[(1.06, .45, .42), (1.25, .50, .50)], fx=['rock', 'glints'],
+ dict(t=34.30, p='09', cam=[(1.06, .45, .42), (1.25, .50, .50)], fx=['rock', 'water', 'clouds'],
       puffs=[(36.98, .42, .475), (37.55, .50, .48), (37.95, .46, .47)]),
- dict(t=38.55, p='10', c='10', cam=[(1.06, .50, .50), (1.20, .50, .55)], fgz=.12, fx=['smoke', 'embers', 'bounce'],
+ dict(t=38.55, p='10', c='10', cam=[(1.06, .50, .50), (1.20, .50, .55)], fgz=.12, fx=['smoke', 'bounce', 'water', 'splash'],
       flash=[38.88, 39.70, 40.80], shake=[38.88, 39.70, 40.80]),
- dict(t=42.05, p='11', c='11', cam=[(1.04, .50, .50), (1.14, .55, .40)], fgz=.05, fx=['smoke', 'flicker'],
+ dict(t=42.05, p='11', c='11', cam=[(1.04, .50, .50), (1.14, .55, .40)], fgz=.05, fx=['smoke', 'flicker', 'rays'], sun=(.85, .30),
       flash=[44.10], shake=[44.10]),
- dict(t=45.60, p='11', c='11', cam=[(1.40, .60, .30), (1.55, .62, .28)], fgz=.04, fx=['smoke', 'flicker'],
+ dict(t=45.60, p='11', c='11', cam=[(1.40, .60, .30), (1.55, .62, .28)], fgz=.04, fx=['smoke', 'flicker', 'rays'], sun=(.85, .30),
       shake=[46.76]),
  dict(t=48.85, p='11', c='11', cam=[(1.25, .60, .32), (1.95, .64, .26)], fgz=.04, fx=['smoke'],
       flash=[49.08], shake=[49.08]),
- dict(t=50.70, p='12', c='12', cam=[(1.05, .50, .45), (1.22, .55, .32)], fgz=.03, fx=['motes', 'warm', 'toss']),
- dict(t=55.00, p='02', c='02', cam=[(1.35, .45, .38), (1.50, .44, .37)], fgz=.04, fx=['motes', 'warm']),
+ dict(t=50.70, p='12', c='12', cam=[(1.05, .50, .45), (1.22, .55, .32)], fgz=.03, fx=['rays', 'warm', 'toss'], sun=(.50, .02)),
+ dict(t=55.00, p='02', c='02', cam=[(1.35, .45, .38), (1.50, .44, .37)], fgz=.04, fx=['water', 'rays', 'warm'], sun=(.80, .05), rs=.12),
  dict(t=59.10, p='02', c='02', cam=[(1.70, .40, .36), (3.00, .37, .37)], fgz=.0, fx=['dark2']),
 ]
 for i, s in enumerate(S): s['t1'] = S[i + 1]['t'] if i + 1 < len(S) else TOTAL
@@ -182,7 +182,7 @@ def noise(sz, sig):
     n = rng.random((sz, sz)).astype(np.float32)
     n = cv2.GaussianBlur(np.tile(n, (3, 3)), (0, 0), sig)[sz:2 * sz, sz:2 * sz]
     return (n - n.min()) / (n.max() - n.min())
-N1 = noise(256, 10); N2 = noise(256, 5)
+N1 = noise(256, 10); N2 = noise(256, 5); N3 = noise(256, 3)
 TILE = {}
 def smoke_layer(N, sc, vx, vy, amp, t):
     k = int(256 * sc)
@@ -196,6 +196,23 @@ VIG2 = np.clip(1 - 1.1 * (((xx - W / 2) / (W * 0.7)) ** 2 + ((yy - H * 0.45) / (
 GRAIN = [rng.normal(0, 0.012, (H, W, 1)).astype(np.float32) for _ in range(6)]
 P = rng.random((160, 4)).astype(np.float32)
 SPK = rng.random((60, 3)).astype(np.float32)
+
+def scroll(N, sc, vx, vy, t):
+    k = int(256 * sc); key = (id(N), k)
+    if key not in TILE: TILE[key] = np.tile(cv2.resize(N, (k, k)), (H // k + 2, W // k + 2))
+    ox, oy = int(vx * t) % k, int(vy * t) % k
+    return TILE[key][oy:oy + H, ox:ox + W]
+RAYN = rng.random(720).astype(np.float32)
+RAYN = cv2.GaussianBlur(np.tile(RAYN, 3)[None, :], (0, 0), 3)[0, 720:1440]
+def rays(sx, sy, t, strength):
+    ang = (np.arctan2(yy - sy, xx - sx) / (2 * np.pi) * 720 + t * 6) % 720
+    r = np.sqrt((xx - sx) ** 2 + (yy - sy) ** 2)
+    v = RAYN[ang.astype(np.int32)]; v = np.clip((v - 0.45) * 3, 0, 1)
+    return (v * np.exp(-r / (H * 0.55)) * strength)[..., None]
+RAYCACHE = {}
+def handheld(t):
+    return (5 * math.sin(t * 0.9) + 3 * math.sin(t * 2.3 + 1), 4 * math.sin(t * 1.1 + 2) + 2 * math.sin(t * 2.9), 0.25 * math.sin(t * 0.7 + 0.5))
+CUTS = []
 
 def paste(img, ov, cx, cy, sc=1.0, alpha=1.0):
     if sc <= 0.02 or alpha <= 0: return
@@ -227,10 +244,26 @@ def prep(s):
     d = dict(src=src)
     if s.get('c'):
         cut = load(f"c{s['c']}.png", rgba=True)
-        a = cut[..., 3]
+        a = cut[..., 3].copy()
+        n, lab, st, _ = cv2.connectedComponentsWithStats((a > 0.15).astype(np.uint8), 8)
+        if n > 2:
+            keep = [i for i in range(1, n) if st[i, 4] > 0.25 * st[1:, 4].max()]
+            m = np.isin(lab, keep).astype(np.uint8)
+            m = cv2.dilate(m, np.ones((15, 15), np.uint8)).astype(np.float32)
+            a *= m; cut[..., 3] = a
         d['bg'] = inpaint_bg(src, a); d['fg'] = cut[..., :3]; d['a'] = a
         ys, xs = np.nonzero(a > 0.5)
         d['anchor'] = (float(xs.mean()), float(ys.max()))
+    hsv = cv2.cvtColor((src * 255).astype(np.uint8), cv2.COLOR_RGB2HSV_FULL).astype(np.float32)
+    Hh, Ss, Vv = hsv[..., 0] * 360 / 256, hsv[..., 1] / 255, hsv[..., 2] / 255
+    wm = ((Hh > 165) & (Hh < 230) & (Ss > 0.22) & (Vv > 0.18)).astype(np.float32)
+    wm[: int(0.25 * src.shape[0])] = 0                      # pas le ciel
+    if 'a' in d: wm *= (d['a'] < 0.05)
+    d['water'] = cv2.GaussianBlur(cv2.morphologyEx(wm, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)), (0, 0), 4)
+    sky = ((Vv > 0.55) & (Ss < 0.45) & ((Hh > 180) & (Hh < 240) | (Ss < 0.12))).astype(np.float32)
+    sky[int(0.40 * src.shape[0]):] = 0
+    d['sky'] = cv2.GaussianBlur(cv2.morphologyEx(sky, cv2.MORPH_OPEN, np.ones((15, 15), np.uint8)), (0, 0), 6)
+    if 'a' in d: d['sky'] *= (cv2.dilate(d['a'], np.ones((25, 25), np.uint8)) < 0.05)
     cache[key] = d
     return d
 
@@ -271,15 +304,37 @@ def frame(t):
                 v = ease(min(1, (t - tb) / 0.18)); z, cx, cy = z + (zb - z) * v, cx + (xb - cx) * v, cy + (yb - cy) * v
                 punch = max(punch, 1 + 0.04 * math.exp(-(t - tb) * 12))
         z *= punch
-        rot = 0.7 * math.sin(t * 1.3) if 'rock' in fx else 0.0
-        M = cam_matrix(h0, w0, z, cx, cy, rot)
-        M[0, 2] += shake; M[1, 2] += shake * 0.6
+        hx, hy, hr = handheld(t)
+        rot = (0.7 * math.sin(t * 1.3) if 'rock' in fx else 0.0) + hr
+        M = cam_matrix(h0, w0, z * 1.02, cx, cy, rot)
+        M[0, 2] += shake + hx; M[1, 2] += shake * 0.6 + hy
         base = d.get('bg', d['src'])
         img = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        if 'water' in fx or 'clouds' in fx or 'splash' in fx:
+            mapx = xx.copy(); mapy = yy.copy(); moved = False
+            if 'water' in fx:
+                Wm = cv2.warpAffine(d['water'], M, (W, H), flags=cv2.INTER_LINEAR)
+                if Wm.max() > 0.05:
+                    n1 = scroll(N3, 1.2, 40, 14, t) - 0.5; n2 = scroll(N2, 0.8, -25, 30, t) - 0.5
+                    depth = np.clip(yy / H, 0.25, 1.0)
+                    mapx += (n1 * 9) * Wm * depth; mapy += (np.sin(yy * 0.11 - t * 4.0) * 2.2 + n2 * 7) * Wm * depth
+                    moved = True
+            if 'clouds' in fx:
+                Sm = cv2.warpAffine(d['sky'], M, (W, H), flags=cv2.INTER_LINEAR)
+                mapx -= Sm * (12 * lt); mapy += Sm * (scroll(N1, 3.0, 10, 0, t) - 0.5) * 6; moved = True
+            if 'splash' in fx:
+                sp = np.clip((xx / W - 0.55) * 4, 0, 1) * np.clip(1 - yy / (H * 0.5), 0, 1)
+                bright = (img.mean(axis=2) > 0.72).astype(np.float32)
+                sp = cv2.GaussianBlur(sp * bright, (0, 0), 5)
+                mapy += (scroll(N2, 0.6, 0, 160, t) - 0.5) * 22 * sp; mapx += (scroll(N3, 0.5, 0, 120, t) - 0.5) * 12 * sp; moved = True
+            if moved: img = cv2.remap(img, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            if 'water' in fx and Wm.max() > 0.05:      # reflets du soleil qui scintillent sur la houle
+                gl = np.clip((scroll(N3, 0.7, 55, 20, t) - 0.62) * 5, 0, 1) * Wm * np.clip(img.mean(axis=2) - 0.35, 0, 1) * 1.4
+                img = img + gl[..., None] * np.float32([1.0, 0.97, 0.9])
         flick = 1 + (0.06 * math.sin(t * 9.1) * math.sin(t * 3.3 + 1) if 'flicker' in fx else 0)
         img *= flick
         if 'smoke' in fx:
-            s1 = smoke_layer(N1, 3.2, 38, 14, 0.42, t); s2 = smoke_layer(N2, 2.0, 70, -10, 0.32, t)
+            s1 = smoke_layer(N1, 4.5, 28, 10, 0.50, t); s2 = smoke_layer(N2, 2.6, 55, -8, 0.36, t)
             sm = np.clip(s1 + s2 * 0.6, 0, 1)[..., None] * (1 + 1.2 * min(1, fl))
             img = img * (1 - sm * 0.5) + np.array([0.95, 0.86, 0.72], np.float32) * sm * 0.62
         for tp, px, py in s.get('puffs', []):          # tirs du fort : flash + bouffée de fumée
@@ -308,29 +363,36 @@ def frame(t):
         if 'dark2' in fx: img = img * (VIG2 * (0.78 + 0.22 * (1 - e)) + (1 - VIG2) * (0.25 + 0.3 * (1 - e)))
         if fl > 0:
             img = img + min(1.2, fl) * np.float32([1.0, 0.72, 0.38]) * 0.5 * np.clip(1.2 - yy / H, 0, 1)[..., None]
-        if 'embers' in fx:
-            for x, y, v, zz in P[:110]:
-                px = int((x * W + 30 * math.sin(t * 2 + y * 9)) % W); py = int((y * H - (60 + 140 * v) * t) % H)
-                cv2.circle(img, (px, py), 1 + int(zz * 3), (1.0, float(0.72 + 0.2 * zz), 0.35), -1, lineType=cv2.LINE_AA)
-        if 'motes' in fx:
-            for x, y, v, zz in P[:70]:
-                px = int((x * W + 40 * math.sin(t * 0.7 + y * 7)) % W); py = int((y * H - (12 + 25 * v) * t) % H)
-                b = 0.5 + 0.5 * math.sin(t * 3 + x * 20)
-                cv2.circle(img, (px, py), 1 + int(zz * 2), (1.0, 0.92, 0.7), -1, lineType=cv2.LINE_AA) if b > 0.4 else None
-        if 'sparkle' in fx or 'glints' in fx:
-            ylo, yhi = (0.45, 0.85) if 'sparkle' in fx else (0.35, 0.95)
-            for x, y, ph in SPK:
-                b = max(0, math.sin(t * 4 + ph * 30)) ** 8
-                if b < 0.05: continue
-                px, py = int(x * W), int((ylo + (yhi - ylo) * y) * H); L = int(6 + 26 * b)
-                col = (1.0, 0.9, 0.55) if 'sparkle' in fx else (1.0, 1.0, 0.95)
-                cv2.line(img, (px - L, py), (px + L, py), col, 2, cv2.LINE_AA); cv2.line(img, (px, py - L), (px, py + L), col, 2, cv2.LINE_AA)
-                cv2.circle(img, (px, py), 3, col, -1, cv2.LINE_AA)
-        if 'spark' in fx:                      # l'étincelle qui tombe vers la poudre
-            sx, sy = 0.33 * W + 10 * math.sin(t * 5), (0.22 + 0.10 * e) * H
-            g = np.exp(-(((xx - sx) ** 2 + (yy - sy) ** 2) / (2 * 22 ** 2)))[..., None]
-            img = img + g * np.float32([1, .7, .3]) * (0.8 + 0.4 * math.sin(t * 31))
+        if 'rays' in fx:
+            sx, sy = s['sun'][0] * W, s['sun'][1] * H
+            ry = rays(sx, sy, t, s.get('rs', 0.32 if 'smoke' in fx else 0.22))
+            img = img + ry * np.float32([1.0, 0.86, 0.62]) * (1 + 0.5 * min(1, fl))
+        if 'dust' in fx:                       # poussière en suspension, floue, seulement dans la lumière
+            du = np.clip((scroll(N3, 0.35, 6, -14, t) - 0.7) * 4, 0, 1)[..., None]
+            img = img + du * 0.10 * rays(s['sun'][0] * W, s['sun'][1] * H, 0, 3.0)
+        if 'spark' in fx:                      # l'étincelle qui tombe vers la poudre, avec sa traînée
+            for k in range(6):
+                tk = t - k * 0.03; sx = M[0, 0] * 0.36 * w0 + M[0, 2] + 8 * math.sin(tk * 5); sy = M[1, 1] * (0.14 + 0.08 * ease(min(1, (tk - s['t']) / dur))) * h0 + M[1, 2]
+                rr = 14 - 2 * k
+                g = np.exp(-(((xx - sx) ** 2 + (yy - sy) ** 2) / (2 * rr ** 2)))[..., None]
+                img = img + g * np.float32([1, .7, .3]) * (0.9 + 0.3 * math.sin(t * 31)) * (1 - k / 6)
+        # étalonnage ciné + halo sur les hautes lumières
+        sm4 = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+        bl = cv2.GaussianBlur(np.clip(sm4 - 0.72, 0, 1), (0, 0), 6)
+        img = img + cv2.resize(bl, (W, H), interpolation=cv2.INTER_LINEAR) * 0.55
+        lum = img.mean(axis=2, keepdims=True)
+        img = img + (np.float32([-0.02, 0.0, 0.03]) * (1 - lum) + np.float32([0.03, 0.01, -0.03]) * lum)
+        img = (img - 0.5) * 1.06 + 0.5
         img = img * VIG
+    for k, sh in enumerate(S[1:], 1):              # filé horizontal de part et d'autre de chaque coupe
+        dc = t - sh['t']
+        if abs(dc) < 0.1:
+            v = 1 - abs(dc) / 0.1; L = int(10 + 140 * v)
+            img = cv2.blur(img, (L, 1))
+            sgn = 1 if k % 2 else -1
+            Mw = np.float32([[1, 0, sgn * (-dc / 0.1) * 120 * v], [0, 1, 0]])
+            img = cv2.warpAffine(img, Mw, (W, H), borderMode=cv2.BORDER_REFLECT)
+            break
     # titres, panneaux, sous-titres
     for t0, t1, ov, cx, cy, strike, style in POP:
         if t0 <= t < t1:
