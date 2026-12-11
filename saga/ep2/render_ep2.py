@@ -321,7 +321,7 @@ def frame(t):
     if s.get('kind') == 'kling':
         kf = kling_frames(); i = min(len(kf) - 1, int(lt * FPS))
         img = kf[i].astype(np.float32) / 255
-        z = 1.0 + (0.10 if t >= 1.20 else 0.0) + 0.04 * math.exp(-max(0, t - 1.2) * 10) * (t >= 1.2)
+        z = 1.0 + 0.10 * ease(min(1.0, max(0.0, (t - 0.9) / 0.6)))   # poussée douce (plus de saut de zoom)
         if z > 1.001:
             M = cv2.getRotationMatrix2D((W / 2, H * 0.80), 0, z)
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
