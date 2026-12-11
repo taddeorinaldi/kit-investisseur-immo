@@ -1,5 +1,5 @@
 # « La vie de Bob » épisode 2 — rendu « décor vivant » (images réalistes animées en code).
-# python3 render_ep2.py <dossier_images> <words.json> <kling.mp4> <sortie_muette.mp4> [debut fin]
+# python3 render_ep2.py <dossier_images> <words.json> <kling.mp4> <sortie_muette.mp4> [debut fin]   (clips : <dossier de kling.mp4>/clips/kNN.mp4, ou CLIPS=...)
 # Images : pNN.png (plans), cNN.png (détourages RGBA). Sortie 1080×1920, 30 i/s.
 import sys, os, math, json, subprocess
 import numpy as np, cv2
@@ -7,6 +7,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 IMG, WORDS, KLING, OUT = sys.argv[1:5]
+CLIPS = os.environ.get('CLIPS', os.path.join(os.path.dirname(KLING), 'clips'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from flagfix import fix_flags
 T0 = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
 T1 = float(sys.argv[6]) if len(sys.argv) > 6 else None
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,30 +24,22 @@ YEL = (255, 214, 0)
 # cam: (zoom, cx, cy) au début et à la fin (cx, cy en fraction de l'image) ; fg: parallaxe du détourage
 S = [
  dict(t=0.00, kind='kling'),
- dict(t=2.30, p='02', c='02', cam=[(1.12, .50, .44), (1.30, .48, .36)], fgz=.06, fx=['water', 'rays', 'warm'], sun=(.80, .05), rs=.12),
- dict(t=6.95, p='03', c='03', cam=[(1.05, .50, .50), (1.18, .52, .46)], fgz=.07, fx=['water', 'rays'], sun=(.85, .0),
-      beats=[(9.16, (1.42, .62, .42))]),
- dict(t=13.05, p='04', cam=[(1.04, .50, .48), (1.22, .52, .52)], fx=['rock', 'water', 'clouds']),
+ dict(t=2.30, kind='clip', k='k02', off=.20, spd=1, cam=[(1.04, .50, .46), (1.14, .48, .40)], fx=['warm']),
+ dict(t=6.95, kind='clip', k='k03', off=0, spd=.82, cam=[(1.02, .50, .50), (1.10, .52, .46)], beats=[(9.16, (1.42, .62, .42))]),
+ dict(t=13.05, kind='clip', k='k04', off=.10, spd=1, cam=[(1.02, .50, .50), (1.12, .52, .52)]),
  dict(t=17.85, p='05', cam=[(1.30, .55, .60), (1.06, .50, .55)], fx=['flicker', 'rays', 'warm', 'dust'], sun=(.33, .07)),
- dict(t=22.10, p='06', c='06', cam=[(1.10, .50, .50), (1.22, .50, .46)], fgz=.10, fx=['smoke', 'flicker', 'bounce', 'rays'], sun=(.95, .15),
-      flash=[23.35]),
+ dict(t=22.10, kind='clip', k='k06', off=0, spd=.88, cam=[(1.04, .50, .50), (1.12, .50, .46)], flash=[23.35]),
  dict(t=27.62, p='07', c='07', cam=[(1.08, .45, .55), (1.30, .40, .52)], fgz=.05, fx=['flicker', 'dark', 'spark', 'rays', 'dust'], sun=(.45, .27),
       flash=[30.37], shake=[30.37]),
- dict(t=31.10, p='08', c='08', cam=[(1.05, .50, .50), (1.10, .48, .52)], fgz=.04, fx=['rock', 'water'],
-      beats=[(32.47, (1.55, .36, .60))]),
- dict(t=34.30, p='09', cam=[(1.06, .45, .42), (1.25, .50, .50)], fx=['rock', 'water', 'clouds'],
-      puffs=[(36.98, .42, .475), (37.55, .50, .48), (37.95, .46, .47)]),
- dict(t=38.55, p='10', c='10', cam=[(1.06, .50, .50), (1.20, .50, .55)], fgz=.12, fx=['smoke', 'bounce', 'water', 'splash'],
-      flash=[38.88, 39.70, 40.80], shake=[38.88, 39.70, 40.80]),
- dict(t=42.05, p='11', c='11', cam=[(1.04, .50, .50), (1.14, .55, .40)], fgz=.05, fx=['smoke', 'flicker', 'rays'], sun=(.85, .30),
-      flash=[44.10], shake=[44.10]),
- dict(t=45.60, p='11', c='11', cam=[(1.40, .60, .30), (1.55, .62, .28)], fgz=.04, fx=['smoke', 'flicker', 'rays'], sun=(.85, .30),
-      shake=[46.76]),
- dict(t=48.85, p='11', c='11', cam=[(1.25, .60, .32), (1.95, .64, .26)], fgz=.04, fx=['smoke'],
-      flash=[49.08], shake=[49.08]),
- dict(t=50.70, p='12', c='12', cam=[(1.05, .50, .45), (1.22, .55, .32)], fgz=.03, fx=['rays', 'warm', 'toss'], sun=(.50, .02)),
- dict(t=55.00, p='02', c='02', cam=[(1.35, .45, .38), (1.50, .44, .37)], fgz=.04, fx=['water', 'rays', 'warm'], sun=(.80, .05), rs=.12),
- dict(t=59.10, p='02', c='02', cam=[(1.70, .40, .36), (3.00, .37, .37)], fgz=.0, fx=['dark2']),
+ dict(t=31.10, kind='clip', k='k08', off=0, spd=1, cam=[(1.03, .50, .50), (1.08, .48, .52)], beats=[(32.47, (1.55, .36, .60))]),
+ dict(t=34.30, kind='clip', k='k09', off=0, spd=.75, cam=[(1.04, .45, .45), (1.20, .48, .45)]),
+ dict(t=38.55, kind='clip', k='k10', off=.10, spd=1, cam=[(1.04, .50, .50), (1.14, .50, .55)], flash=[38.88], shake=[38.88, 39.70, 40.70]),
+ dict(t=42.05, kind='clip', k='k11', off=0, spd=.70, cam=[(1.03, .50, .50), (1.12, .52, .40)], flash=[44.10], shake=[44.10]),
+ dict(t=45.60, kind='clip', k='k11', off=2.49, spd=.39, cam=[(1.40, .55, .30), (1.55, .55, .28)], shake=[46.76]),
+ dict(t=48.85, kind='clip', k='k11', off=3.75, spd=.65, cam=[(1.25, .55, .32), (1.80, .55, .26)], flash=[49.08], shake=[49.08]),
+ dict(t=50.70, kind='clip', k='k12', off=.50, spd=1, cam=[(1.04, .50, .45), (1.15, .55, .36)], fx=['warm']),
+ dict(t=55.00, kind='clip', k='k02', off=4.90, spd=-1, cam=[(1.35, .45, .38), (1.50, .44, .37)], fx=['warm']),
+ dict(t=59.10, kind='clip', k='k02', off=.30, spd=.90, cam=[(1.70, .40, .36), (3.00, .37, .37)], fx=['dark2']),
 ]
 for i, s in enumerate(S): s['t1'] = S[i + 1]['t'] if i + 1 < len(S) else TOTAL
 
@@ -277,6 +272,41 @@ def kling_frames():
         kl = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
     return kl
 
+# ---------------------------------------------------------------- clips Kling (un seul en mémoire à la fois)
+CL = {}; FLOW = {}
+DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+def clip_frames(name):
+    if name not in CL:
+        CL.clear(); FLOW.clear()
+        path = os.path.join(CLIPS, name + '.mp4')
+        wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path],
+                            capture_output=True, text=True).stdout.strip().split(',')
+        cw, ch = int(wh[0]), int(wh[1])
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+        fr = np.frombuffer(raw, np.uint8).reshape(-1, ch, cw, 3)
+        if name == 'k09': fr = np.stack([fix_flags(f)[0] for f in fr])   # drapeaux tricolores -> blancs (1708)
+        CL[name] = fr
+    return CL[name]
+def clip_img(s, lt):
+    fr = clip_frames(s['k']); n = len(fr)
+    fi = float(np.clip((s.get('off', 0) + s.get('spd', 1) * lt) * 24, 0, n - 1))
+    i0 = int(fi); i1 = min(i0 + 1, n - 1); a = fi - i0
+    f0 = fr[i0].astype(np.float32) / 255
+    if a < 0.04 or i1 == i0: return f0
+    f1 = fr[i1].astype(np.float32) / 255
+    key = (s['k'], i0)
+    if key not in FLOW:                      # image intermédiaire par flux optique (ralenti fluide)
+        g0 = cv2.cvtColor(cv2.resize(fr[i0], None, fx=.5, fy=.5), cv2.COLOR_RGB2GRAY)
+        g1 = cv2.cvtColor(cv2.resize(fr[i1], None, fx=.5, fy=.5), cv2.COLOR_RGB2GRAY)
+        fl = DIS.calc(g0, g1, None)
+        FLOW[key] = cv2.resize(fl, (f0.shape[1], f0.shape[0])) * 2
+        if len(FLOW) > 4: FLOW.pop(next(iter(FLOW)))
+    fl = FLOW[key]; ch, cw = f0.shape[:2]
+    gy, gx = np.mgrid[0:ch, 0:cw].astype(np.float32)
+    w0 = cv2.remap(f0, gx - a * fl[..., 0], gy - a * fl[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    w1 = cv2.remap(f1, gx + (1 - a) * fl[..., 0], gy + (1 - a) * fl[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return w0 * (1 - a) + w1 * a
+
 # ---------------------------------------------------------------- rendu d'une image
 def frame(t):
     s = next(x for x in reversed(S) if x['t'] <= t + 1e-6)
@@ -296,7 +326,10 @@ def frame(t):
             M = cv2.getRotationMatrix2D((W / 2, H * 0.80), 0, z)
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     else:
-        d = prep(s); h0, w0 = d['src'].shape[:2]
+        if s.get('kind') == 'clip':
+            csrc = clip_img(s, lt); d = {}; h0, w0 = csrc.shape[:2]
+        else:
+            csrc = None; d = prep(s); h0, w0 = d['src'].shape[:2]
         (z0, x0, y0), (z1, x1, y1) = s['cam']
         z, cx, cy = z0 + (z1 - z0) * e, x0 + (x1 - x0) * e, y0 + (y1 - y0) * e
         for tb, (zb, xb, yb) in s.get('beats', []):   # recadrage brusque sur un mot
@@ -308,7 +341,7 @@ def frame(t):
         rot = (0.7 * math.sin(t * 1.3) if 'rock' in fx else 0.0) + hr
         M = cam_matrix(h0, w0, z * 1.02, cx, cy, rot)
         M[0, 2] += shake + hx; M[1, 2] += shake * 0.6 + hy
-        base = d.get('bg', d['src'])
+        base = csrc if csrc is not None else d.get('bg', d['src'])
         img = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         if 'water' in fx or 'clouds' in fx or 'splash' in fx:
             mapx = xx.copy(); mapy = yy.copy(); moved = False
