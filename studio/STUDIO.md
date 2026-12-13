@@ -1,0 +1,42 @@
+# Studio « Une Minute Ailleurs »
+
+Moteur de production des vidéos TikTok/Reels de la chaîne **@uneminuteailleurs** (9:16, 1080×1920, 30 i/s).
+Tout est procédural (pycairo + numpy + PIL + ffmpeg) : **seules les voix coûtent des crédits** (ElevenLabs).
+
+## Arborescence
+- `stick/lib.py` : bibliothèque stickman (draw_char, poses, marche, visages, pluie, voitures, keyframes).
+- `stick/film.py` : utilitaires (press_arm = main POV à manche rouge, finger).
+- `bouton/render.py` : sous-titres (`R.draw_caption`, balises `*jaune*` et `#rouge#`), police Inter Display Black (repli `fonts/`).
+- `bouton/audio/musique.mp3` : musique de fond réutilisée (volume 0.24–0.26, ducking sous les voix).
+- `metro/film.py` : « Le dernier métro » partie 1 (référence de mise en scène intérieure).
+- `pouvoir/temps.py` : « Imagine… » épisode 1 (référence de la série : cartes de pouvoirs, gel, POV).
+- `episodes/` : un dossier par nouvel épisode (script `film.py` + `audio/`). Les MP4 ne sont pas versionnés.
+
+Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /tmp/x.mp4 t1,t2,...` (planche de contrôle).
+
+## Règles éditoriales (demandées par le créateur)
+- Répondre en **français**.
+- Style stickman blanc à tête ronde, minimaliste, **jamais enfantin**.
+- Voix, mouvement et sous-titres **dès l'image 0**. Pas de carton titre plein écran : petit titre en haut.
+- **Les 3 premières secondes décident tout** (stats déc. 2026 : 100 % → 37 % à 2 s → 24 % à 3 s). Image forte et accroche immédiate.
+- Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
+- Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
+- Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
+
+## Voix (ElevenLabs, eleven_v4, generations_count 1, estimate_only d'abord)
+- Narrateur à partir de l'épisode 2 : **Pierre** `tNzBzSLJ9eF9PpvcnIms` (français de France, documentaire, mystérieux).
+- Narrateur épisode 1 / métro : Mathis `dOysIsLdyDqcTPt5yqat` (accent jugé québécois → ne plus utiliser comme narrateur).
+- Emilio `FmOMKTYDTzzmpxukR0kC` (voyou/braqueur), Peter `t4fHUMAMZxaaV2inHOnb` (vieil homme), Camille `Z9ZHGvFZ90R0h0x1prsJ` (jeune femme).
+- Coût ≈ 0,5 crédit/caractère. Budget validé : ≈ 300 crédits/vidéo pour la semaine du 13 au 19 déc. 2026.
+
+## Plan de la semaine (13–19 déc. 2026, livraison 19h Paris)
+1. Imagine… #2 Voir le futur (Pierre) · 2. Le dernier métro partie 2 · 3. Imagine… #3 Devenir invisible ·
+4. Nouvelle histoire courte · 5. Imagine… #4 Lire les pensées · 6. Nouvelle histoire courte ·
+7. Imagine… #5 pouvoir choisi par les commentaires.
+
+## TikTok (connecteur Windsor.ai, `tiktok_organic`)
+- Lecture : stats vidéo, rétention par seconde, sources, commentaires (essai : 30 jours d'historique).
+- Écriture : réponses aux commentaires (publiques, au nom du compte). Publication impossible depuis nos fichiers
+  (URL vérifiée exigée) → la vidéo est livrée au créateur qui poste lui-même. Stories : pas d'API.
+- Règles de réponse : chaleureux, court, une question qui relance ; pas de réponse aux insultes ni aux sujets
+  sensibles ; masquer le spam ; jamais de promesse ni d'info personnelle.
