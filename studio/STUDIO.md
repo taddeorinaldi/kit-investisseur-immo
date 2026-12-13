@@ -29,10 +29,12 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Emilio `FmOMKTYDTzzmpxukR0kC` (voyou/braqueur), Peter `t4fHUMAMZxaaV2inHOnb` (vieil homme), Camille `Z9ZHGvFZ90R0h0x1prsJ` (jeune femme).
 - Coût ≈ 0,5 crédit/caractère. Budget validé : ≈ 300 crédits/vidéo pour la semaine du 13 au 19 déc. 2026.
 
-## Plan de la semaine (13–19 déc. 2026, livraison 19h Paris)
-1. Imagine… #2 Voir le futur (Pierre) · 2. Le dernier métro partie 2 · 3. Imagine… #3 Devenir invisible ·
-4. Nouvelle histoire courte · 5. Imagine… #4 Lire les pensées · 6. Nouvelle histoire courte ·
-7. Imagine… #5 pouvoir choisi par les commentaires.
+## Plan de la semaine (livraison avant 19h Paris)
+- 13 déc. : Imagine… #2 Voir le futur (livré).
+- 14 déc. : **pas de production** — le créateur poste « Le dernier métro » partie 1 (déjà prête).
+- 15 déc. : Imagine… #3 Devenir invisible · 16 déc. : Le dernier métro partie 2 ·
+  17 déc. : nouvelle histoire courte · 18 déc. : Imagine… #4 Lire les pensées ·
+  19 déc. : Imagine… #5 pouvoir choisi par les commentaires.
 
 ## TikTok (connecteur Windsor.ai, `tiktok_organic`)
 - Lecture : stats vidéo, rétention par seconde, sources, commentaires (essai : 30 jours d'historique).
