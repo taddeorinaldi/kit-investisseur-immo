@@ -1,0 +1,35 @@
+ÉNIGME PIRATE N°7 — « D'OÙ VIENT LE PÈRE NOËL ? »  (cible 62–64 s)
+Décors : port enneigé de Saint-Malo (Bob + Coco), Dijon de nuit (cathédrale),
+Myre au soleil (Turquie), navire de Bari la nuit, toits de New York sous la neige.
+Titre en haut (0–2,8 s) : « D'OÙ VIENT LE PÈRE NOËL ? » + « Énigme pirate n°7 »
+Image 0 : gros plan Bob choqué, fond neige clair, bonnet de Père Noël qui prend feu (FWOOSH).
+
+ 0 BOB  [shocked] On a brûlé ton Père Noël !
+ 1 COCO [high voice] [excited] Croâ ! Barbecue de barbu !
+ 2 BOB  Dijon, 1951. Des prêtres le pendent à la cathédrale… et le brûlent devant les enfants !
+ 3 BOB  Trop païen, disaient-ils. Mais tu sais d'où il vient vraiment ?
+ 4 BOB  D'un évêque ! Saint Nicolas, en Turquie, il y a 1 700 ans.
+ 5 BOB  La légende dit qu'il jetait de l'or par la fenêtre pour aider trois filles pauvres.
+ 6 BOB  Et c'est le saint patron des marins !
+ 7 COCO Croâ ! Pas des pirates !
+ 8 BOB  En 1087, des marins de Bari volent même ses os ! Ils y sont toujours.
+ 9 BOB  En Amérique, le Sinterklaas des Hollandais devient… Santa Claus !
+10 BOB  En 1823, un poème lui offre le traîneau, huit rennes et la cheminée.
+11 BOB  Et le manteau rouge ? Pas Coca-Cola ! Il était déjà rouge bien avant 1931.
+12 BOB  Et à Dijon ? Dès le lendemain, il réapparaît sur le toit de la mairie !
+13 BOB  Mon verdict ? Ton Père Noël, c'est un évêque d'il y a 1 700 ans… relooké par les Américains !
+14 BOB  Chez toi, c'est Saint Nicolas ou Père Noël ? Dis-le en commentaire !
+15 BOB  Et envoie ça à un pote qui y croit encore !
+16 BOB  Abonne-toi, moussaillon, avant le passage du traîneau !
+
+SOURCES (vérifiées le 14/12/2026)
+- Dijon, 23/12/1951 : effigie pendue aux grilles de la cathédrale Saint-Bénigne et brûlée sur le parvis,
+  devant les enfants du patronage ; le lendemain, le chanoine Kir fait réapparaître le Père Noël sur le toit
+  de la mairie (Lévi-Strauss, « Le Père Noël supplicié », 1952).
+- Nicolas, évêque de Myre (Lycie, Turquie actuelle), mort vers 343 ; légende des trois dots (or jeté par la fenêtre) ;
+  patron des marins.
+- 1087 : marins et marchands de Bari emportent ses reliques de Myre à Bari (arrivée le 9 mai), basilique San Nicola.
+- Santa Claus vient du néerlandais Sinterklaas.
+- 23/12/1823 : « A Visit from St. Nicholas » (Troy Sentinel) : traîneau, huit rennes nommés, cheminée.
+- Rouge : Nast (Harper's Weekly, dès 1862-1863) puis d'autres illustrateurs l'habillent de rouge avant
+  les publicités Coca-Cola de Haddon Sundblom (1931-1964), qui ont fixé l'image (Coca-Cola le reconnaît).
