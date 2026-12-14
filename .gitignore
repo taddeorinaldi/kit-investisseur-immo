@@ -1,3 +1,4 @@
 studio/**/*.mp4
 studio/**/__pycache__/
 studio/**/__pycache__/
+studio/metro/audio_v2/
