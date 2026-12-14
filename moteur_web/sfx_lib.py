@@ -134,10 +134,25 @@ def trombone():
     return out
 def clink():
     n=int(0.6*SR); t=np.arange(n)/SR; return sum(np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,d in [(2400,.2),(3700,.12),(5200,.08)])*0.5
+def fwoosh(d=1.1):  # embrasement : souffle grave qui monte + craquements
+    n=int(d*SR); t=np.arange(n)/SR; x=lp(rng.standard_normal(n),900)*2.5
+    e=np.minimum(1,t/0.06)*np.exp(-t/0.5); c=np.zeros(n)
+    for k in rng.integers(0,n-800,26): c[k:k+300]+=rng.standard_normal(300)*np.exp(-np.arange(300)/60)
+    return (x*e+c*0.6*np.exp(-t/0.8))*0.8
+def crackle(d=2.0):  # feu qui crépite
+    n=int(d*SR); t=np.arange(n)/SR; c=lp(rng.standard_normal(n),400)*0.5
+    for k in rng.integers(0,n-600,int(d*30)): c[k:k+200]+=rng.standard_normal(200)*np.exp(-np.arange(200)/40)*rng.uniform(.3,1)
+    return c*np.minimum(1,t/0.2)*np.minimum(1,(d-t)/0.3)*0.6
+def bells(d=1.6):  # grelots de traîneau
+    n=int(d*SR); out=np.zeros(n)
+    for k in range(int(d*14)):
+        i=int(k/14*SR+rng.uniform(0,0.02)*SR); m=int(0.18*SR); tt=np.arange(m)/SR; f=rng.choice([2900,3400,3900])
+        y=(np.sin(2*np.pi*f*tt)+0.5*np.sin(2*np.pi*f*2.4*tt))*np.exp(-tt/0.05); j=min(n,i+m); out[i:j]+=y[:j-i]*(0.6+0.4*np.sin(np.pi*k/(d*14)))
+    return out*0.35
 LIB={'whoosh':lambda:whoosh(),'pop':lambda:pop(),'poplow':lambda:pop(380,900,0.11),'scrape':lambda:scrape(0.65),
      'toss':lambda:whoosh(0.5,300,1800),'splash':lambda:splash(),'splashs':lambda:splash(0.6),'crack':crack,
      'thud':lambda:thud(90,0.35,0.3),'thudbig':lambda:thud(55,0.6,0.6),'swish':lambda:whoosh(0.25,1500,5000),
-     'ding':ding,'boing':boing,'tick':tick,'trombone':trombone,'clink':clink,'hiss':lambda:hiss(),'cough':cough,'step':step,'knock':knock,'ghost':lambda:ghost(),'gull':gull,'boom':boom,'clang':clang,'squawk':squawk,'cheer':lambda:cheer(),'sparkle':sparkle,'whiz':lambda:whoosh(0.35,2000,6000),'flutter':lambda:flutter(),'rope':lambda:rope()}
+     'ding':ding,'boing':boing,'tick':tick,'trombone':trombone,'clink':clink,'hiss':lambda:hiss(),'cough':cough,'step':step,'knock':knock,'ghost':lambda:ghost(),'gull':gull,'boom':boom,'clang':clang,'squawk':squawk,'cheer':lambda:cheer(),'sparkle':sparkle,'whiz':lambda:whoosh(0.35,2000,6000),'flutter':lambda:flutter(),'rope':lambda:rope(),'fwoosh':lambda:fwoosh(),'crackle':lambda:crackle(),'crackle4':lambda:crackle(4.0),'bells':lambda:bells()}
 sea=lp(rng.standard_normal(N),500); sea/=np.abs(sea).max()
 tt=np.arange(N)/SR; out+=sea*(0.6+0.4*np.sin(2*np.pi*tt/7.0))*0.05
 for kind,t,g in spec['events']: add(LIB[kind](),t,g)

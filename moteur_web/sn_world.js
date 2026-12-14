@@ -139,6 +139,10 @@ function drawNPC(t, who, o) {
     ctx.beginPath(); ctx.moveTo(-98, -150); ctx.bezierCurveTo(-110, -20, -60, 120, 0, 150); ctx.bezierCurveTo(60, 120, 110, -20, 98, -150); ctx.quadraticCurveTo(0, -110, -98, -150); fs('#141414', OUT, 4);
     [[-40, 60], [0, 110], [40, 60]].forEach(([bx, by]) => { poly([[bx - 14, by - 8], [bx, by], [bx - 14, by + 8]], '#e0303a'); poly([[bx + 14, by - 8], [bx, by], [bx + 14, by + 8]], '#e0303a'); });
   }
+  if (sp.beard === 'white') {   // grande barbe blanche (saint Nicolas, Père Noël)
+    ctx.beginPath(); ctx.moveTo(-100, -150); ctx.bezierCurveTo(-120, -10, -70, 140, 0, 175); ctx.bezierCurveTo(70, 140, 120, -10, 100, -150); ctx.quadraticCurveTo(0, -112, -100, -150); fs('#f6f6f2', OUT, 4);
+    ctx.beginPath(); ctx.moveTo(0, -118); ctx.bezierCurveTo(-34, -132, -66, -108, -74, -122); ctx.bezierCurveTo(-60, -92, -24, -96, 0, -106); ctx.bezierCurveTo(24, -96, 60, -92, 74, -122); ctx.bezierCurveTo(66, -108, 34, -132, 0, -118); fs('#ffffff', OUT, 3);
+  }
   // bouche
   const mcy = -95;
   if (m > 0.08) {
