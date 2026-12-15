@@ -32,11 +32,11 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Coût ≈ 0,5 crédit/caractère. Budget validé : ≈ 300 crédits/vidéo pour la semaine du 13 au 19 déc. 2026.
 
 ## Plan de la semaine (livraison avant 19h Paris)
-- 13 déc. : Imagine… #2 Voir le futur (livré).
-- 14 déc. : **pas de production** — le créateur poste « Le dernier métro » partie 1 (déjà prête).
-- 15 déc. : Imagine… #3 Devenir invisible (`episodes/imagine03_invisible/invisible.py`, voix v01–v12 à générer) · 16 déc. : Le dernier métro partie 2 ·
-  17 déc. : nouvelle histoire courte · 18 déc. : Imagine… #4 Lire les pensées ·
-  19 déc. : Imagine… #5 pouvoir choisi par les commentaires.
+- 13 déc. : Imagine… #2 Voir le futur (livré) · 14 déc. : le créateur poste « Le dernier métro » partie 1 (v2).
+- 15 déc. : **pas de production** — le créateur poste « Voir le futur » v2 (`futur_v2.py`, ouverture sur la bagarre).
+- 16 déc. : Imagine… #3 Devenir invisible (`episodes/imagine03_invisible/invisible.py`, voix v01–v12 à générer) ·
+  17 déc. : Le dernier métro partie 2 · 18 déc. : Imagine… #4 Lire les pensées ·
+  19 déc. : Imagine… #5 pouvoir choisi par les commentaires. (La « nouvelle histoire courte » est supprimée.)
 
 ## TikTok (connecteur Windsor.ai, `tiktok_organic`)
 - Lecture : stats vidéo, rétention par seconde, sources, commentaires (essai : 30 jours d'historique).
