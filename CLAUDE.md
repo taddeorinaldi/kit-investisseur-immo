@@ -124,6 +124,11 @@ Vidéo 5 (42 h) : 220 spectateurs, 97 % de non-abonnés, 86 % de nouveaux et 14 
 Vidéo 4 (4 j) : 97 % de non-abonnés, 79 % de nouveaux spectateurs et 21 % de récurrents, 89 % « Pour toi », 75 % ont 18–34 ans, 69 % d'hommes, 85 % de Français.
 Vidéo 3 (28 h) : 97 % de non-abonnés, 87 % « Pour toi », 10 % profil, 75 % ont 18–34 ans, 69 % d'hommes, 79 % de Français.
 
+### YouTube Shorts
+| Vidéo | Vues | Ont continué à regarder | Durée moyenne | Notes |
+|---|---|---|---|---|
+| Saga ép. 2 « Pourquoi tout le monde l'appelle Bob ? » (réaliste) | 1 408 (5 j) | 64,1 % (35,9 % ont balayé) | 0:31 (48,7 %) | 95,7 % flux Shorts, 3,6 % recherche. 39 % encore là à 0:30, courbe plate jusqu'à ~0:55. Presque toutes les vues le 1er jour, puis plat. **6× plus de vues et 2× plus de temps de visionnage que nos meilleures vidéos TikTok.** |
+
 **Bilan après 7 vidéos** : quelle que soit l'accroche, la moitié des spectateurs part avant 0:02 et chaque vidéo plafonne. Les petits réglages d'accroche ne suffisent plus : il faut tester un changement plus fort (image d'ouverture, format, sujet). Éviter les thèmes que TikTok peut juger sensibles (violence, religion, enfants en détresse) dans les 2 premières secondes.
 
 **À appliquer à la vidéo 7 (leçons de la vidéo 6)** : le milieu tient très bien (34 % vus), tout se joue encore avant 0:02. Accroche de 5–6 mots, choquante, avec « ton/tu », dite dès 0,1 s sur un gros plan de Bob + action visible (feu, chute) + bruitage fort. Question de commentaire à réponse en 1 mot (choix A ou B, ex. « Saint Nicolas ou Père Noël ? »). Toujours une raison de partager (« envoie ça à un pote qui… »). Profiter des sujets de saison (Noël) : mots-clés cherchés dans le titre et la description. Publier vers 18–19 h.
