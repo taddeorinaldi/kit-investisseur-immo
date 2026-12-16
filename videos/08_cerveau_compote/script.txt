@@ -2,7 +2,7 @@
 Question d'une abonnée. Décor : la cambuse (cuisine) du Joli Rouge, marmite qui bout, bocaux, fenêtre sur la mer.
 Titre en haut (0–2,5 s) : « LE CERVEAU EN COMPOTE ? » + « Énigme pirate n°8 »
 Image 0 : gros plan Bob, il ouvre un bocal de compote → POP, un pigeon cartoon en jaillit (vivant, vexé). Fond clair.
-Rien de sensible : pas de violence montrée (la bagarre = juste un œil au beurre noir cartoon).
+Rien de sensible : ni violence, ni religion, ni enfants.
 
  0 BOB  [shocked] Ta compote, c'était du pigeon !
  1 COCO [high voice] Croâ ! Moi, je suis pas un pigeon !
@@ -15,7 +15,7 @@ Rien de sensible : pas de violence montrée (la bagarre = juste un œil au beurr
  8 COCO Croâ ! Pauvres pigeons !
  9 BOB  Alors « en compote », ça veut dire : tout écrasé, tout cabossé.
 10 BOB  Même Voltaire se plaignait d'avoir les yeux en compote !
-11 BOB  Et après une bagarre, on a la figure en compote.
+(ligne 11 « bagarre » coupée au montage pour tenir en 65 s)
 12 BOB  Le cerveau en compote, c'est pareil : une tête qui a trop mijoté… et qui ne pense plus droit.
 13 BOB  Puis la compote est devenue sucrée, avec des fruits… mais le mot est resté.
 14 BOB  Mon verdict ? Ton cerveau en compote, c'est un pigeon trop cuit !
