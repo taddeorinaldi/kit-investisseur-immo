@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(STUDIO, "episodes", "imagine02_futur"))
 import futur as FU
 from futur import *  # noqa: F401,F403  (lib, T, SF, R, overlay, subcut, ...)
 
+HERE = os.path.dirname(os.path.abspath(__file__))  # (écrasé par « from futur import * »)
 ADIR = os.path.join(HERE, "audio")
 PIERRE, CAMILLE = "tNzBzSLJ9eF9PpvcnIms", "Z9ZHGvFZ90R0h0x1prsJ"
 SCRIPT = {  # clip : (voix, texte envoyé à ElevenLabs eleven_v4)
@@ -211,8 +212,8 @@ def sit_pose(**kw):
 
 
 def sc_cup(ctx, t, dur):
-    shake_ = 9 * math.sin(t * 60) * kf(t, [(1.55, 0), (1.65, 1), (2.2, 0)])
-    cam(ctx, kf(t, [(0, 1.25), (1.6, 1.32), (dur, 1.5)]), kf(t, [(0, 560), (dur, 620)]) + shake_, 1050)
+    shake_ = 9 * math.sin(t * 60) * kf(t, [(3.1, 0), (3.2, 1), (3.75, 0)])
+    cam(ctx, kf(t, [(0, 1.25), (3.1, 1.32), (dur, 1.5)]), kf(t, [(0, 560), (dur, 620)]) + shake_, 1050)
     cafe_bg(ctx)
     s = 1.12
     # chaises
@@ -220,19 +221,19 @@ def sc_cup(ctx, t, dur):
         rrect(ctx, xx - 70, 1180, 140, 22, 6); fill_ink(ctx, (0.18, 0.12, 0.09), 4)
         for dx in (-60, 60):
             ctx.move_to(xx + dx, 1202); ctx.line_to(xx + dx, 1330); stroke_ink(ctx, (0.18, 0.12, 0.09), 8, 12)
-    scare = kf(t, [(1.5, 0), (1.75, 1)])
+    scare = kf(t, [(3.05, 0), (3.3, 1)])
     # ton ami
-    talk = 0.5 + 0.5 * math.sin(t * 22) if 1.6 < t < 2.5 else 0.0
+    talk = 0.5 + 0.5 * math.sin(t * 22) if 3.15 < t < 3.9 else 0.0
     draw_char(ctx, 830, 1180 - 6, sit_pose(lean=-0.35 * scare, head=-0.15 * scare,
                                             arm_l=lerp((0.9, 0.9), (2.6, 0.5), scare), arm_r=lerp((0.8, 1.0), (2.4, 0.7), scare)),
-              FRIEND, face(look=lerp((-0.6, 0.4), (-0.7, -0.6), clamp((t - 0.7) / 0.3)), wide=scare, brow=-0.5 * scare,
+              FRIEND, face(look=lerp((-0.6, 0.4), (-0.7, -0.6), clamp((t - 1.2) / 0.3)), wide=scare, brow=-0.5 * scare,
                            raise_=0.6 * scare, open=0.2 * scare + 0.5 * talk * scare), f=-1, s=s, hold=hair_hold((0.10, 0.07, 0.05)))
     # la table
     rrect(ctx, 380, 1120, 320, 26, 8); fill_ink(ctx, (0.55, 0.38, 0.25), 5)
     ctx.move_to(540, 1146); ctx.line_to(540, 1330); stroke_ink(ctx, (0.35, 0.24, 0.16), 14, 20)
     # toi, invisible, tu soulèves la tasse
     lift = ease(clamp((t - 0.6) / 0.9))
-    laugh = clamp((t - 2.4) / 0.3)
+    laugh = clamp((t - 3.8) / 0.3)
     J = ghost_char(ctx, 250, 1180 - 6, sit_pose(lean=0.25 - 0.3 * laugh, arm_r=lerp((0.8, 1.0), (1.6, 0.4), lift),
                                                 head=-0.2 * laugh),
                    face(smile=0.6 + 0.4 * laugh, open=0.4 * laugh * (0.5 + 0.5 * math.sin(t * 18)), blink=laugh,
@@ -304,15 +305,15 @@ def sc_door(ctx, t, dur):
     talk = env_at(FU.ENV.get("v08", np.zeros(1)), t - CUE_V08)
     if open_ > 0.3:
         draw_char(ctx, 760, hip, pose(arm_l=(0.5, 0.6), arm_r=(0.3, 0.4)), MOM,
-                  face(open=clamp(talk * 0.9), brow=lerp(0.0, -0.45, clamp((t - 1.2) / 0.4)), smile=0.35,
+                  face(open=clamp(talk * 0.9), brow=lerp(0.0, -0.45, clamp((t - 1.8) / 0.4)), smile=0.35,
                        look=(-0.7, 0), blink=blinkv(t, [2.6])), f=-1, s=s, hold=FU.mom_hold)
     # la porte qui pivote
     dw = 300 * (1 - 0.82 * open_)
     ctx.move_to(615, 695); ctx.line_to(615 + dw, 695 + 30 * open_); ctx.line_to(615 + dw, 1330 - 20 * open_); ctx.line_to(615, 1330)
     ctx.close_path(); fill_ink(ctx, (0.45, 0.20, 0.14), 6)
     text(ctx, "12", 615 + dw * 0.5, 820, 54 * (1 - 0.6 * open_) + 1, (0.9, 0.8, 0.5))
-    F = face(look=(0.7, -0.1), smile=0.6 * (1 - clamp((t - 1.5) / 0.4)), wide=clamp((t - 1.6) / 0.4) * 0.9,
-             brow=-0.5 * clamp((t - 1.6) / 0.4), blink=blinkv(t, [0.9]))
+    F = face(look=(0.7, -0.1), smile=0.6 * (1 - clamp((t - 2.0) / 0.4)), wide=clamp((t - 2.2) / 0.4) * 0.9,
+             brow=-0.5 * clamp((t - 2.2) / 0.4), blink=blinkv(t, [0.9]))
     ghost_char(ctx, 420, hip, pose(arm_l=(0.1, 0.3), arm_r=(0.4, 0.6)), F, f=1, s=s, a=0.0, t=t)
 
 
@@ -409,7 +410,7 @@ def sc_loop(ctx, t, dur):
 
 
 # ------------------------------------------------------------ montage (calé sur les voix)
-CUE_V08 = 1.35
+CUE_V08 = 1.75
 
 
 def clip_info(clip, text_):
@@ -436,7 +437,11 @@ def lay(clip, at, chunks):
         want, acc = [], 0
         for c in chunks[:-1]:
             acc += len(c); want.append(d * acc / tot)
-        cuts = [min(pauses, key=lambda p: abs(p - w)) for w in want]
+        cuts, prev = [], 0.0
+        for j, w in enumerate(want):
+            ok = [p for p in pauses if p > prev + 0.3 and p < d - 0.3 * (len(want) - j)]
+            prev = min(ok, key=lambda p: abs(p - w)) if ok else max(w, prev + 0.3)
+            cuts.append(prev)
     else:
         tot = sum(len(c) for c in chunks)
         cuts, acc = [], 0
@@ -454,7 +459,7 @@ PLAN = [  # (scène, durée mini, [(clip, départ, découpage des sous-titres)],
     (sc_club, 5.0, [("v03", 0.1, ["Au début, tu passes *partout.*", "Les files d'attente…", "les portes…",
                                   "les #videurs.#"])], [("pass", 2.2)], None),
     (sc_cup, 3.8, [("v04", 0.1, ["Tu fais flotter la tasse", "de ton *meilleur ami.*", "Il #hurle.#", "Tu ris."])],
-     [("whip", 1.6), ("sting", 1.65)], None),
+     [("whip", 3.1), ("sting", 3.15)], None),
     (sc_friend, 5.0, [("v05", 0.1, ["Puis un matin,", "ce même ami passe devant toi…", "et ne te dit #pas bonjour.#"])],
      [("pass", 2.4)], None),
     (sc_hands, 2.4, [("v06", 0.1, ["Tu n'étais *pas* invisible."])], [("sting", 0.1)], None),
