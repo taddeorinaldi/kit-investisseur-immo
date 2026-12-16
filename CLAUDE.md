@@ -124,10 +124,21 @@ Vidéo 5 (42 h) : 220 spectateurs, 97 % de non-abonnés, 86 % de nouveaux et 14 
 Vidéo 4 (4 j) : 97 % de non-abonnés, 79 % de nouveaux spectateurs et 21 % de récurrents, 89 % « Pour toi », 75 % ont 18–34 ans, 69 % d'hommes, 85 % de Français.
 Vidéo 3 (28 h) : 97 % de non-abonnés, 87 % « Pour toi », 10 % profil, 75 % ont 18–34 ans, 69 % d'hommes, 79 % de Français.
 
-### YouTube Shorts
-| Vidéo | Vues | Ont continué à regarder | Durée moyenne | Notes |
-|---|---|---|---|---|
-| Saga ép. 2 « Pourquoi tout le monde l'appelle Bob ? » (réaliste) | 1 408 (5 j) | 64,1 % (35,9 % ont balayé) | 0:31 (48,7 %) | 95,7 % flux Shorts, 3,6 % recherche. 39 % encore là à 0:30, courbe plate jusqu'à ~0:55. Presque toutes les vues le 1er jour, puis plat. **6× plus de vues et 2× plus de temps de visionnage que nos meilleures vidéos TikTok.** |
+### YouTube Shorts (lu via Windsor.ai le 16 déc. 2026 — chaîne « Histoires de Bob », 31 abonnés, 10 173 vues)
+| Vidéo YouTube | Vues | Vues engagées | Durée moy. | % vu | Likes | Abonnés | TikTok |
+|---|---|---|---|---|---|---|---|
+| Bandeau (47 s) | 764 | 263 | 28,7 s | 55 % | 21 | +1 | — |
+| Pommes (81 s) | 1 272 | 781 | 25,7 s | 29 % | 20 | +3 | 818 |
+| Drapeau noir (2 min 21) | 781 | 470 | 41,2 s | 26 % | 25 | +5 | 241 |
+| Bob contre les corsaires (36 s) | 1 363 | 775 | 23,6 s | 56 % | 22 | +4 | — |
+| Surnoms pirates (65 s) | 1 219 | 685 | 34,2 s | 49 % | 41 | +2 | 257 |
+| Saga ép. 1, gamin des remparts (61 s) | 108 | 24 | 22,5 s | 35 % | 8 | +1 | — |
+| Poser un lapin (63 s) | 1 180 | 667 | 25,7 s | 39 % | 36 | +5 | 248 |
+| Code des pirates (65 s) | 1 192 | 632 | 35,3 s | 51 % | 49 | +4 | 237 |
+| Saga ép. 2, surnom Bob (64 s) | 1 407 | 854 | 34,1 s | 49 % | 41 | **+10** | — |
+| Ocracoke, vidéo longue (8 min 48) | 18 | 16 | 63,8 s | 12 % | 0 | 0 | — |
+
+**Conclusion** : sur YouTube, **les cartoons font autant que la saga réaliste** (~1 200 vues chacun, 25–35 s de durée moyenne) et **~5× plus que TikTok**. C'est donc la plateforme, pas le format. YouTube est la plateforme principale ; TikTok passe en second. La saga ép. 2 rapporte le plus d'abonnés (+10). Commentaires et partages restent quasi nuls partout. La connexion Windsor est en lecture seule : pour lire et répondre aux commentaires, reconnecter avec toutes les autorisations.
 
 **Bilan après 7 vidéos** : quelle que soit l'accroche, la moitié des spectateurs part avant 0:02 et chaque vidéo plafonne. Les petits réglages d'accroche ne suffisent plus : il faut tester un changement plus fort (image d'ouverture, format, sujet). Éviter les thèmes que TikTok peut juger sensibles (violence, religion, enfants en détresse) dans les 2 premières secondes.
 
