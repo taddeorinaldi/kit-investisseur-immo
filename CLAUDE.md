@@ -136,9 +136,10 @@ Vidéo 3 (28 h) : 97 % de non-abonnés, 87 % « Pour toi », 10 % profil, 75 % o
 | Poser un lapin (63 s) | 1 180 | 667 | 25,7 s | 39 % | 36 | +5 | 248 |
 | Code des pirates (65 s) | 1 192 | 632 | 35,3 s | 51 % | 49 | +4 | 237 |
 | Saga ép. 2, surnom Bob (64 s) | 1 407 | 854 | 34,1 s | 49 % | 41 | **+10** | — |
+| Père Noël (65 s), publié le 14 déc. | 1 034 (2 j) | — | — | — | 19 | — | 82 |
 | Ocracoke, vidéo longue (8 min 48) | 18 | 16 | 63,8 s | 12 % | 0 | 0 | — |
 
-**Conclusion** : sur YouTube, **les cartoons font autant que la saga réaliste** (~1 200 vues chacun, 25–35 s de durée moyenne) et **~5× plus que TikTok**. C'est donc la plateforme, pas le format. YouTube est la plateforme principale ; TikTok passe en second. La saga ép. 2 rapporte le plus d'abonnés (+10). Commentaires et partages restent quasi nuls partout. La connexion Windsor est en lecture seule : pour lire et répondre aux commentaires, reconnecter avec toutes les autorisations.
+**Conclusion** : la vidéo Père Noël fait 1 034 vues sur YouTube contre 82 sur TikTok (12×) : TikTok l'a bridée, pas le public. Les stats détaillées YouTube (durée, abonnés) arrivent avec ~2 jours de retard. Sur YouTube, **les cartoons font autant que la saga réaliste** (~1 200 vues chacun, 25–35 s de durée moyenne) et **~5× plus que TikTok**. C'est donc la plateforme, pas le format. YouTube est la plateforme principale ; TikTok passe en second. La saga ép. 2 rapporte le plus d'abonnés (+10). Commentaires et partages restent quasi nuls partout. La connexion Windsor est en lecture seule : pour lire et répondre aux commentaires, reconnecter avec toutes les autorisations.
 
 **Bilan après 7 vidéos** : quelle que soit l'accroche, la moitié des spectateurs part avant 0:02 et chaque vidéo plafonne. Les petits réglages d'accroche ne suffisent plus : il faut tester un changement plus fort (image d'ouverture, format, sujet). Éviter les thèmes que TikTok peut juger sensibles (violence, religion, enfants en détresse) dans les 2 premières secondes.
 
