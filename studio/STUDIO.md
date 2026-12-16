@@ -20,7 +20,10 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Voix, mouvement et sous-titres **dès l'image 0**. Pas de carton titre plein écran : petit titre en haut.
 - **Les 3 premières secondes décident tout** (stats déc. 2026 : 100 % → 37 % à 2 s → 24 % à 3 s). Image forte et accroche immédiate.
 - Pas de « présentation » ni d'inventaire vers 10–12 s (métro v2 : 20 % → 13 % pendant « On était cinq… ») :
-  à cet endroit, de l'action ou un retournement. Les cartes « Imagine » : 3 s max, après une image d'action.
+  à cet endroit, de l'action ou un retournement.
+- Cartes « Imagine » : elles marchent si la phrase « Imagine que tu puisses… » démarre à l'image 0 et que le
+  doigt hésite entre les cartes (« Voir le futur » v1, voix Pierre : 64 % à 2 s, 57 % à 3 s, 22,5 % vue en entier,
+  meilleur score du compte). Les garder courtes (≤ 5 s avant le premier plan d'action).
 - Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
 - Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
 - Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
@@ -33,7 +36,7 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 
 ## Plan de la semaine (livraison avant 19h Paris)
 - 13 déc. : Imagine… #2 Voir le futur (livré) · 14 déc. : le créateur poste « Le dernier métro » partie 1 (v2).
-- 15 déc. : **pas de production** — le créateur poste « Voir le futur » v2 (`futur_v2.py`, ouverture sur la bagarre).
+- 15 déc. : **pas de production** — le créateur a posté « Voir le futur » (version d'origine, 42 s).
 - 16 déc. : Imagine… #3 Devenir invisible (`episodes/imagine03_invisible/invisible.py`, voix v01–v12 à générer) ·
   17 déc. : Le dernier métro partie 2 · 18 déc. : Imagine… #4 Lire les pensées ·
   19 déc. : Imagine… #5 pouvoir choisi par les commentaires. (La « nouvelle histoire courte » est supprimée.)
