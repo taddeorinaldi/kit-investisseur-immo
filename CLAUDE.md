@@ -139,6 +139,24 @@ Vidéo 3 (28 h) : 97 % de non-abonnés, 87 % « Pour toi », 10 % profil, 75 % o
 | Père Noël (65 s), publié le 14 déc. | 1 034 (2 j) | — | — | — | 19 | — | 82 |
 | Ocracoke, vidéo longue (8 min 48) | 18 | 16 | 63,8 s | 12 % | 0 | 0 | — |
 
+### TikTok via Windsor.ai (connecté le 17 déc. 2026)
+Compte `histoires.de.bob` (id Windsor `_000vXi6nILW3Jg4Fv4kOr6zvGO1egQoO6Gh`), à côté de « uneminuteailleurs » (autre compte, ne pas mélanger). Connecteur `tiktok_organic` : vues, temps moyen, rétention seconde par seconde (`video_view_retention_second`), commentaires.
+Rétention lue le 17 déc. (part des spectateurs encore là à 1 s / 2 s / 3 s / 5 s / 10 s) :
+| Vidéo | 1 s | 2 s | 3 s | 5 s | 10 s |
+|---|---|---|---|---|---|
+| Tricorne | 72 % | 45 % | 34 % | 24 % | 16 % |
+| Pommes | 72 % | 56 % | 44 % | 27 % | 15 % |
+| Drapeau noir | 76 % | 51 % | 42 % | 30 % | 18 % |
+| Corsaires | 74 % | 59 % | 49 % | 39 % | 32 % |
+| Surnoms | 71 % | 51 % | 45 % | 34 % | 25 % |
+| Saga ép. 1 | 65 % | 33 % | 21 % | 14 % | 8 % |
+| Lapin | 72 % | 54 % | 40 % | 30 % | 20 % |
+| Code | 74 % | 56 % | 48 % | 38 % | 30 % |
+| Saga ép. 2 | 68 % | 49 % | 35 % | 19 % | 13 % |
+| Père Noël | 73 % | 54 % | 44 % | 28 % | 16 % |
+| **Cerveau en compote** (1 j) | **81 %** | **74 %** | **59 %** | 35 % | 17 % |
+Compote : meilleure accroche de loin (gros plan + bocal qui saute + « Ta compote, c'était du pigeon ! »), mais chute entre 3 s et 10 s → travailler la suite de l'accroche (secondes 3 à 10).
+
 **Conclusion** : la vidéo Père Noël fait 1 034 vues sur YouTube contre 82 sur TikTok (12×) : TikTok l'a bridée, pas le public. Les stats détaillées YouTube (durée, abonnés) arrivent avec ~2 jours de retard. Sur YouTube, **les cartoons font autant que la saga réaliste** (~1 200 vues chacun, 25–35 s de durée moyenne) et **~5× plus que TikTok**. C'est donc la plateforme, pas le format. YouTube est la plateforme principale ; TikTok passe en second. La saga ép. 2 rapporte le plus d'abonnés (+10). Commentaires et partages restent quasi nuls partout. La connexion Windsor est en lecture seule : pour lire et répondre aux commentaires, reconnecter avec toutes les autorisations.
 
 **Bilan après 7 vidéos** : quelle que soit l'accroche, la moitié des spectateurs part avant 0:02 et chaque vidéo plafonne. Les petits réglages d'accroche ne suffisent plus : il faut tester un changement plus fort (image d'ouverture, format, sujet). Éviter les thèmes que TikTok peut juger sensibles (violence, religion, enfants en détresse) dans les 2 premières secondes.
