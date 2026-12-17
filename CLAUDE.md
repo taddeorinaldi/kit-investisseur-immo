@@ -1,5 +1,7 @@
 # Histoires de Bob — instructions du projet
 
+> **Organisation quotidienne (débrief 8 h, story, production 17 h 30, commentaires, crédits, planning) : voir `STUDIO.md`.**
+
 Tu m'aides à produire la chaîne **Histoires de Bob** (@histoires.de.bob) sur TikTok, YouTube Shorts et Instagram. Réponds-moi toujours **en français**, de façon courte et claire : je lis souvent sur mon téléphone.
 
 ---

@@ -1,0 +1,114 @@
+# STUDIO — Histoires de Bob (guide de travail quotidien)
+
+Fichier tenu par Claude. **Mis à jour après chaque débrief** (leçons + planning), sauvegardé sur la branche `claude/ecstatic-bell-afxjzg`.
+Les règles de fond (personnage, voix, accroche, sous-titres, formats, moteur) sont dans `CLAUDE.md` : elles s'appliquent toujours.
+
+---
+
+## 1. La journée type (heure de Paris)
+
+| Heure | Qui | Quoi |
+|---|---|---|
+| ~8 h | Claude (tâche programmée) | **Débrief** court envoyé en notification → réponses aux commentaires → script + scènes de la vidéo du jour → **story** livrée avant midi |
+| 12 h–13 h | Taddeo | poste la story (+ le sondage proposé) |
+| ~17 h 30 | Claude (tâche programmée) | **Production** : voix (estimation puis génération), rendu, planche d'aperçus, contrôle du son → livraison **avant 19 h** : vidéo + description + 5 hashtags |
+| 19 h–19 h 30 | Taddeo | poste la vidéo (TikTok, YouTube Shorts, Instagram) |
+
+### Débrief du matin (court : lisible sur téléphone)
+Pour chaque vidéo récente (les 3 dernières + toute vidéo qui bouge encore) :
+- vues, durée moyenne, % vue en entier, abonnés gagnés, sources de trafic ;
+- **rétention à 1 s / 2 s / 3 s / 5 s / 10 s**, et le moment où ça décroche + pourquoi (regarder ce qui se passe à l'écran à cette seconde, dans le `*_shots.js` de l'épisode) ;
+- nouveaux commentaires (et les réponses faites) ;
+- ✅ ce qui marche / ❌ ce qui ne marche pas / 👉 **la leçon appliquée à la vidéo du jour** ;
+- le coût prévu de la voix du soir (estimation ElevenLabs, 0 crédit pour l'estimer).
+
+Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vXi6nILW3Jg4Fv4kOr6zvGO1egQoO6Gh` ; **ne jamais utiliser « uneminuteailleurs »**, c'est un autre compte) et `youtube` (compte 211917). Les stats YouTube « analytics » arrivent avec ~2 jours de retard ; `video_view_count` est à jour. L'essai Windsor ne couvre que les 30 derniers jours (`date_preset` "last_30dT").
+
+### Story du jour (livrée avant midi)
+- 9:16, 1080×1920, **10 à 15 s**, avec le décor et les personnages de la vidéo du soir (même `*_world.js`).
+- **Pose la question, ne donne pas la réponse.** Gros texte « **CE SOIR · 19H** ».
+- Sans voix (0 crédit) : musique + bruitages (`sfx_lib.py`), Bob et Coco expressifs, bouche fermée.
+- Fichiers : `moteur_web/story_<préfixe>.html` (+ `stories/AAAA-MM-JJ.mp4`, non versionné). Toujours **une idée de sondage** (2 choix, liée au sujet).
+
+### Production du soir
+1. Voix : `estimate_only` puis génération (1 prise). Mots datés (scribe, 0 crédit), `<préfixe>_build.py` → minutage, 61–65 s.
+2. Rendu `render.js`, **planche d'aperçus** (≈20 images) vérifiée à l'œil : rien de coupé, titre qui ne touche pas Bob, sous-titres lisibles, panneaux au bon moment.
+3. Son : bruitages + mixage, **−14 LUFS** (mesurer avec `ebur128` sur le mp4 final), chaque voix à un niveau proche de Bob, aucune réplique qui chevauche.
+4. Livraison : `<épisode>_final.mp4` + `videos/NN_sujet/publication.txt` (TikTok / YouTube / Instagram, 5 hashtags max) + commit et push.
+
+---
+
+## 2. Crédits ElevenLabs (règle pour les tâches automatiques)
+- Le débrief du matin **annonce** le coût de la voix du soir.
+- À 17 h 30, la voix est générée **seulement si le coût ≤ 1 000 crédits et ≤ l'annonce du matin + 10 %**. Sinon : on n'y touche pas, et on prévient Taddeo.
+- Un épisode réaliste de la saga (~8 400 crédits) ou toute image/vidéo IA : **jamais sans son accord écrit**, donné dans la conversation du débrief et noté ici dans le planning (« accord saga : oui, le JJ/MM »).
+- Une seule prise par génération.
+
+## 3. Commentaires (au nom de Taddeo, voix de Bob)
+- Réponses **courtes, chaleureuses, pas enfantines, 1 emoji max**, qui finissent par **une question** qui relance.
+- **Jamais** de réponse aux insultes ni aux sujets sensibles (politique, religion, violence, santé…) : on laisse. **Spam → masqué** (`hide_comment` TikTok, `moderate_comment` YouTube).
+- **Jamais de promesse** (« la vidéo arrive demain »…), **jamais d'information personnelle**.
+- Une idée proposée par un abonné → ajoutée aux idées (§ 6), programmée dans le planning ; quand la vidéo sort, on lui répond sous son commentaire pour la lui signaler.
+- Ne jamais commenter ou liker avec un second compte.
+- Chaque réponse publiée est listée dans le débrief.
+- YouTube : la connexion Windsor est en **lecture seule** → commentaires YouTube inaccessibles tant que la chaîne n'est pas reconnectée avec toutes les autorisations.
+
+## 4. Sécurité
+- Jamais de mot de passe ni de secret dans la discussion : TikTok et YouTube passent par Windsor.ai, la voix par ElevenLabs.
+- **La publication reste manuelle** : Claude ne poste jamais de vidéo ni de story (pas de `create_video_post`, pas de `upload_video`).
+- Pas d'adresse e-mail ni de donnée personnelle dans les fichiers, les commits ou les réponses.
+
+---
+
+## 5. Leçons tirées des stats (avec les chiffres)
+
+### Rétention TikTok (part des spectateurs encore là)
+| Vidéo | Vues | 1 s | 2 s | 3 s | 5 s | 10 s | Temps moyen |
+|---|---|---|---|---|---|---|---|
+| Tricorne | 557 | 72 % | 45 % | 34 % | 24 % | 16 % | 7,2 s |
+| Pommes | 843 | 72 % | 56 % | 44 % | 27 % | 15 % | 8,2 s |
+| Drapeau noir | 251 | 76 % | 51 % | 42 % | 30 % | 18 % | 9,5 s |
+| Corsaires (35 s) | 303 | 74 % | 59 % | 49 % | 39 % | 32 % | 10,7 s |
+| Surnoms | 266 | 71 % | 51 % | 45 % | 34 % | 25 % | 10,9 s |
+| Saga ép. 1 | 198 | 65 % | 33 % | 21 % | 14 % | 8 % | 3,8 s |
+| Lapin | 262 | 72 % | 54 % | 40 % | 30 % | 20 % | 11,4 s |
+| Code | 240 | 74 % | 56 % | 48 % | 38 % | 30 % | 21,8 s |
+| Saga ép. 2 | 88 | 68 % | 49 % | 35 % | 19 % | 13 % | 6,4 s |
+| Père Noël | 86 | 73 % | 54 % | 44 % | 28 % | 16 % | 11,5 s |
+| **Cerveau en compote** (1 j) | 71 | **81 %** | **74 %** | **59 %** | 35 % | 17 % | 7,7 s |
+
+### Ce qui marche
+- **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
+- Le milieu des vidéos « Code » et « Corsaires » tient (30–32 % à 10 s) : enjeu clair, action continue.
+- YouTube Shorts fait ~5× TikTok (~1 200 vues par vidéo) : **YouTube = plateforme principale**.
+- La saga ép. 2 rapporte le plus d'abonnés sur YouTube (+10).
+
+### Ce qui ne marche pas
+- **Entre 3 s et 10 s** (compote : 59 % → 17 %) : après l'accroche, la question de l'abonnée et l'explication arrivent trop tôt et trop lentement. → Enchaîner une 2e surprise avant 5 s, retarder le « cours ».
+- Les sagas réalistes décrochent vite sur TikTok (33 % et 49 % à 2 s).
+- Les thèmes sensibles (Père Noël : feu, prêtres, enfants) semblent bridés par TikTok dès le test.
+- Commentaires et partages ≈ 0 sur les dernières vidéos malgré les questions A/B.
+
+### Leçon pour la prochaine vidéo
+Garder la formule d'accroche « compote » ; **ajouter un rebondissement visuel entre 3 et 6 s** (Coco qui fait une bêtise, objet qui tombe, changement de décor) avant toute explication ; la phrase « question d'une abonnée » passe après 6 s.
+
+---
+
+## 6. Idées en réserve
+- « Tirer à boulets rouges » (fort en bord de mer)
+- D'où vient le mot « boucanier » ? (île, boucan)
+- Noël sans thème sensible : le sapin, la bûche, le réveillon
+- Saga ép. 3 : Rio de Janeiro avec Duguay-Trouin (1711), Bob perd son œil et trouve Coco (**accord crédits requis**)
+- Idée d'abonné : Beethoven et « le cerveau en compote » (gnousgnous, sous « Pommes ») → sujet traité le 16/12 ; lui répondre.
+
+## 7. Planning de la semaine (mis à jour après chaque débrief)
+| Jour | Vidéo (19 h) | Décor | Statut |
+|---|---|---|---|
+| mer. 16/12 | Le cerveau en compote | cambuse, château, bureau de Voltaire | publiée |
+| jeu. 17/12 | — (mise en place du studio) | | |
+| ven. 18/12 | Pourquoi dit-on « tirer à boulets rouges » ? | fort en bord de mer | à faire |
+| sam. 19/12 | D'où vient le mot « boucanier » ? | île, feu de boucan | à faire |
+| dim. 20/12 | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord |
+| lun. 21/12 | Pourquoi un sapin à Noël ? | château enneigé | à faire |
+| mar. 22/12 | D'où vient la bûche de Noël ? | taverne | à faire |
+| mer. 23/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |
