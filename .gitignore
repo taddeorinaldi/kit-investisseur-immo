@@ -3,3 +3,5 @@ studio/**/__pycache__/
 studio/**/__pycache__/
 studio/metro/audio_v2/
 studio/episodes/imagine03_invisible/audio/sfx.wav
+studio/episodes/metro02/audio/sfx.wav
+studio/**/prev_*.jpg
