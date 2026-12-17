@@ -32,7 +32,7 @@ R = F.R
 PIERRE = "tNzBzSLJ9eF9PpvcnIms"
 SCRIPT = {
     "m10": (None, "Enfin seuls."),
-    "n02": (PIERRE, "Ce n'est pas moi qui avais dit ça."),
+    "n02": (PIERRE, "[tense] Ce n'est pas moi qui avais dit ça."),
     "n03": (PIERRE, "Dans la vitre, mon reflet souriait. Moi, non."),
     "n04": (PIERRE, "La rame a filé dans le noir. Plus de stations. Plus de quai."),
     "n05": (PIERRE, "Sur un siège, un vieux journal. Décembre mille neuf cent quatre-vingt-sept."),
@@ -41,9 +41,9 @@ SCRIPT = {
     "n08": (PIERRE, "Ils n'avaient pas disparu. Ils s'étaient échappés."),
     "n09": (PIERRE, "[whispering] Le métro, lui, garde toujours un passager."),
     "n10": (PIERRE, "Les lumières se sont éteintes une dernière fois."),
-    "n11": (PIERRE, "Quand elles se sont rallumées… j'étais dans la vitre."),
+    "n11": (PIERRE, "[frightened] Quand elles se sont rallumées… j'étais dans la vitre."),
     "n12": (PIERRE, "Et lui… est descendu à ma place."),
-    "n13": (PIERRE, "Ce soir, si tu prends le dernier métro… ne regarde pas les vitres."),
+    "n13": (PIERRE, "[ominous] Ce soir, si tu prends le dernier métro… ne regarde pas les vitres."),
 }
 TINT = (0.55, 0.72, 1.0)
 WIN3 = (800, 1085)  # (x, hanches) du reflet dans la 3e fenêtre
@@ -158,8 +158,8 @@ def sc_smile(ctx, t, dur):
         back_view(c, tt, kf(tt, [(0, 2.9), (1.6, 3.15)]), 540, 900, Lt, pos, 1700,
                   face(wide=0.9, brow=-0.6, open=0.1, blink=blinkv(tt, [0.9])))
 
-    F.subcut(ctx, t, [(0, refl_shot), (1.75, me)])
-    F.flash(ctx, t, [1.75])
+    F.subcut(ctx, t, [(0, refl_shot), (2.35, me)])
+    F.flash(ctx, t, [2.35])
 
 
 # ------------------------------------------------------------ 3. le tunnel sans fin
@@ -231,11 +231,12 @@ def sc_paper(ctx, t, dur, ph=(0.0, 3.2, 6.0)):
     def paper_shot(c, tt):
         T_ = tt + p6
         fill_rect_grad(c, 0, 0, W, H, (0.06, 0.20, 0.24), (0.03, 0.10, 0.12))
-        shown = 5 if T_ < p7 else min(5, 1 + int((T_ - p7) / 0.38))
-        circ = clamp((T_ - (p7 + 1.6)) / 0.6)
-        z = kf(T_, [(p6, 1.35), (p7, 1.25), (p7 + 1.5, 1.25), (p7 + 2.2, 2.3)])
-        fx = kf(T_, [(p6, 450), (p7, 450), (p7 + 1.5, 450), (p7 + 2.2, 640)])
-        fy = kf(T_, [(p6, 290), (p7, 650), (p7 + 1.5, 650), (p7 + 2.2, 960)])
+        # n07 : « Cinq photos. » puis les quatre autres une à une ; la 5e (le narrateur) sur « et moi »
+        shown = 0 if T_ < p7 else (min(4, 1 + int((T_ - p7) / 0.42)) if T_ < p7 + 2.4 else 5)
+        circ = clamp((T_ - (p7 + 2.5)) / 0.55)
+        z = kf(T_, [(p6, 1.35), (p7, 1.25), (p7 + 2.1, 1.25), (p7 + 2.7, 2.3)])
+        fx = kf(T_, [(p6, 450), (p7, 450), (p7 + 2.1, 450), (p7 + 2.7, 640)])
+        fy = kf(T_, [(p6, 290), (p7, 650), (p7 + 2.1, 650), (p7 + 2.7, 960)])
         c.save()
         c.translate(540, 960); c.scale(z, z); c.rotate(-0.04); c.translate(-fx, -fy)
         newspaper(c, T_, shown=shown, circle=circ)
@@ -276,20 +277,23 @@ def sc_swap(ctx, t, dur, back_at=2.3, rev=3.4):
         bang = abs(math.sin(tt * 9)) if tt > back_at + 0.3 else 0.0
         return lambda cc: reflection(cc, face(**SCARED), a=0.75, t=tt, arms=HANDS_UP, tremble=0.6 + 0.4 * bang)
 
-    def win_shot(c, tt):
-        if tt < back_at:
-            def r(cc):
-                reflection(cc, face(smile=1.0, look=(0, 0)), a=0.6, t=tt)
-        else:
-            r = trapped(tt)
-        empty_car(c, tt, kf(tt, [(0, 1.9), (back_at, 2.2), (rev, 2.5)]), 800, 880, Lt, pos, 1200, refl=r)
+    def dark_win(c, tt):
+        def r(cc):
+            reflection(cc, face(smile=1.0, look=(0, 0)), a=0.6, t=tt)
+        empty_car(c, tt, kf(tt, [(0, 1.9), (back_at, 2.2)]), 800, 880, Lt, pos, 1200, refl=r)
 
     def double(c, tt):
-        T_ = tt + rev
-        back_view(c, T_, kf(T_, [(rev, 1.5), (dur, 1.75)]), kf(T_, [(rev, 620), (dur, 640)]), 930, Lt, pos, 1200,
-                  face(smile=1.0, look=(0, 0), brow=0.3, blink=blinkv(T_, [rev + 0.9])), refl=trapped(T_))
+        # la lumière revient : quelqu'un est assis à ma place, et il sourit
+        T_ = tt + back_at
+        back_view(c, T_, kf(T_, [(back_at, 1.45), (rev, 1.7)]), kf(T_, [(back_at, 560), (rev, 600)]), 930, Lt, pos,
+                  1200, face(smile=1.0, look=(0, 0), brow=0.3, blink=blinkv(T_, [back_at + 0.9])), refl=trapped(T_))
 
-    F.subcut(ctx, t, [(0, win_shot), (rev, double)])
+    def trapped_win(c, tt):
+        # « … j'étais dans la vitre. »
+        T_ = tt + rev
+        empty_car(c, T_, kf(T_, [(rev, 2.3), (dur, 2.6)]), 800, 880, Lt, pos, 1200, refl=trapped(T_))
+
+    F.subcut(ctx, t, [(0, dark_win), (back_at, double), (rev, trapped_win)])
     F.flash(ctx, t, [back_at, rev])
 
 
@@ -379,26 +383,28 @@ def build():
     p7 = p6 + d6 + 0.15
     d10 = clip_info("n10", SCRIPT["n10"][1])[0]
     back_at = 0.1 + d10 + 0.1
+    OFFX[:] = [(1.2, back_at - 0.25)]
+    rev_at = back_at + (clip_info("n11", SCRIPT["n11"][1])[1] or [1.6])[0]
     plan = [
         (sc_cold, 3.0, [("m10", 0.0, ["« #Enfin seuls.# »"]), ("n02", 1.45, ["Ce n'est *pas moi*", "qui avais dit ça."])],
          dict(sfx=[("crackle_lo", 0, 3.0)], speed=sp_run), ttl),
-        (sc_smile, 3.2, [("n03", 0.1, ["Dans la vitre,", "mon reflet *souriait.*", "Moi, #non.#"])],
-         dict(speed=sp_run, sfx=[("sting", 1.75, 0)]), None),
+        (sc_smile, 3.2, [("n03", 0.1, ["Dans la vitre, mon reflet *souriait.*", "Moi, #non.#"])],
+         dict(speed=sp_run, sfx=[("sting", 2.35, 0)]), None),
         (sc_tunnel, 4.2, [("n04", 0.1, ["La rame a filé dans le noir.", "Plus de stations.", "Plus de #quai.#"])],
          dict(speed=lambda t: 2200, offs=[(2.2, 2.55)], sfx=[("whoosh", 1.0, 0), ("whoosh", 2.6, 0)]), None),
         (lambda c, t, d: sc_paper(c, t, d, (0.0, p6, p7)), 6.0,
          [("n05", 0.1, ["Sur un siège, un vieux journal.", "*Décembre 1987.*"]),
           ("n06", p6, ["« Le dernier métro disparaît", "avec #cinq passagers.# »"]),
           ("n07", p7, ["Cinq photos.", "Les quatre autres…", "et #moi.#"])],
-         dict(speed=sp_run, sfx=[("whoosh", p6, 0), ("sting", p7 + 1.6, 0)]), None),
+         dict(speed=sp_run, sfx=[("whoosh", p6, 0), ("sting", p7 + 2.45, 0)]), None),
         (sc_escaped, 3.2, [("n08", 0.1, ["Ils n'avaient pas *disparu.*", "Ils s'étaient #échappés.#"])],
          dict(sfx=[("hiss", 0.2, 0)]), None),
         (sc_keep, 3.4, [("n09", 0.1, ["Le métro, lui,", "garde toujours #un passager.#"])],
          dict(speed=lambda t: 1500, sfx=[("crackle_lo", 0, 3.4)]), None),
-        (lambda c, t, d: sc_swap(c, t, d, back_at, back_at + 1.6), 5.0,
+        (lambda c, t, d: sc_swap(c, t, d, back_at, rev_at), 5.0,
          [("n10", 0.1, ["Les lumières se sont éteintes", "*une dernière fois.*"]),
           ("n11", back_at, ["Quand elles se sont rallumées…", "j'étais #dans la vitre.#"])],
-         dict(speed=lambda t: 1200, offs=OFFX, sfx=[("thud", back_at + 0.4, 0), ("sting", back_at, 0)]), None),
+         dict(speed=lambda t: 1200, offs=OFFX, sfx=[("thud", rev_at + 0.35, 0), ("sting", back_at, 0)]), None),
         (sc_exit, 4.3, [("n12", 0.6, ["Et lui…", "est descendu *à ma place.*"])],
          dict(speed=sp_stop, sfx=[("squeal", 0.0, 1.1), ("hiss", 1.15, 0)]), None),
         (sc_end, 4.6, [("n13", 0.1, ["Ce soir, si tu prends", "le dernier métro…", "ne regarde #pas les vitres.#"])],
@@ -410,7 +416,8 @@ def build():
         for clip, at, chunks in lines:
             sb, e = lay(clip, at, chunks)
             subs += sb; cues.append((clip, at)); end = max(end, e)
-        S = dict(fn=fn, dur=max(dmin, end + 0.3), cues=cues, subs=subs, **extra)
+        pad = 0.8 if any(c == "n07" for c, _, _ in lines) else 0.3  # temps de lire le cercle rouge
+        S = dict(fn=fn, dur=max(dmin, end + pad), cues=cues, subs=subs, **extra)
         if tt:
             S["titles"] = tt
         if fn is sc_end:
