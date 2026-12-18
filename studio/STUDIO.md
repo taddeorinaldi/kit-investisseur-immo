@@ -24,6 +24,9 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Cartes « Imagine » : elles marchent si la phrase « Imagine que tu puisses… » démarre à l'image 0 et que le
   doigt hésite entre les cartes (« Voir le futur » v1, voix Pierre : 64 % à 2 s, 57 % à 3 s, 22,5 % vue en entier,
   meilleur score du compte). Les garder courtes (≤ 5 s avant le premier plan d'action).
+- Les suites (« Partie 2 ») perdent les nouveaux venus : métro p2 (17 déc.) 82 % à 1 s → 61 % à 2 s → 34 % à 4 s,
+  5,7 % vue en entier, alors que 99 % des vues viennent de « Pour toi » (des gens qui n'ont pas vu la partie 1).
+  Chaque vidéo doit se comprendre seule dès la 1re seconde ; préférer la série « Imagine… » (22–29 % vue en entier).
 - Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
 - Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
 - Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
