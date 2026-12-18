@@ -135,9 +135,10 @@ def sc_cold(ctx, t, dur):
     T.street(ctx, t)
     s = 1.0
     hip = GY_S - 172 * s
-    Ja = walker(ctx, P1, kf(t, [(0, 820), (dur, 230)]), hip, t, -1, s * 0.92, hold=hair_hold((0.3, 0.2, 0.1)))
-    Jb = walker(ctx, P3, kf(t, [(0, 180), (dur, 760)]), hip + 10, t + 0.4, 1, s * 0.95)
-    Jc = walker(ctx, P2, kf(t, [(0, 980), (dur, 640)]), hip + 20, t + 1, -1, s)
+    # les passants restent de part et d'autre du héros : leurs bulles ne cachent jamais son visage
+    Ja = walker(ctx, P1, kf(t, [(0, 380), (dur, 90)]), hip, t, -1, s * 0.92, hold=hair_hold((0.3, 0.2, 0.1)))
+    Jb = walker(ctx, P3, kf(t, [(0, 1060), (dur, 760)]), hip + 10, t + 0.4, -1, s * 0.95)
+    Jc = walker(ctx, P2, kf(t, [(0, -120), (dur, 250)]), hip + 20, t + 1, 1, s)
     look = kf(t, [(0, (0.6, 0)), (1.0, (-0.6, -0.2)), (2.0, (0.7, -0.3))])
     sh = 1.3
     Jh = draw_char(ctx, 520, GY_S + 60 - 172 * sh, pose(head=0.15), HERO,
@@ -146,7 +147,7 @@ def sc_cold(ctx, t, dur):
     spots = [(250, 520), (830, 640), (300, 800)]
     for (t0, txt), J, (sx, sy) in zip(THOUGHTS, (Ja, Jb, Jc), spots):
         hx, hy = J["head"]
-        cloud(ctx, hx, hy - 150 + 110 * (THOUGHTS.index((t0, txt)) % 2), txt, pop_a(t, t0), size=40, tail=(hx, hy - 60))
+        cloud(ctx, hx, hy - {0: 265, 1: 175, 2: 110}[THOUGHTS.index((t0, txt))], txt, pop_a(t, t0), size=40, tail=(hx, hy - 60))
     T.rain_layer(ctx, t, False)
 
 
