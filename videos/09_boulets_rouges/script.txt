@@ -1,0 +1,41 @@
+ÉNIGME PIRATE N°9 — « POURQUOI DIT-ON "TIRER À BOULETS ROUGES" ? »  (cible 62–64 s, estimé 64,2 s)
+Décor : un fort en bord de mer (parapet de granit, mer, navire au loin), le four à boulets, Gibraltar 1782.
+Titre en haut (0–2,5 s) : « TIRER À BOULETS ROUGES ? » + « Énigme pirate n°9 »
+Image 0 : gros plan Bob, pince de forgeron + boulet rouge brûlant → POP + étincelles à 0,15 s. Fond clair.
+Leçon « compote » appliquée : 2 rebondissements avant 6 s (Coco se grille les plumes à ~2,5 s, BOUM + voile en feu à ~4,5 s),
+la question arrive après 7 s. Rien de sensible : ni victimes, ni religion, ni enfants.
+
+ 0 BOB  [shocked] Ce boulet rouge va cramer ton bateau !
+ 1 COCO [high voice] Croâ ! Il m'a grillé les plumes !
+ 2 BOB  Boum ! Regarde, la voile prend déjà feu !
+ 3 BOB  Alors pourquoi on dit « tirer à boulets rouges » ?
+ 4 BOB  Aujourd'hui : critiquer très fort, sans pitié.
+ 5 BOB  Mais avant, c'était pas une image : on chauffait vraiment les boulets !
+ 6 BOB  Dans un four, une demi-heure, jusqu'au rouge cerise.
+ 7 COCO Croâ ! Un barbecue de pirates !
+ 8 BOB  Pourquoi ? Les navires étaient en bois. Le boulet se plante dans la coque… et tout brûle !
+ 9 BOB  Le piège : la poudre du canon ! Alors on tassait un tampon mouillé entre les deux.
+10 BOB  Et vite, avant que la vapeur mouille la poudre !
+11 BOB  En mille sept cent quatre-vingt-deux, à Gibraltar, des boulets rouges ont incendié d'énormes batteries flottantes.
+12 BOB  Puis l'expression est passée des canons aux mots : des critiques brûlantes.
+13 BOB  Mon verdict ? Ce sont des mots chauffés au rouge !
+14 BOB  Et toi, quand on te critique : tu boudes ou tu ripostes ? Un mot !       (question A/B, 1 mot)
+15 BOB  Envoie ça au pote qui tire à boulets rouges sur tout le monde !          (raison de partager)
+16 BOB  Abonne-toi, moussaillon, et pose-moi ta question pour la prochaine énigme ! (abonnement)
+
+Longueur : ~955 caractères pour Bob + ~65 pour Coco (≈ 1 020). Coût voix : à estimer (estimate_only) avant génération.
+
+SOURCES (vérifiées le 18/12/2026)
+- Dictionnaire de l'Académie française, 9e éd., « boulet » : « boulets rouges, rougis au feu avant d'être placés
+  dans les canons, et destinés à incendier l'objectif » ; « tirer à boulets rouges sur quelqu'un, l'attaquer
+  violemment par la parole ou par des écrits » (sens figuré déjà dans la 7e éd., 1878).
+  https://dictionnaire-academie.fr/article/A9B1764
+- National Park Service (Castillo de San Marcos, Fort Morgan…) : « hot shot » = boulet plein chauffé au rouge
+  sur une grille ou dans un four, tiré sur les navires en bois ; gargousse, bourre sèche puis bourre mouillée
+  (foin, argile) pour que la poudre ne s'enflamme pas ; tir rapide sinon la vapeur mouille la poudre ;
+  environ 30 minutes pour chauffer un boulet de 32 livres dans un four. https://www.nps.gov/casa/historyculture/cannon.htm
+- Wikipedia « Heated shot » + inventaire du patrimoine de Bretagne : fours à boulets construits dans les batteries
+  côtières françaises (1793–1820).
+- Grand siège de Gibraltar, 13–14 sept. 1782 : les boulets rouges de la garnison britannique incendient les
+  batteries flottantes franco-espagnoles (Royal Museums Greenwich, National Army Museum). On reste prudent :
+  « ont incendié » (plusieurs ont brûlé ou sauté, les autres ont été sabordées), pas de bilan humain.

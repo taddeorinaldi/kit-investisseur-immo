@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Story du 18/12 : teaser « Tirer à boulets rouges » (13 s, sans voix, 0 crédit). Pose la question, ne donne pas la réponse.
+window.EP = { total: 13, frame: t => storyFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="pn_world.js"></script>
+<script src="cc_world.js"></script>
+<script src="br_world.js"></script>
+<script src="br_shots.js"></script>
+<script>
+// Bob et Coco bouche fermée (pas de voix)
+const sBob = (t, x, y, s, pose, mood) => drawBobFigure(t, { x, y, s, pose, mood, m: 0 });
+const T1 = 3.0, T2 = 6.2, T3 = 9.2, POP0 = 0.15, BOOM = T2 + 0.5;
+function storyFrame(t) {
+  ctx.save();
+  if (t < T1) { // gros plan : Bob, la pince et le boulet rouge
+    const z = lerp(1.85, 1.55, easeOut(t / 0.5)); const [sx, sy] = abShake(t, POP0, 14, 0.3);
+    abCam(520, 880, z, sx, sy); fortScene(t, { noShip: true });
+    sBob(t, 300, 1000, 1.0, HOLD, t > 1.6 ? 'curious' : 'shock');
+    const [hx, hy] = HAND(300, 1000, 1.0, HOLD), bx = hx + 200, by = hy + 15 - backOut(clamp((t - POP0) / 0.3, 0, 1)) * 40;
+    tongs(hx - 20, hy + 10, 0.02, 1.0); redBall(bx, by, 62, t, 1); abFlash(bx, by, t, POP0, 1.0);
+    for (let i = 0; i < 10; i++) { const v = clamp((t - POP0) / 0.9, 0, 1); if (v > 0 && v < 1) { const a = i * 0.63; circle(bx + Math.cos(a) * 260 * v, by - Math.sin(a) * 200 * v + 260 * v * v, 9 * (1 - v) + 3, '#ffb02e'); } }
+  } else if (t < T2) { // Coco se pose sur le boulet… et saute
+    abCam(540, 960, 1.0); fortScene(t, { noShip: true });
+    redBall(330, 1300, 110, t, 1);
+    const TJ = T1 + 0.9, u = clamp((t - TJ) / 0.4, 0, 1), land = clamp((t - T1) / 0.6, 0, 1);
+    const y = lerp(600, 1030, easeOut(land)) - Math.sin(u * Math.PI) * 420 + u * 50, x = lerp(400, 700, u);
+    if (t > TJ) smokeFeathers(t, x, y - 120, 1.4);
+    drawCocoTalk(t, x, y, 1.5, t > TJ && t < TJ + 0.5 ? 0.8 : 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); stampText(t, TJ, 300, 760, 'AÏE !', 360);
+  } else if (t < T3) { // BOUM : la voile prend feu
+    const u = clamp((t - BOOM) / 0.55, 0, 1), fire = clamp((t - BOOM - 0.55) / 0.5, 0, 1); const [sx, sy] = abShake(t, BOOM, 16, 0.35);
+    abCam(540, 980, 1.0, sx, sy); fortScene(t, { fire, shipX: 780, shipS: 0.9 });
+    bigCannon(t, 220, 1340, 1.0, -0.18, BOOM);
+    sBob(t, 560, 1180, 0.62, POINT_R, fire > 0 ? 'happy' : 'shock');
+    abSmoke(500, 1240, t, BOOM, 1.3); abFlash(480, 1250, t, BOOM, 1.3);
+    if (u > 0 && u < 1) { const x = lerp(480, 780, u), y = lerp(1250, 1000, u) - Math.sin(u * Math.PI) * 260; redBall(x, y, 30 * (1 - u * 0.4), t, 1); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); abTitle('BOUM !', '#FFD93B', 330, 640, 150, t, BOOM, BOOM + 0.9);
+  } else { // la question + CE SOIR 19H
+    abCam(540, 1000, 1.0 + 0.02 * (t - T3)); fortScene(t, { fire: 1, shipX: 840, shipS: 0.7 });
+    sBob(t, 380, 1080, 0.82, SHRUG, 'curious');
+    drawCocoTalk(t, 860, 1260, 0.75, 0); smokeFeathers(t, 860, 1140, 0.6);
+    [0, 1, 2].forEach(i => { const k = popScale(t, T3 + 0.3 + i * 0.1); if (k > 0) { ctx.save(); ctx.translate(560 + i * 110, 1530); ctx.scale(k, k); redBall(0, 0, 46, t + i, 1); ctx.restore(); } });
+  }
+  ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if ([T1, T2, T3].some(a => t >= a && t - a < 1 / 30)) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, 1080, 1920); }
+  // la question en gros, tout le long (sans la réponse)
+  boxCard([['POURQUOI ON DIT', '#FFFFFF', 64], ['« TIRER À BOULETS ROUGES » ?', '#FFD93B', 58]], t, -99, T3 - 0.2, 'Énigme pirate n°9');
+  if (t >= T1 && t < T3) caption('TU SAIS POURQUOI ?', '#FFFFFF', 540, 1640, 80, popScale(t, T1), 1);
+  // CE SOIR · 19H
+  if (t >= T3) {
+    const k = backOut(clamp((t - T3) / 0.35, 0, 1)), pulse = 1 + 0.04 * Math.sin((t - T3) * 7);
+    ctx.save(); ctx.translate(540, 420); ctx.scale(k * pulse, k * pulse); ctx.rotate(-0.04);
+    rr(-470, -190, 940, 380, 40); fs('#d3202b', OUT, 12);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = '900 150px Pop'; ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.strokeText('CE SOIR', 0, -60); ctx.fillStyle = '#FFFFFF'; ctx.fillText('CE SOIR', 0, -60);
+    ctx.font = '900 130px Pop'; ctx.strokeText('· 19H ·', 0, 95); ctx.fillStyle = '#FFD93B'; ctx.fillText('· 19H ·', 0, 95);
+    ctx.restore();
+    caption('POURQUOI « ROUGES » ?', '#FFFFFF', 540, 710, 76, popScale(t, T3 + 0.5), 1);
+    caption('Énigme pirate n°9', '#FFD93B', 540, 1700, 60, popScale(t, T3 + 0.8), 1);
+  }
+}
+window.STORY_SFX = (function () {
+  const E = [], add = (k, t, g) => E.push([k, +t.toFixed(3), g]);
+  add('thudbig', 0, 0.2); add('hiss', 0.02, 0.2); add('pop', POP0, 0.35); add('crack', POP0 + 0.02, 0.3); add('crackle', 0.3, 0.12);
+  add('whoosh', T1, 0.15); add('flutter', T1 + 0.1, 0.2); add('hiss', T1 + 0.9, 0.25); add('squawk', T1 + 0.9, 0.16); add('boing', T1 + 1.0, 0.16);
+  add('whoosh', T2, 0.15); add('boom', BOOM, 0.55); add('whiz', BOOM + 0.1, 0.12); add('fwoosh', BOOM + 0.55, 0.3);
+  add('whoosh', T3, 0.15); add('thudbig', T3 + 0.05, 0.3); [0, 0.1, 0.2].forEach(d => add('pop', T3 + 0.3 + d, 0.14)); add('ding', T3 + 0.5, 0.2); add('gull', 1.8, 0.06); add('gull', 11.5, 0.06);
+  return { total: 13, off: 0, events: E, music: { from: 0, to: 12.6, bpm: 112, gain: 0.09 } };
+})();
+</script>
+<script>window.EP.total = 13;</script>
+<script src="engine.js"></script>
+</body></html>

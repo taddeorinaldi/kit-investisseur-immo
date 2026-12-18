@@ -94,6 +94,11 @@ Garder la formule d'accroche « compote » ; **ajouter un rebondissement visuel 
 
 ---
 
+### Incident du 18/12 (1er débrief automatique)
+- La tâche programmée n'avait **pas les connecteurs** (Windsor, ElevenLabs) : à ajouter par Taddeo sur chaque tâche programmée.
+- Le **push GitHub a été bloqué** dans la session automatique : le travail du matin a été récupéré et la vidéo faite dans la session principale.
+- Une session programmée n'apparaît pas dans « Sessions récentes » de l'appli : ses fichiers envoyés y sont introuvables pour Taddeo.
+
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
 - D'où vient le mot « boucanier » ? (île, boucan)
@@ -106,7 +111,7 @@ Garder la formule d'accroche « compote » ; **ajouter un rebondissement visuel 
 |---|---|---|---|
 | mer. 16/12 | Le cerveau en compote | cambuse, château, bureau de Voltaire | publiée |
 | jeu. 17/12 | — (mise en place du studio) | | |
-| ven. 18/12 | Pourquoi dit-on « tirer à boulets rouges » ? | fort en bord de mer | à faire |
+| ven. 18/12 | Pourquoi dit-on « tirer à boulets rouges » ? | fort en bord de mer | **livrée** (faite à la main, voix 680 crédits) |
 | sam. 19/12 | D'où vient le mot « boucanier » ? | île, feu de boucan | à faire |
 | dim. 20/12 | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord |
 | lun. 21/12 | Pourquoi un sapin à Noël ? | château enneigé | à faire |
