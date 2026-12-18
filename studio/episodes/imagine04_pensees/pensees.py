@@ -464,31 +464,32 @@ def first_pause(clip, default):
 
 
 def build():
-    red_at = 0.1 + first_pause("p05", 2.5)           # « … tu entends une pensée qui n'est à personne »
-    turn_at = 0.1 + (clip_info("p07", "")[1] or [1.4, 2.4])[-1]  # « … sauf lui »
+    # repères calés sur l'horodatage des mots renvoyé par ElevenLabs
+    red_at = 0.1 + 3.1      # p05 : « … une pensée » (3,12 s)
+    turn_at = 0.1 + 2.85    # p07 : « sauf lui » (2,88 s)
     d8 = clip_info("p08", SCRIPT["p08"][1])[0]
     plan = [
         (sc_cold, 3.0, [("p01", 0.05, ["Imagine que tu puisses", "lire dans les #pensées.#"])],
          [("rainamb", 0, 3.0), ("pop", 0.15), ("pop", 0.55), ("pop", 0.95)], titles),
         (sc_cards, 2.6, [("p02", 0.0, ["Un regard…", "et tu entends #tout.#"])],
          [("pop", 0.0), ("pop", 0.08), ("pop", 0.16), ("tap", TAP4), ("vision", TAP4), ("rise", 1.8)], titles),
-        (sc_poker, 3.2, [("p03", 0.1, ["Au poker, tu sais toujours", "qui #bluffe.#"])],
+        (sc_poker, 3.6, [("p03", 0.1, ["Au poker,", "tu sais toujours qui #bluffe.#"])],
          [("pop", 0.7), ("whip", 2.3)], None),
-        (sc_interview, 3.2, [("p04", 0.1, ["Aux entretiens, tu donnes toujours", "la *bonne réponse.*"])],
+        (sc_interview, 3.6, [("p04", 0.1, ["Aux entretiens,", "tu donnes toujours la *bonne réponse.*"])],
          [("pop", 0.25), ("pop", 2.0)], None),
         (lambda c, t, d: sc_metro(c, t, d, red_at), 4.8,
          [("p05", 0.1, ["Puis un soir, dans le métro…", "tu entends une pensée", "qui n'est #à personne.#"])],
          [("engine", 0, 4.8), ("sting", red_at)], None),
-        (sc_voice, 2.6, [("p06", 0.15, ["« Je sais que tu #m'entends.# »"])], [("heart", 0.0, 2.6)], None),
+        (sc_voice, 3.0, [("p06", 0.15, ["« Je sais que tu #m'entends.# »"])], [("heart", 0.0, 3.0)], None),
         (lambda c, t, d: sc_him(c, t, d, turn_at), 3.4, [("p07", 0.1, ["Tu regardes autour de toi.", "Personne…",
                                                                       "sauf #lui.#"])],
          [("engine", 0, 3.4), ("sting", turn_at)], None),
-        (lambda c, t, d: sc_chase(c, t, d, 0.1 + d8 * 0.42, 0.1 + d8 * 0.78), 4.6,
+        (lambda c, t, d: sc_chase(c, t, d, 0.1 + 2.2, 0.1 + 2.95), 5.0,
          [("p08", 0.1, ["Lui aussi lit dans les pensées.", "Et il sait déjà", "#où tu vas.#"])],
-         [("heart", 0, 4.6), ("whip", 0.1 + d8 * 0.42), ("whip", 0.1 + d8 * 0.78), ("rainamb", 0, 4.6)], None),
+         [("heart", 0, 5.0), ("whip", 2.3), ("whip", 3.05), ("sting", 3.65), ("rainamb", 0, 5.0)], None),
         (sc_think, 3.4, [("p09", 0.1, ["Tu cours.", "Mais tu ne peux pas", "t'empêcher de *penser.*"])],
          [("heart", 0, 3.4), ("rainamb", 0, 3.4), ("sting", 2.6)], None),
-        (sc_price, 4.4, [("p10", 0.1, ["Chaque fois que tu lis une pensée…", "quelqu'un #lit la tienne.#"])],
+        (sc_price, 5.0, [("p10", 0.1, ["Chaque fois que tu lis une pensée…", "quelqu'un #lit la tienne.#"])],
          [("rise", 0.2), ("boom", 3.6)], None),
         (sc_loop, 3.3, [("p11", 0.1, ["Alors…", "tu le choisirais *quand même ?*"])], [("crack", 0.4), ("boom", 2.6)],
          titles),
