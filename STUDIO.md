@@ -98,6 +98,7 @@ Garder la formule d'accroche « compote » ; **ajouter un rebondissement visuel 
 - La tâche programmée n'avait **pas les connecteurs** (Windsor, ElevenLabs) : à ajouter par Taddeo sur chaque tâche programmée.
 - Le **push GitHub a été bloqué** dans la session automatique : le travail du matin a été récupéré et la vidéo faite dans la session principale.
 - Une session programmée n'apparaît pas dans « Sessions récentes » de l'appli : ses fichiers envoyés y sont introuvables pour Taddeo.
+- **Correction** : depuis le 18/12, les deux tâches programmées (7 h 47 et 17 h 13) tournent **dans la conversation « Capitaine BOB »** (connecteurs présents, push possible, tout visible au même endroit). Les anciennes tâches en sessions séparées sont désactivées.
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
