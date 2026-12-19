@@ -127,8 +127,9 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | mer. 16/12 | Le cerveau en compote | cambuse, château, bureau de Voltaire | publiée |
 | jeu. 17/12 | — (mise en place du studio) | | |
 | ven. 18/12 | Pourquoi dit-on « tirer à boulets rouges » ? | fort en bord de mer | **livrée** (faite à la main, voix 680 crédits) |
-| sam. 19/12 | D'où vient le mot « boucanier » ? | clairière de Saint-Domingue, boucan | **livrée** à 17 h 25 (64,5 s, −14,0 LUFS), voix **659 crédits** (Bob 561 + Coco 98) |
-| dim. 20/12 | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord |
+| sam. 19/12 | — (vidéo « boucanier » faite, publication reportée par Taddeo) | | |
+| dim. 20/12 | D'où vient le mot « boucanier » ? | clairière de Saint-Domingue, boucan | **livrée** le 19/12 à 17 h 25 (64,5 s, −14,0 LUFS), voix **659 crédits** → rien à produire le soir. **Story de midi** : reprendre le teaser `moteur_web/stories/2026-12-19.mp4` (« CE SOIR · 19H », boucanier) et le renvoyer, daté du 20/12 |
+| — | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord, à replacer |
 | lun. 21/12 | Pourquoi un sapin à Noël ? | château enneigé | à faire |
 | mar. 22/12 | D'où vient la bûche de Noël ? | taverne | à faire |
 | mer. 23/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |
