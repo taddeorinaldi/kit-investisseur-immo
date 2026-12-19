@@ -11,7 +11,7 @@ Leçons appliquées (débrief du 19 déc. 2026) :
  - dernière phrase identique aux épisodes précédents (f12 réutilisé) ; la fin boucle sur l'image 0
    (le double, assis à ta place, fait tomber la tasse).
 
-Voix : SCRIPT ci-dessous (audio/r01–r09.mp3, Pierre) + r10 = imagine02_futur/audio/f12.mp3.
+Voix : SCRIPT ci-dessous (audio/r01–r09.mp3, Pierre, 266 crédits) + r10 = imagine02_futur/audio/f12.mp3.
 Rendu : python3 remonter.py sortie.mp4   ·   aperçu : python3 remonter.py dossier t1,t2,..."""
 import math, os, shutil, subprocess, sys
 import numpy as np
@@ -44,18 +44,21 @@ SCRIPT = {  # clip : (voix, texte envoyé à ElevenLabs eleven_v4)
 if not os.path.exists(os.path.join(ADIR, "r10.mp3")):
     shutil.copy(os.path.join(STUDIO, "episodes", "imagine02_futur", "audio", "f12.mp3"), os.path.join(ADIR, "r10.mp3"))
 
-# repères calés sur les mots (s depuis le début du clip) : estimations, remplacées par l'horodatage
-# des mots renvoyé par ElevenLabs une fois les voix générées
+# repères calés sur les mots (s depuis le début du clip) : horodatage des mots renvoyé par ElevenLabs
 WORDS = {
-    "r04_porte": 2.75,      # « quelqu'un porte… »
-    "r05_retourne": 0.55,   # « Il se retourne »
-    "r05_toi": 1.55,        # « C'est toi »
-    "r06_autre1": 1.25,     # « un autre toi »
-    "r06_autre2": 2.35,     # « Puis un autre »
-    "r07_apparait": 3.6,    # « … un nouveau toi apparaît »
-    "r08_mais": 2.55,       # « Mais ils ont tous la clé »
-    "r09_place": 4.6,       # « Et il veut sa place »
+    "r04_porte": 3.55,      # « quelqu'un porte… »
+    "r05_retourne": 0.6,   # « Il se retourne »
+    "r05_toi": 1.52,        # « C'est toi »
+    "r06_autre1": 1.44,     # « un autre toi »
+    "r06_autre2": 2.56,     # « Puis un autre »
+    "r07_apparait": 3.12,    # « … un nouveau toi apparaît »
+    "r08_mais": 2.8,       # « Mais ils ont tous la clé »
+    "r09_place": 4.32,       # « Et il veut sa place »
 }
+
+# début du premier mot de chaque morceau de sous-titre (horodatage ElevenLabs)
+CUTS = {"r01": [1.12], "r02": [1.36], "r03": [1.2, 2.08], "r04": [1.16, 2.68, 3.6], "r05": [1.52],
+        "r06": [1.44, 2.56], "r07": [0.96, 2.28, 3.12], "r08": [1.2, 2.8, 3.56], "r09": [1.76, 2.72, 3.84]}
 
 REW = (0.42, 0.78, 1.0)       # couleur du rembobinage (et des doubles)
 hashf = T.hashf
@@ -498,7 +501,7 @@ def sc_hoop(ctx, t, dur):
             T.snap_fx(ctx, RIM[0], RIM[1] - 20, (s - 0.77) / 0.4)
     rw_fx(ctx, rw_k(t, R3_0, R3_1), t)
     # « autant de fois que tu veux » : le compteur s'emballe
-    c0 = R3_1 + 1.25
+    c0 = 0.05 + 2.08   # « Autant de fois… »
     if t > c0:
         n = int(1 + 846 * ease(clamp((t - c0) / max(0.4, dur - c0 - 0.2))) ** 2)
         rw_count(ctx, n, pop_a(t, c0, 0.15))
@@ -632,7 +635,7 @@ def sc_more(ctx, t, dur, a1=1.3, a2=2.4):
 
 
 # ------------------------------------------------------------ 7. la fuite… et un double de plus
-R7_0, R7_1 = 1.35, 1.85
+R7_0, R7_1 = 1.05, 1.55
 
 
 def sc_escape(ctx, t, dur, new_at=3.5):
@@ -645,9 +648,9 @@ def sc_escape(ctx, t, dur, new_at=3.5):
     T.lamp_post(ctx, 640, 1.0)
     # les doubles marchent vers toi (et reculent pendant le rembobinage)
     appear = {k: -9 for (_, _, k) in CROWD}
-    crowd_draw(ctx, t, appear, xs_shift=200 - 160 * (min(s, 1.35) if take == 1 else min(s, 0.6)), xmin=640)
+    crowd_draw(ctx, t, appear, xs_shift=200 - 160 * (min(s, R7_0) if take == 1 else min(s, 0.6)), xmin=640)
     if take == 1:
-        x = kf(s, [(0, 860), (1.35, 260)])
+        x = kf(s, [(0, 860), (R7_0, 300)])
         runner(ctx, x, hip, s, -1, sz, face(wide=1.0, brow=-0.6, open=0.3, look=(-0.8, 0)))
     else:
         # tu es revenu dix secondes en arrière… et là où tu étais, quelqu'un apparaît
@@ -656,10 +659,10 @@ def sc_escape(ctx, t, dur, new_at=3.5):
         F = face(wide=1.0, brow=-0.8, raise_=0.8, open=0.4, look=(-0.8, 0) if t < new_at + 0.2 else (-0.9, -0.1))
         runner(ctx, x, hip, s * (1 - u), -1, sz, F)
         if t >= new_at:
-            ghost(ctx, [lambda c: double_stand(c, 260, hip, sz, 1, face(look=(0.7, 0.1), smile=0.7, brow=0.4), t)],
+            ghost(ctx, [lambda c: double_stand(c, 300, hip, sz, 1, face(look=(0.7, 0.1), smile=0.7, brow=0.4), t)],
                   t, seed=6, k=clamp((t - new_at) / 0.25), tint=0.30)
-            glow(ctx, 260 + 10 * sz, hip - 205 * sz, 30 * sz, REW, 0.9 * clamp((t - new_at - 0.2) / 0.3))
-            materialize(ctx, 260, T.GY_S, (t - new_at) / 0.45, sz)
+            glow(ctx, 300 + 10 * sz, hip - 205 * sz, 30 * sz, REW, 0.9 * clamp((t - new_at - 0.2) / 0.3))
+            materialize(ctx, 300, T.GY_S, (t - new_at) / 0.45, sz)
     T.rain_layer(ctx, t + 12, False)
     rw_fx(ctx, rw_k(t, R7_0, R7_1), t)
     if new_at <= t < new_at + 0.1:
@@ -809,7 +812,9 @@ def lay(clip, at, chunks):
     want, acc = [], 0
     for c in chunks[:-1]:
         acc += len(c); want.append(d * acc / tot)
-    if pauses and n > 1:
+    if clip in CUTS and len(CUTS[clip]) == n - 1 and pauses is not None:
+        cuts = CUTS[clip]
+    elif pauses and n > 1:
         cuts, prev = [], 0.0
         for j, w in enumerate(want):
             ok = [p for p in pauses if p > prev + 0.3 and p < d - 0.3 * (len(want) - j)]
@@ -830,7 +835,7 @@ def build():
          [("sting", R2_0 - 0.6), ("rewind", R2_0 + 0.1), ("rewind", R2_0 + 0.4), ("pop", R2_1 + 0.1)], None),
         (sc_hoop, 3.9, [("r03", 0.05, ["Un tir raté ?", "Tu retentes.", "*Autant de fois* que tu veux."])],
          [("thud", 1.05), ("rewind", R3_0 + 0.1), ("rewind", R3_0 + 0.35), ("whip", R3_1 + 0.75),
-          ("tickfast", R3_1 + 1.25, 3.85)], None),
+          ("tickfast", 2.13, 3.6)], None),
         (lambda c, t, d: sc_lamp(c, t, d, w["r04_porte"]), 4.9,
          [("r04", 0.1, ["Puis un soir,", "sous un lampadaire…", "quelqu'un porte", "exactement #tes vêtements.#"])],
          [("rainamb", 0, 4.9), ("heart", 0.6, 4.9), ("sting", w["r04_porte"] + 0.6)], None),
@@ -887,7 +892,21 @@ def init():
     pass
 
 
-FU.SEGS, FU.STARTS, FU.TOTAL, FU.init = SEGS, STARTS, TOTAL, init
+def render_loop(i):
+    """Comme FU.render, sans le fondu au noir final : la dernière image retombe sur l'image 0 (boucle)."""
+    t = i / FU.FPS * FU.SPEED
+    act = [(k, t - STARTS[k]) for k in range(len(SEGS)) if STARTS[k] <= t < STARTS[k] + SEGS[k]["dur"]]
+    if not act:
+        act = [(len(SEGS) - 1, SEGS[-1]["dur"] - 1e-3)]
+    if len(act) == 1:
+        img = FU.seg_frame(*act[0])
+    else:
+        a, b = act[0], act[1]
+        img = FU.Image.blend(FU.seg_frame(*a), FU.seg_frame(*b), ease(b[1] / FU.XF))
+    return img.convert("RGB").tobytes()
+
+
+FU.SEGS, FU.STARTS, FU.TOTAL, FU.init, FU.render = SEGS, STARTS, TOTAL, init, render_loop
 
 if __name__ == "__main__":
     if len(sys.argv) > 2:
