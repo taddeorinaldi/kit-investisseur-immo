@@ -105,8 +105,15 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Une session programmée n'apparaît pas dans « Sessions récentes » de l'appli : ses fichiers envoyés y sont introuvables pour Taddeo.
 - **Correction** : depuis le 18/12, les deux tâches programmées (7 h 47 et 17 h 13) tournent **dans la conversation « Capitaine BOB »** (connecteurs présents, push possible, tout visible au même endroit). Les anciennes tâches en sessions séparées sont désactivées.
 
-### À faire par Taddeo (19/12)
-- **YouTube est déconnecté de Windsor** (« No youtube accounts are configured ») : le reconnecter (compte de marque « Histoires de Bob », garder l'autorisation des commentaires) pour revoir les stats YouTube au débrief.
+### YouTube Shorts (relu le 19/12 via Windsor ; l'essai gratuit ne lit que les 30 derniers jours)
+| Vidéo | Vues | Vues engagées | Durée moy. | % vu | Likes | Abonnés |
+|---|---|---|---|---|---|---|
+| Cerveau en compote (3 j) | 1 135 | 629 | **39,7 s** | 49 % | 24 | +2 |
+| Père Noël (5 j) | 1 205 | 687 | 25,4 s | 34 % | 19 | +1 |
+| Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
+| Code des pirates | 1 195 | 633 | 35,3 s | 51 % | 49 | +4 |
+- Compote : **15× plus de vues que sur TikTok** (1 135 contre 76), et la meilleure durée moyenne d'un Short de ~1 min.
+- Boulets rouges n'apparaît pas encore (les stats YouTube arrivent avec ~2 jours de retard).
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
