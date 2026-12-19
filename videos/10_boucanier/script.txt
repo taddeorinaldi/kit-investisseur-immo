@@ -1,0 +1,48 @@
+ÉNIGME PIRATE N°10 — « D'OÙ VIENT LE MOT "BOUCANIER" ? »  (cible 62–64 s, estimé ~63 s)
+Décor : clairière d'une île (Saint-Domingue), le boucan qui fume, la Tortue au loin. Nouveau décor.
+Titre en haut (0–2,5 s) : « D'OÙ VIENT « BOUCANIER » ? » + « Énigme pirate n°10 »
+Image 0 : gros plan Bob, viande boucanée au bout d'un bâton qui FLAMBE à 0,15 s (fwoosh + POP + étincelles). Fond clair.
+Leçons appliquées : accroche « compote » (gros plan + objet + phrase de 6 mots en « ton/tu ») ET 2 rebondissements avant 6 s
+(Coco pleure dans la fumée ~2 s, un taureau sauvage charge ~4 s), la question à ~6,3 s. Rien de sensible (pas de violence montrée).
+
+ 0 BOB  [shocked] Ton steak a créé les pirates !
+ 1 COCO [high voice] [coughing] Croâ ! Cette fumée me pique les yeux !
+ 2 BOB  [panicked] Attention ! Un taureau sauvage !
+ 3 BOB  [curious] Alors, d'où vient le mot « boucanier » ?
+ 4 BOB  Pour toi, c'est un pirate. Mais au départ… c'était un chasseur !
+ 5 BOB  Le mot vient du Brésil : chez les Tupis, le « boucan », c'est un gril en bois pour fumer la viande.
+ 6 COCO [high voice] [offended] Croâ ! Moi, on me boucane pas !
+ 7 BOB  Au dix-septième siècle, à Saint-Domingue, des bœufs et des cochons vivent en liberté.
+ 8 BOB  Des bêtes amenées par les Espagnols, redevenues sauvages.
+ 9 BOB  Des Français les chassent et fument la viande sur le boucan : ce sont les boucaniers !
+10 BOB  Ils la vendent aux navires de passage.
+11 BOB  Mais les Espagnols les traquent. Alors beaucoup prennent la mer… et deviennent pirates !
+12 BOB  [amused] Même les Anglais disent « buccaneer » !
+13 COCO [high voice] [curious] Croâ ! Et « faire du boucan », alors ?
+14 BOB  [laughs] Ça, les savants se disputent encore !               (origine discutée : on ne tranche pas)
+15 BOB  Mon verdict ? Le pirate est né d'un barbecue !
+16 BOB  Et toi, t'aurais été chasseur ou pirate ? Un mot !          (question A/B, 1 mot)
+17 BOB  Envoie ça au pote qui fait toujours cramer les grillades !  (raison de partager)
+18 BOB  [cheerful] Abonne-toi, moussaillon, et pose-moi ta question pour la prochaine énigme ! (abonnement)
+
+Longueur : 924 caractères pour Bob + 107 pour Coco.
+Coût voix estimé le 19/12 (estimate_only, 0 crédit) : Bob 561 + Coco 98 = ~660 crédits (eleven_v4, 1 prise chacun).
+Voix : Capitaine Bob uiqgyPTTbqMIzt4t34Uc ; Coco = Jojo Y5gRXpOutKnKQg3SmkiA.
+Fabrication : moteur_web/boucanier.html (bc_world.js, bc_shots.js), bc_build.py -> bc_timing.js, bc_dump.js, sfx_lib.py, bc_mix.sh.
+
+SOURCES (vérifiées le 19/12/2026)
+- Dictionnaire de l'Académie française / Wiktionnaire « boucan » : gril de bois sur lequel les Indiens d'Amérique
+  fumaient la viande ; « boucaner » = faire sécher à la fumée (Labat, 1722 : « viande boucanée »).
+  https://fr.wiktionary.org/wiki/boucan — https://dictionnaire-academie.fr/article/A6B1042
+- Origine tupi (Brésil) retenue par la plupart des dictionnaires ; la forme exacte du mot tupi varie
+  (mokaém, mukém, bokaém) et une source parle d'arawak caraïbe : on dit seulement « chez les Tupis ».
+  https://en.wiktionary.org/wiki/boucan — https://www.etymonline.com/word/buccaneer
+- Boucaniers : chasseurs de bœufs et de cochons sauvages de Saint-Domingue (ouest d'Hispaniola) et de la Tortue,
+  communautés formées vers 1630, qui fumaient la viande sur le boucan et la vendaient (avec les peaux) aux navires ;
+  les Espagnols ont tenté plusieurs fois de les chasser ; beaucoup sont devenus flibustiers.
+  https://www.worldhistory.org/trans/fr/1-20052/boucaniers/ — https://www.worldhistory.org/Buccaneer/
+- Bétail d'origine espagnole retourné à l'état sauvage après l'abandon du nord-ouest de l'île (dépeuplements
+  d'Osorio, 1605–1606).
+- Anglais « buccaneer » attesté dans les années 1660, emprunté au français « boucanier » (Etymonline).
+- « Faire du boucan » (vacarme) : origine discutée (Wiktionnaire évoque un lien possible avec la fumée/les boucaniers,
+  d'autres pistes existent) → Bob ne tranche pas.

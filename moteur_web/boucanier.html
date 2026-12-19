@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="bc_timing.js" onerror="void 0"></script>
+<script>
+// Épisode 10 : « D'où vient le mot boucanier ? » — clairière de Saint-Domingue, le boucan
+window.EP = { total: 60, frame: t => bcFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="pn_world.js"></script>
+<script src="cc_world.js"></script>
+<script src="bc_world.js"></script>
+<script src="bc_shots.js"></script>
+<script>window.EP.total = BC_TOTAL;</script>
+<script src="engine.js"></script>
+</body></html>

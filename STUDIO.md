@@ -74,23 +74,28 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Lapin | 262 | 72 % | 54 % | 40 % | 30 % | 20 % | 11,4 s |
 | Code | 240 | 74 % | 56 % | 48 % | 38 % | 30 % | 21,8 s |
 | Saga ép. 2 | 88 | 68 % | 49 % | 35 % | 19 % | 13 % | 6,4 s |
-| Père Noël | 86 | 73 % | 54 % | 44 % | 28 % | 16 % | 11,5 s |
-| **Cerveau en compote** (1 j) | 71 | **81 %** | **74 %** | **59 %** | 35 % | 17 % | 7,7 s |
+| Père Noël | 90 | 73 % | 54 % | 44 % | 28 % | 16 % | 11,3 s |
+| **Cerveau en compote** (3 j) | 76 | **81 %** | **74 %** | **59 %** | 35 % | 17 % | 7,8 s |
+| Boulets rouges (12 h) | 79 | 72 % | 57 % | 48 % | 35 % | **21 %** | 9,3 s |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
 - Le milieu des vidéos « Code » et « Corsaires » tient (30–32 % à 10 s) : enjeu clair, action continue.
 - YouTube Shorts fait ~5× TikTok (~1 200 vues par vidéo) : **YouTube = plateforme principale**.
 - La saga ép. 2 rapporte le plus d'abonnés sur YouTube (+10).
+- **2 rebondissements avant 6 s** (Boulets : Coco grillé à 2,5 s, BOUM à 4,5 s) → **21 % à 10 s** contre 17 % pour Compote : le milieu tient mieux.
 
 ### Ce qui ne marche pas
 - **Entre 3 s et 10 s** (compote : 59 % → 17 %) : après l'accroche, la question de l'abonnée et l'explication arrivent trop tôt et trop lentement. → Enchaîner une 2e surprise avant 5 s, retarder le « cours ».
 - Les sagas réalistes décrochent vite sur TikTok (33 % et 49 % à 2 s).
 - Les thèmes sensibles (Père Noël : feu, prêtres, enfants) semblent bridés par TikTok dès le test.
 - Commentaires et partages ≈ 0 sur les dernières vidéos malgré les questions A/B.
+- **Accroche Boulets plus faible que Compote** (57 % à 2 s contre 74 %) : phrase de 7 mots sur un problème de Bob (« ce boulet… ton bateau ») et objet déjà visible avant le POP. Compote : 5 mots, l'objet surgit.
+- TikTok bloqué vers 75–90 vues par vidéo depuis le 11/12 (petits lots de test, 100 % « Pour toi »).
 
-### Leçon pour la prochaine vidéo
-Garder la formule d'accroche « compote » ; **ajouter un rebondissement visuel entre 3 et 6 s** (Coco qui fait une bêtise, objet qui tombe, changement de décor) avant toute explication ; la phrase « question d'une abonnée » passe après 6 s.
+### Leçon pour la prochaine vidéo (mise à jour le 19/12)
+**Combiner les deux réussites** : l'accroche « compote » (gros plan, objet qui surgit ou flambe à 0,15 s, phrase de 5–6 mots avec « ton/tu » qui crée un manque) **et** les 2 rebondissements avant 6 s de « Boulets ». La question à ~6 s, l'explication après.
+→ Appliqué à « Boucanier » : « Ton steak a créé les pirates ! » (6 mots), la viande flambe à 0,15 s, Coco pleure dans la fumée à ~2 s, un taureau sauvage charge à ~4 s, la question à ~6,3 s.
 
 ---
 
@@ -100,9 +105,11 @@ Garder la formule d'accroche « compote » ; **ajouter un rebondissement visuel 
 - Une session programmée n'apparaît pas dans « Sessions récentes » de l'appli : ses fichiers envoyés y sont introuvables pour Taddeo.
 - **Correction** : depuis le 18/12, les deux tâches programmées (7 h 47 et 17 h 13) tournent **dans la conversation « Capitaine BOB »** (connecteurs présents, push possible, tout visible au même endroit). Les anciennes tâches en sessions séparées sont désactivées.
 
+### À faire par Taddeo (19/12)
+- **YouTube est déconnecté de Windsor** (« No youtube accounts are configured ») : le reconnecter (compte de marque « Histoires de Bob », garder l'autorisation des commentaires) pour revoir les stats YouTube au débrief.
+
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
-- D'où vient le mot « boucanier » ? (île, boucan)
 - Noël sans thème sensible : le sapin, la bûche, le réveillon
 - Saga ép. 3 : Rio de Janeiro avec Duguay-Trouin (1711), Bob perd son œil et trouve Coco (**accord crédits requis**)
 - Idée d'abonné : Beethoven et « le cerveau en compote » (gnousgnous, sous « Pommes ») → sujet traité le 16/12 ; lui répondre.
@@ -113,7 +120,7 @@ Garder la formule d'accroche « compote » ; **ajouter un rebondissement visuel 
 | mer. 16/12 | Le cerveau en compote | cambuse, château, bureau de Voltaire | publiée |
 | jeu. 17/12 | — (mise en place du studio) | | |
 | ven. 18/12 | Pourquoi dit-on « tirer à boulets rouges » ? | fort en bord de mer | **livrée** (faite à la main, voix 680 crédits) |
-| sam. 19/12 | D'où vient le mot « boucanier » ? | île, feu de boucan | à faire |
+| sam. 19/12 | D'où vient le mot « boucanier » ? | clairière de Saint-Domingue, boucan | **scènes prêtes**, voix estimée **~660 crédits** (Bob 561 + Coco 98) → production à 17 h 13 |
 | dim. 20/12 | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord |
 | lun. 21/12 | Pourquoi un sapin à Noël ? | château enneigé | à faire |
 | mar. 22/12 | D'où vient la bûche de Noël ? | taverne | à faire |
