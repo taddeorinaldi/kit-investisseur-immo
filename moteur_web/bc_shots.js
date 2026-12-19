@@ -156,7 +156,7 @@ SH.bull = (t, lt) => { // un taureau sauvage charge : Bob saute
   if (u > 0 && u < 1) { ctx.save(); ctx.globalAlpha = 0.7; abSpeedLines(t, 10, 0, 'rgba(255,255,255,.7)'); ctx.restore(); wildBull(t, lerp(1500, -600, u), 1500, 1.25, 1); }
   for (let i = 0; i < 6; i++) { const v = clamp((t - TT - 0.2 - i * 0.12) / 0.9, 0, 1); if (v > 0 && v < 1) { ctx.save(); ctx.globalAlpha = 0.6 * (1 - v); circle(lerp(1300, -300, i / 6), 1640 - v * 120, 40 + v * 60, '#d9c29a'); ctx.restore(); } }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  abTitle('TAUREAU SAUVAGE !', '#FFD93B', 540, 560, 100, t, TT - 0.1, LEND(2) + 0.2);
+  abTitle('TAUREAU SAUVAGE !', '#FFD93B', 540, 560, 84, t, TT - 0.1, LEND(2) + 0.2);
 };
 SH.question = (t, lt) => { // la question
   abCam(540, 960, 1.0); campScene(t);
@@ -254,7 +254,7 @@ SH.sea = (t, lt) => { // ils prennent la mer et deviennent pirates
   if (t > TP) { const k = popScale(t, TP - 0.05); ctx.save(); ctx.translate(820, 640); ctx.scale(k, k); jolly(0, 0, 1.1); ctx.restore(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   sign(540, 300, 'EN MER !', '', t, wordT(11, /^mer/, 3.2) - 0.1);
-  stampText(t, TP - 0.05, 540, 1560, 'PIRATES !', 460);
+  stampText(t, TP - 0.05, 540, 1420, 'PIRATES !', 460);
 };
 SH.english = (t, lt) => { // même les Anglais : buccaneer
   abCam(540, 960, 1.0); campScene(t, { ship: 'innocent', shipX: 640, shipS: 0.5 });

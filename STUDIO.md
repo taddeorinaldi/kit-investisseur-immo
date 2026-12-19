@@ -127,7 +127,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | mer. 16/12 | Le cerveau en compote | cambuse, château, bureau de Voltaire | publiée |
 | jeu. 17/12 | — (mise en place du studio) | | |
 | ven. 18/12 | Pourquoi dit-on « tirer à boulets rouges » ? | fort en bord de mer | **livrée** (faite à la main, voix 680 crédits) |
-| sam. 19/12 | D'où vient le mot « boucanier » ? | clairière de Saint-Domingue, boucan | **scènes prêtes**, voix estimée **~660 crédits** (Bob 561 + Coco 98) → production à 17 h 13 |
+| sam. 19/12 | D'où vient le mot « boucanier » ? | clairière de Saint-Domingue, boucan | **livrée** à 17 h 25 (64,5 s, −14,0 LUFS), voix **659 crédits** (Bob 561 + Coco 98) |
 | dim. 20/12 | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord |
 | lun. 21/12 | Pourquoi un sapin à Noël ? | château enneigé | à faire |
 | mar. 22/12 | D'où vient la bûche de Noël ? | taverne | à faire |
