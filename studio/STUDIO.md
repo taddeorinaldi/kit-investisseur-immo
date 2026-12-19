@@ -27,6 +27,9 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Les suites (« Partie 2 ») perdent les nouveaux venus : métro p2 (17 déc.) 82 % à 1 s → 61 % à 2 s → 34 % à 4 s,
   5,7 % vue en entier, alors que 99 % des vues viennent de « Pour toi » (des gens qui n'ont pas vu la partie 1).
   Chaque vidéo doit se comprendre seule dès la 1re seconde ; préférer la série « Imagine… » (22–29 % vue en entier).
+- Écran des cartes après l'accroche = décrochage : « Lire les pensées » (18 déc.) 66 % à 2 s, 48 % à 4 s → 37 % à 6 s
+  pendant les cartes (3–5,6 s), puis une deuxième moitié solide (34 % à 10 s, 20 % à la fin, 19,9 % vue en entier).
+  À partir de l'épisode 5 : pas d'écran de cartes au début, le pouvoir se voit dès l'image 0 ; les cartes peuvent revenir à la fin.
 - Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
 - Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
 - Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
@@ -42,7 +45,8 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - 15 déc. : **pas de production** — le créateur a posté « Voir le futur » (version d'origine, 42 s).
 - 16 déc. : Imagine… #3 Devenir invisible (`episodes/imagine03_invisible/invisible.py`, voix v01–v12 à générer) ·
   17 déc. : Le dernier métro partie 2 · 18 déc. : Imagine… #4 Lire les pensées ·
-  19 déc. : Imagine… #5 pouvoir choisi par les commentaires. (La « nouvelle histoire courte » est supprimée.)
+  19 déc. : Imagine… #5 Remonter le temps (aucun pouvoir proposé en commentaire ; `episodes/imagine05_remonter/remonter.py`,
+  voix r01–r09 à générer, repères WORDS à caler sur l'horodatage des mots). (La « nouvelle histoire courte » est supprimée.)
 
 ## TikTok (connecteur Windsor.ai, `tiktok_organic`)
 - Lecture : stats vidéo, rétention par seconde, sources, commentaires (essai : 30 jours d'historique).
