@@ -76,7 +76,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Saga ép. 2 | 88 | 68 % | 49 % | 35 % | 19 % | 13 % | 6,4 s |
 | Père Noël | 90 | 73 % | 54 % | 44 % | 28 % | 16 % | 11,3 s |
 | **Cerveau en compote** (3 j) | 76 | **81 %** | **74 %** | **59 %** | 35 % | 17 % | 7,8 s |
-| Boulets rouges (12 h) | 79 | 72 % | 57 % | 48 % | 35 % | **21 %** | 9,3 s |
+| Boulets rouges (36 h) | 81 | 72 % | 57 % | 48 % | 35 % | **22 %** | 9,3 s |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -108,12 +108,14 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 ### YouTube Shorts (relu le 19/12 via Windsor ; l'essai gratuit ne lit que les 30 derniers jours)
 | Vidéo | Vues | Vues engagées | Durée moy. | % vu | Likes | Abonnés |
 |---|---|---|---|---|---|---|
-| Cerveau en compote (3 j) | 1 135 | 629 | **39,7 s** | 49 % | 24 | +2 |
-| Père Noël (5 j) | 1 205 | 687 | 25,4 s | 34 % | 19 | +1 |
+| Cerveau en compote (4 j) | 1 180 | 660 | **42,3 s** | **54 %** | 24 | +2 |
+| Père Noël (6 j) | 1 259 | 704 | 25,4 s | 34 % | 19 | +1 |
 | Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
 | Code des pirates | 1 195 | 633 | 35,3 s | 51 % | 49 | +4 |
 - Compote : **15× plus de vues que sur TikTok** (1 135 contre 76), et la meilleure durée moyenne d'un Short de ~1 min.
-- Boulets rouges n'apparaît pas encore (les stats YouTube arrivent avec ~2 jours de retard).
+- Boulets rouges n'apparaît toujours pas sur YouTube au 20/12 (36 h) : vérifier qu'elle y a bien été publiée.
+- Plus loin dans la vidéo (TikTok, part encore là à 20 s / 30 s) : Boulets 13 % / 10 %, Père Noël 11 % / 11 %, Compote 9 % / 6 %. Les rebondissements de Boulets gardent mieux le milieu.
+- Débrief du 20/12 : aucun nouveau commentaire TikTok depuis le 07/12 (tous ont une réponse).
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
