@@ -1,5 +1,5 @@
 # Fond sonore de l'épisode spécial : musique montée (music_edit.wav) + vrais bruitages ElevenLabs (liste « real » de sfx_tempete.json)
-# python3 tp_fx.py sfx_tempete.json  -> audio/tp/bed.wav
+# python3 tp_fx.py sfx_tempete.json [sortie.wav]  -> audio/tp/bed.wav
 import json, sys, subprocess, wave
 import numpy as np
 A = 'audio/tp/'; SR = 44100; MUS = 0.55
@@ -15,4 +15,4 @@ for e in spec['real']:
     f = min(len(seg), int(0.4 * SR)); seg[-f:] *= np.linspace(1, 0, f)
     i = int(e['t'] * SR); n = min(len(seg), N - i); bed[i:i + n] += seg[:n]
 print('pic', round(float(np.abs(bed).max()), 2))
-w = wave.open(A + 'bed.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(bed, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+w = wave.open(sys.argv[2] if len(sys.argv) > 2 else A + 'bed.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(bed, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
