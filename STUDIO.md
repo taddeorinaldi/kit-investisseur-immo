@@ -134,6 +134,6 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | sam. 19/12 | — (vidéo « boucanier » faite, publication reportée par Taddeo) | | |
 | dim. 20/12 | D'où vient le mot « boucanier » ? | clairière de Saint-Domingue, boucan | **livrée** le 19/12 à 17 h 25 (64,5 s, −14,0 LUFS), voix **659 crédits** → rien à produire le soir. **Story de midi** : reprendre le teaser `moteur_web/stories/2026-12-19.mp4` (« CE SOIR · 19H », boucanier) et le renvoyer, daté du 20/12 |
 | — | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord, à replacer |
-| lun. 21/12 | Pourquoi un sapin à Noël ? | cour d'un château enneigé | **livrée** à 17 h 20 (64,5 s, −14 LUFS) ; voix **626 crédits** (Bob 559 + Coco 67) |
+| lun. 21/12 | Pourquoi un sapin à Noël ? | cour d'un château enneigé | **livrée** à 17 h 20, **publiée le 21/12 au soir** (64,5 s, −14 LUFS) ; voix **626 crédits** (Bob 559 + Coco 67) |
 | mar. 22/12 | D'où vient la bûche de Noël ? | taverne | à faire |
 | mer. 23/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |
