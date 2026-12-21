@@ -1,0 +1,23 @@
+ÉPISODE SPÉCIAL — « BOB CONTRE LE CAPITAINE FANTÔME » (≈ 31 s, mode épique, demandé le 21/12/2026)
+Inspiration : vidéo de combat envoyée par l'abonné (techniques reprises : palette grise/noire + une couleur, images inversées
+à l'impact, traînées de vitesse, écran noir puis réveil du pouvoir, rayon final). Sans sang (TikTok bride la violence).
+Pouvoir de Bob : LA TEMPÊTE (œil cyan, foudre, vague géante, rayon). Ennemi : le Capitaine fantôme (crâne, faux, flammes vertes).
+Décor : le pont du Joli Rouge dans la tempête, navire fantôme dans la brume. Nouveau décor.
+
+ 0,1 s  BOB  [furious] Rends-moi Coco, sac d'os !          (gros plan, la faux passe devant lui, éclair)
+ 1,9 s  — le fantôme surgit de la brume, Coco prisonnier de sa lanterne, rire
+ 3,6 s  — Bob charge ; 4,5 s CLANG (image inversée) ; le sabre casse « CRAC ! » ; la faux balaie, Bob s'écrase contre le mât
+ 7,2 s  — contre-plongée : la faux se lève… écran noir (9,8 s), battements de cœur, un œil cyan s'allume
+11,1 s  BOB  [whispering] Debout…
+12,4 s  BOB  [shouting] la tempête !                         (la foudre frappe Bob, « LA TEMPÊTE ! », vague géante)
+15,3 s  — Bob attrape la faux à mains nues, uppercut de foudre, la faux vole en éclats ; bond en contre-jour
+18,4 s  — rayon de la tempête + vague géante ; flash blanc ; le fantôme vole en éclats, Coco s'échappe
+21,3 s  — l'aube : retour des couleurs, Coco se pose sur l'épaule de Bob, « VICTOIRE ! »
+23,7 s  COCO [high voice] [smug] Croâ ! Frimeur !
+26,3 s  BOB  [cheerful] Feu ou glace, le prochain pouvoir ? Abonne-toi, moussaillon !   (cartes FEU / GLACE, encadré abonne-toi)
+
+Coût ElevenLabs réel : voix Bob 85 + Coco 18, musique épique (eleven_music_v2_5, 39 s) 226, 6 bruitages (eleven_text_to_sound_v3) 6 × 8
+= 377 crédits (devis annoncé ~680, réduction de lancement).
+Fabrication : moteur_web/tempete.html (tp_world.js, tp_shots.js), tp_build.py (voix + montage musique) -> tp_timing.js,
+tp_dump.js -> sfx_tempete.json, tp_fx.py (musique + vrais bruitages), sfx_lib.py (synthèse), tp_mix.sh.
+Musique montée : 3,9 -> 13,7 s (combat), puis 18,0 s -> fin (silence, montée, apothéose), fondu de 0,25 s.
