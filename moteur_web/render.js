@@ -1,4 +1,4 @@
-// usage: node render.js <page.html> <voice.wav> stills out_dir t1 t2 ...   |   ... video out.mp4
+// usage: node render.js <page.html> <voice.wav> stills out_dir t1 t2 ...   |   ... video out.mp4   |   ... frames out_dir K k (rendu parallèle)
 const { chromium } = require('playwright');
 const { execFileSync, spawn } = require('child_process');
 const fs = require('fs');
@@ -59,7 +59,11 @@ function mouthEnvelope(audio) {
     const url = await page.evaluate(t => { window.draw(t); return document.getElementById('c').toDataURL('image/png'); }, t);
     return Buffer.from(url.split(',')[1], 'base64');
   };
-  if (mode === 'stills') {
+  if (mode === 'frames') {   // rendu parallèle : frames out_dir K k -> images i où i % K == k
+    const out = process.argv[3], K = +process.argv[4], k = +process.argv[5]; fs.mkdirSync(out, { recursive: true });
+    const n = Math.round(total * FPS);
+    for (let i = k; i < n; i += K) fs.writeFileSync(path.join(out, `f_${String(i).padStart(5, '0')}.png`), await grab(i / FPS));
+  } else if (mode === 'stills') {
     const out = process.argv[3]; fs.mkdirSync(out, { recursive: true });
     for (const ts of process.argv.slice(4)) fs.writeFileSync(path.join(out, `t_${String(ts).padStart(5, '0')}.png`), await grab(parseFloat(ts)));
   } else {
