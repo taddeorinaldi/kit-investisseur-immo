@@ -1,0 +1,44 @@
+ÉNIGME PIRATE N°11 — « POURQUOI UN SAPIN À NOËL ? »  (cible 62–64 s, estimé ~63 s)
+Décor : la cour d'un château enneigé (remparts, tours bleues, sapins, neige qui tombe). Nouveau décor.
+Titre en haut (0–2,5 s) : « POURQUOI UN SAPIN À NOËL ? » + « Énigme pirate n°11 »
+Image 0 : gros plan Bob devant le sapin, 3 pommes surgissent sur les branches à 0,15 s (POP POP POP + éclats).
+Formule : accroche de 6 mots en « ton » + 2 rebondissements avant 6 s (pomme sur le crâne de Coco ~3,5 s, la neige tombe
+sur Bob ~5,5 s), la question à ~6,6 s. Thème religieux (Adam et Ève) seulement après 8 s, sans image sensible.
+
+ 0 BOB  [shocked] Ton sapin était décoré de pommes !
+ 1 COCO [high voice] [outraged] Croâ ! Une pomme m'est tombée sur le crâne !
+ 2 BOB  [laughing] Et brrr… voilà la neige !
+ 3 BOB  [curious] Alors, pourquoi un sapin à Noël ?
+ 4 BOB  Au Moyen Âge, le vingt-quatre décembre, on joue devant les églises l'histoire d'Adam et Ève.
+ 5 BOB  Sur scène, un arbre toujours vert, couvert de pommes : l'arbre du paradis !
+ 6 BOB  Beaucoup d'historiens y voient l'ancêtre de ton sapin.           (piste présentée comme telle)
+ 7 BOB  En mille cinq cent vingt et un, en Alsace, la ville de Sélestat paie des gardes pour surveiller ses sapins de Noël !
+ 8 COCO [high voice] [suspicious] Croâ ! Des voleurs de sapins ?
+ 9 BOB  En mille six cent cinq, à Strasbourg, on y accroche des roses en papier, des pommes et des sucreries.
+10 BOB  Et les boules ? La légende dit qu'en mille huit cent cinquante-huit, une sécheresse prive les Vosges de pommes. Alors un verrier les souffle en verre !
+11 BOB  [amused] Jolie histoire… mais pas prouvée !                       (on dit que c'est une légende)
+12 BOB  Mon verdict ? Ton sapin est né sur une scène de théâtre !
+13 BOB  Et toi, ton sapin : vrai ou faux ? Un mot !                      (question A/B, 1 mot)
+14 BOB  Envoie ça au pote qui a déjà sorti son sapin en novembre !       (raison de partager)
+15 BOB  [cheerful] Abonne-toi, moussaillon, et pose-moi ta question pour la prochaine énigme !
+
+Longueur : 948 caractères pour Bob + 74 pour Coco.
+Coût voix estimé le 21/12 (estimate_only, 0 crédit) : Bob 559 + Coco 67 = ~626 crédits (eleven_v4, 1 prise chacun).
+Nœuds ElevenLabs prêts (production du soir : creative_run_flow_nodes, generations_count 1) :
+  Bob  : flow bleHkWbcu7drbT9MCosl, nœud q4J2XMWjaXHIheiyRaTc (voix uiqgyPTTbqMIzt4t34Uc)
+  Coco : flow lBOCWp42yraNVOHtBCOp, nœud Ukxtaw2XN0QthDffZeAK (voix Jojo Y5gRXpOutKnKQg3SmkiA)
+Fabrication : moteur_web/sapin.html (sa_world.js, sa_shots.js), sa_build.py -> sa_timing.js (audio/sa/), sa_dump.js, sfx_lib.py, sa_mix.sh.
+
+SOURCES (vérifiées le 21/12/2026)
+- Sélestat, 21 décembre 1521 : livre de comptes de la ville, 4 schillings payés aux gardes forestiers pour surveiller
+  les sapins coupés pour la Saint-Thomas ; souvent cité comme la plus ancienne trace écrite de l'arbre de Noël.
+  https://www.selestat-haut-koenigsbourg.com/sites/default/files/histoire-arbre-de-noel.pdf
+  https://fr.geneawiki.com/wiki/67462_-_S%C3%A9lestat_-_Tranches_de_vies (comptes de 1658 : pommes, sucreries, pain d'épices)
+- Arbre du paradis : dans les « mystères » du Moyen Âge, le 24 décembre (fête d'Adam et Ève), un sapin garni de pommes
+  représentait l'arbre du paradis ; beaucoup d'historiens y voient un ancêtre du sapin de Noël (lien discuté).
+  https://en.wikipedia.org/wiki/Christmas_tree
+- Strasbourg, 1605 : un auteur anonyme décrit des sapins dressés dans les maisons, garnis de roses de papier de couleur,
+  de pommes, d'hosties, de feuilles d'or et de sucreries (cité par l'article Wikipédia « Christmas tree »).
+- Boule de verre : légende de 1858 (sécheresse dans les Vosges du Nord, plus de fruits, un verrier souffle des boules) ;
+  présentée comme du folklore, sans document qui le prouve ; la région de Meisenthal / Goetzenbruck a bien joué un rôle réel.
+  https://www.france.fr/fr/article/massif-des-vosges-fabrication-boule-de-noel/ — https://www.letribunaldunet.fr/insolite/boule-noel-origine-meisenthal.html

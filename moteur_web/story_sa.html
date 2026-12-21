@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Story du 21/12 : teaser « Pourquoi un sapin à Noël ? » (13 s, sans voix, 0 crédit). Pose la question, ne donne pas la réponse.
+window.EP = { total: 13, frame: t => storyFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="pn_world.js"></script>
+<script src="cc_world.js"></script>
+<script src="sa_world.js"></script>
+<script src="sa_shots.js"></script>
+<script>
+const sBob = (t, x, y, s, pose, mood, o = {}) => drawBobFigure(t, { x, y, s, pose, mood, m: 0, hat: o.santa ? false : undefined, extra: o.santa ? () => santaHat(8, -252, 0.98, t, -0.1) : undefined });
+const T1 = 3.0, T2 = 6.2, T3 = 9.2, POP0 = 0.15, BONK = T1 + 1.0, DUMP = T2 + 1.0;
+function storyFrame(t) {
+  ctx.save();
+  if (t < T1) { // gros plan : Bob devant le sapin, des pommes surgissent
+    const z = lerp(1.85, 1.55, easeOut(t / 0.5)); const [sx, sy] = abShake(t, POP0, 12, 0.3);
+    abCam(520, 880, z, sx, sy); castleSnow(t, { noSun: true });
+    firTree(t, 720, 1300, 1.05, { snow: true });
+    [[600, 760], [760, 700], [820, 960]].forEach(([x, y], i) => { apple(x, y, 1.5, popScale(t, POP0 + i * 0.07, 0.25)); abFlash(x, y, t, POP0 + i * 0.07, 0.6); });
+    sBob(t, 330, 1000, 1.0, POINT_R, t > 1.6 ? 'curious' : 'shock');
+  } else if (t < T2) { // une pomme tombe sur Coco
+    abCam(540, 960, 1.0); castleSnow(t);
+    firTree(t, 380, 1560, 1.1, { snow: true, apples: 6 });
+    const u = clamp((t - (BONK - 0.45)) / 0.45, 0, 1);
+    drawCocoTalk(t, 760, 1120, 1.3, t > BONK && t < BONK + 0.5 ? 0.8 : 0);
+    if (u < 1) apple(800, lerp(250, 800, u * u), 1.4, 1); else { apple(lerp(800, 960, clamp((t - BONK) / 0.6, 0, 1)), lerp(800, 1500, clamp((t - BONK) / 0.6, 0, 1)), 1.2, 1); dizzy(t, 800, 790, 1.2); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > BONK) stampText(t, BONK, 540, 660, 'BONK !', 380);
+  } else if (t < T3) { // la neige tombe sur Bob
+    const k = clamp((t - (DUMP - 0.35)) / 0.3, 0, 1), [sx, sy] = abShake(t, DUMP - 0.05, 10, 0.3);
+    abCam(540, 960, 1.0, sx, sy); castleSnow(t);
+    firTree(t, 760, 1560, 1.1, { snow: k < 1, apples: 6 });
+    sBob(t, 380, 1150, 0.8, k >= 1 ? NERVOUS : SHRUG, k >= 1 ? 'shock' : 'happy');
+    snowDump(380, 1150 - 245 * 0.8 - 40, 1.0, k);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (k >= 1) abTitle('BRRR !', '#7cc8f2', 540, 660, 130, t, DUMP, T3);
+  } else { // la question + CE SOIR 19H
+    abCam(540, 1000, 1.0 + 0.02 * (t - T3)); castleSnow(t);
+    firTree(t, 800, 1600, 1.0, { snow: true, balls: 8 }); drawCocoTalk(t, 800, 800, 0.45, 0);
+    sBob(t, 360, 1080, 0.82, SHRUG, 'curious', { santa: true });
+  }
+  ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if ([T1, T2, T3].some(a => t >= a && t - a < 1 / 30)) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, 1080, 1920); }
+  boxCard([['POURQUOI UN SAPIN', '#FFFFFF', 66], ['À NOËL ?', '#FFD93B', 74]], t, -99, T2 - 0.2, 'Énigme pirate n°11');
+  if (t >= T1 && t < T3) caption('TU SAIS POURQUOI ?', '#FFFFFF', 540, 1640, 80, popScale(t, T1), 1);
+  if (t >= T3) {
+    const k = backOut(clamp((t - T3) / 0.35, 0, 1)), pulse = 1 + 0.04 * Math.sin((t - T3) * 7);
+    ctx.save(); ctx.translate(540, 420); ctx.scale(k * pulse, k * pulse); ctx.rotate(-0.04);
+    rr(-470, -190, 940, 380, 40); fs('#d3202b', OUT, 12);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = '900 150px Pop'; ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.strokeText('CE SOIR', 0, -60); ctx.fillStyle = '#FFFFFF'; ctx.fillText('CE SOIR', 0, -60);
+    ctx.font = '900 130px Pop'; ctx.strokeText('· 19H ·', 0, 95); ctx.fillStyle = '#FFD93B'; ctx.fillText('· 19H ·', 0, 95);
+    ctx.restore();
+    caption('DES POMMES', '#FFFFFF', 540, 1560, 76, popScale(t, T3 + 0.5), 1);
+    caption('DANS TON SAPIN ?!', '#FFD93B', 540, 1650, 80, popScale(t, T3 + 0.6), 1);
+    caption('Énigme pirate n°11', '#FFD93B', 540, 1780, 56, popScale(t, T3 + 0.8), 1);
+  }
+}
+window.STORY_SFX = (function () {
+  const E = [], add = (k, t, g) => E.push([k, +t.toFixed(3), g]);
+  add('thudbig', 0, 0.2); [0, 0.07, 0.14].forEach(d => add('pop', POP0 + d, 0.3)); add('sparkle', POP0 + 0.1, 0.2); add('bells', 0.4, 0.08);
+  add('whoosh', T1, 0.15); add('whiz', BONK - 0.45, 0.1); add('knock', BONK, 0.3); add('boing', BONK + 0.05, 0.16); add('squawk', BONK + 0.05, 0.16);
+  add('whoosh', T2, 0.15); add('swish', DUMP - 0.35, 0.14); add('thudbig', DUMP - 0.05, 0.24);
+  add('whoosh', T3, 0.15); add('thudbig', T3 + 0.05, 0.3); add('ding', T3 + 0.5, 0.2); add('bells', T3 + 0.3, 0.1); add('pop', T3 + 0.6, 0.14);
+  return { total: 13, off: 0, events: E, music: { from: 0, to: 12.6, bpm: 104, gain: 0.09 } };
+})();
+</script>
+<script>window.EP.total = 13;</script>
+<script src="engine.js"></script>
+</body></html>

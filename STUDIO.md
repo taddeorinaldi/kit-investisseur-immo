@@ -76,7 +76,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Saga ép. 2 | 88 | 68 % | 49 % | 35 % | 19 % | 13 % | 6,4 s |
 | Père Noël | 90 | 73 % | 54 % | 44 % | 28 % | 16 % | 11,3 s |
 | **Cerveau en compote** (3 j) | 76 | **81 %** | **74 %** | **59 %** | 35 % | 17 % | 7,8 s |
-| Boulets rouges (36 h) | 81 | 72 % | 57 % | 48 % | 35 % | **22 %** | 9,3 s |
+| Boulets rouges (3 j) | 85 | 70 % | 56 % | 47 % | 33 % | **21 %** | 8,9 s |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -108,12 +108,14 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 ### YouTube Shorts (relu le 19/12 via Windsor ; l'essai gratuit ne lit que les 30 derniers jours)
 | Vidéo | Vues | Vues engagées | Durée moy. | % vu | Likes | Abonnés |
 |---|---|---|---|---|---|---|
-| Cerveau en compote (4 j) | 1 180 | 660 | **42,3 s** | **54 %** | 24 | +2 |
+| Cerveau en compote (5 j) | 1 200 | 670 | **42,2 s** | **54 %** | 25 | +2 |
+| Boulets rouges (3 j) | 1 321 | **863** | 29,1 s | 38 % | 20 | **+6** |
 | Père Noël (6 j) | 1 259 | 704 | 25,4 s | 34 % | 19 | +1 |
 | Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
 | Code des pirates | 1 195 | 633 | 35,3 s | 51 % | 49 | +4 |
 - Compote : **15× plus de vues que sur TikTok** (1 135 contre 76), et la meilleure durée moyenne d'un Short de ~1 min.
-- Boulets rouges n'apparaît toujours pas sur YouTube au 20/12 (36 h) : vérifier qu'elle y a bien été publiée.
+- Boulets rouges (YouTube, 3 j) : 1 321 vues, **863 vues engagées (record)**, +6 abonnés, contre 85 vues sur TikTok (**15×**).
+- 21/12 : « Boucanier » (publiée le 20/12) n'apparaît pas encore dans Windsor (TikTok ni YouTube) : à relire demain.
 - Plus loin dans la vidéo (TikTok, part encore là à 20 s / 30 s) : Boulets 13 % / 10 %, Père Noël 11 % / 11 %, Compote 9 % / 6 %. Les rebondissements de Boulets gardent mieux le milieu.
 - Débrief du 20/12 : aucun nouveau commentaire TikTok depuis le 07/12 (tous ont une réponse).
 
@@ -132,6 +134,6 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | sam. 19/12 | — (vidéo « boucanier » faite, publication reportée par Taddeo) | | |
 | dim. 20/12 | D'où vient le mot « boucanier » ? | clairière de Saint-Domingue, boucan | **livrée** le 19/12 à 17 h 25 (64,5 s, −14,0 LUFS), voix **659 crédits** → rien à produire le soir. **Story de midi** : reprendre le teaser `moteur_web/stories/2026-12-19.mp4` (« CE SOIR · 19H », boucanier) et le renvoyer, daté du 20/12 |
 | — | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord, à replacer |
-| lun. 21/12 | Pourquoi un sapin à Noël ? | château enneigé | à faire |
+| lun. 21/12 | Pourquoi un sapin à Noël ? | cour d'un château enneigé | **scènes prêtes**, voix estimée **~626 crédits** (Bob 559 + Coco 67) ; nœuds prêts dans `videos/11_sapin/script.txt` → production à 17 h 13 |
 | mar. 22/12 | D'où vient la bûche de Noël ? | taverne | à faire |
 | mer. 23/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |
