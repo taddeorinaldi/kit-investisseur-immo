@@ -40,13 +40,36 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Emilio `FmOMKTYDTzzmpxukR0kC` (voyou/braqueur), Peter `t4fHUMAMZxaaV2inHOnb` (vieil homme), Camille `Z9ZHGvFZ90R0h0x1prsJ` (jeune femme).
 - Coût ≈ 0,5 crédit/caractère. Budget validé : ≈ 300 crédits/vidéo pour la semaine du 13 au 19 déc. 2026.
 
-## Plan de la semaine (livraison avant 19h Paris)
-- 13 déc. : Imagine… #2 Voir le futur (livré) · 14 déc. : le créateur poste « Le dernier métro » partie 1 (v2).
-- 15 déc. : **pas de production** — le créateur a posté « Voir le futur » (version d'origine, 42 s).
-- 16 déc. : Imagine… #3 Devenir invisible (`episodes/imagine03_invisible/invisible.py`, voix v01–v12 à générer) ·
-  17 déc. : Le dernier métro partie 2 · 18 déc. : Imagine… #4 Lire les pensées ·
-  19 déc. : Imagine… #5 Remonter le temps (aucun pouvoir proposé en commentaire ; `episodes/imagine05_remonter/remonter.py`,
-  voix r01–r09 à générer, repères WORDS à caler sur l'horodatage des mots). (La « nouvelle histoire courte » est supprimée.)
+## Planning (à partir du 21 déc. 2026 : **une vidéo tous les 2 jours**, demandé par le créateur)
+Les tâches programmées tournent tous les jours et suivent ce tableau : un jour « — » = débrief + commentaires seulement.
+Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de 9 répliques) ; au-delà de 400, demander avant.
+
+| Jour | Vidéo du soir (livrée avant 19h, postée par le créateur 19h–19h30) | Story (avant midi) | Statut |
+|---|---|---|---|
+| lun. 21 déc. | Imagine… #5 Remonter le temps (`episodes/imagine05_remonter/`) | teaser `story_1221_remonter` | livrées, postées ce soir |
+| mar. 22 déc. | — | — | |
+| mer. 23 déc. | Imagine… #6 : pouvoir proposé en commentaire, sinon « Parler aux animaux » | teaser | |
+| jeu. 24 déc. | — | — | |
+| ven. 25 déc. | Imagine… #7 : pouvoir proposé en commentaire, sinon « Voler » | teaser | |
+| sam. 26 déc. | — | — | |
+| dim. 27 déc. | Imagine… #8 : pouvoir proposé en commentaire, sinon « Se téléporter » | teaser | |
+| lun. 28 déc. | — | — | |
+| mar. 29 déc. | Imagine… #9 : pouvoir proposé en commentaire, sinon « Être immortel » | teaser | |
+| mer. 30 déc. | — | — | |
+| jeu. 31 déc. | Imagine… #10 : pouvoir proposé en commentaire, sinon « Contrôler les rêves » | teaser | |
+| ven. 1er janv. | — (prolonger le tableau d'une semaine, un jour sur deux) | — | |
+
+- Le jour d'une vidéo : le débrief de 7h47 écrit le script et les scènes (0 crédit), la story de 10h41 fait le teaser,
+  la tâche de 17h23 génère les voix, rend, vérifie et livre. Mettre « livrée » + coût réel dans le tableau.
+- Fin de chaque « Imagine… » : garder la phrase f12, et afficher en petit pendant les 2,5 dernières secondes
+  « Nouveau pouvoir dans 2 jours · abonne-toi » (0 abonné gagné depuis le 15 déc. malgré 20–29 % de vue en entier).
+  Légende : finir par « Quel pouvoir pour l'épisode N+1 ? 👇 » pour faire venir les commentaires.
+
+## Historique (13–19 déc.)
+- 13 déc. : Imagine… #2 Voir le futur · 14 déc. : « Le dernier métro » partie 1 (v2) · 15 déc. : pas de production.
+- 16 déc. : Imagine… #3 Devenir invisible · 17 déc. : Le dernier métro partie 2 · 18 déc. : Imagine… #4 Lire les pensées ·
+  19 déc. : Imagine… #5 Remonter le temps livrée (266 crédits) ; le 19 au soir, c'est « Lire les pensées » qui a été
+  remis en ligne (38,9 s) ; « Remonter le temps » est postée le 21 déc.
 
 ## TikTok (connecteur Windsor.ai, `tiktok_organic`)
 - Lecture : stats vidéo, rétention par seconde, sources, commentaires (essai : 30 jours d'historique).
