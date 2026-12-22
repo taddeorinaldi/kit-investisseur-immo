@@ -137,6 +137,8 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Idée d'abonné : Beethoven et « le cerveau en compote » (gnousgnous, sous « Pommes ») → sujet traité le 16/12 ; lui répondre.
 
 ## 7. Planning de la semaine (mis à jour après chaque débrief)
+**Rythme (décidé par Taddeo le 22/12) : une vidéo tous les deux jours.** Les jours « — », le débrief du matin se fait quand même (stats + commentaires), mais **sans story ni script**, et la production du soir ne fait rien.
+
 | Jour | Vidéo (19 h) | Décor | Statut |
 |---|---|---|---|
 | mer. 16/12 | Le cerveau en compote | cambuse, château, bureau de Voltaire | publiée |
@@ -147,5 +149,9 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | — | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord, à replacer |
 | lun. 21/12 | Pourquoi un sapin à Noël ? | cour d'un château enneigé | **livrée** à 17 h 20, **publiée le 21/12 au soir** (64,5 s, −14 LUFS) ; voix **626 crédits** (Bob 559 + Coco 67) |
 | — | **Épisode spécial** « Bob contre le Capitaine fantôme » (30,9 s, mode épique, pouvoir de la Tempête) | pont d'un navire sous l'orage | v1 livrée le 21/12 (377 crédits), **jugée trop statique** par Taddeo → **v2 en cours** : combat refait image par image (`tempete2.html`, `tp2_shots.js`), essai de 10 s envoyé le 21/12, **en attente de son avis** avant de faire la suite (0 crédit de plus prévu) |
-| mar. 22/12 | D'où vient la bûche de Noël ? | taverne de Noël + grande cheminée, flash-back en Provence | **script prêt** (débrief du 22/12, `videos/12_buche/script.txt`, ~64 s) ; voix estimée **~623 crédits** (Bob 539 + Coco 84), story `stories/2026-12-22.mp4` envoyée. **Soir** : décor + 19 plans prêts (`buche.html`, `bu_shots.js`, `bu_world.js`) ; voix (623 crédits) lancée à 17 h 14, **bloquée « en attente » chez ElevenLabs** (rien débité à 18 h 10) → choix demandé à Taddeo (attendre / relancer / reporter) |
-| mer. 23/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |
+| mar. 22/12 | — (« Bûche » reportée : voix bloquée chez ElevenLabs, rien débité) | | |
+| mer. 23/12 | D'où vient la bûche de Noël ? | taverne de Noël + grande cheminée, flash-back en Provence | **script, décor et 19 plans prêts** (`videos/12_buche/script.txt`, `buche.html`, `bu_shots.js`, `bu_world.js`, `bu_build.py`, `bu_mix.sh`, `publication.txt`). **Voix** : d'abord relire les prises du 22/12 (Bob : flow `KiQAM1gKs3y0ycgBEK5t`, génération `1gQl3SZ8jG5z4f9IuVpE` ; Coco : flow `D0F5pk9iCdCL28ATU8hx`, génération `f0yfTcEd74LzhW36sndR`). Si elles sont terminées, les utiliser (0 crédit de plus) ; si elles sont toujours « en attente », nouvelle prise ~623 crédits, annoncée au débrief. Story : renvoyer `stories/2026-12-22.mp4`, datée du 23/12 |
+| jeu. 24/12 | — | | |
+| ven. 25/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |
+| sam. 26/12 | — | | |
+| dim. 27/12 | à choisir (idées § 6) | | |

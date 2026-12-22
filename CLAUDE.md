@@ -192,7 +192,7 @@ Compote : meilleure accroche de loin (gros plan + bocal qui saute + « Ta compot
 ## 7. Business plan (résumé)
 
 - **Objectif** : atteindre les seuils de monétisation (programme TikTok pour les vidéos de plus d'1 min, programme partenaire YouTube Shorts), puis développer les partenariats et les produits dérivés autour de Bob.
-- **Rythme** : 3 vidéos par semaine. Un épisode de « La vie de Bob » toutes les 2 vidéos d'histoires.
+- **Rythme** : une vidéo tous les deux jours (décidé le 22 décembre 2026). Un épisode de « La vie de Bob » toutes les 2 vidéos d'histoires.
 - **Plateformes** : TikTok, YouTube Shorts et Instagram Reels, avec le même pseudo et la même photo partout.
 - **Plus tard** : une playlist « La vie du Capitaine Bob » et une compilation longue (12–15 min) sur YouTube.
 
