@@ -77,6 +77,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Père Noël | 90 | 73 % | 54 % | 44 % | 28 % | 16 % | 11,3 s |
 | **Cerveau en compote** (3 j) | 76 | **81 %** | **74 %** | **59 %** | 35 % | 17 % | 7,8 s |
 | Boulets rouges (3 j) | 85 | 70 % | 56 % | 47 % | 33 % | **21 %** | 8,9 s |
+| Sapin (12 h) | **213** | 75 % | 54 % | 41 % | 24 % | **9 %** | 5,1 s |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -92,6 +93,13 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Commentaires et partages ≈ 0 sur les dernières vidéos malgré les questions A/B.
 - **Accroche Boulets plus faible que Compote** (57 % à 2 s contre 74 %) : phrase de 7 mots sur un problème de Bob (« ce boulet… ton bateau ») et objet déjà visible avant le POP. Compote : 5 mots, l'objet surgit.
 - TikTok bloqué vers 75–90 vues par vidéo depuis le 11/12 (petits lots de test, 100 % « Pour toi »).
+- **Sapin : chute entre 3 s et 7 s** (41 % → 14 %, puis **9 % à 10 s**, le pire score depuis la saga). Les 2 rebondissements étaient des gags **hors sujet** (pomme sur Coco, neige sur Bob) et la question n'arrive qu'à **7,7 s**. Pour le spectateur, rien n'avance pendant 5 s.
+
+### Leçon du 22/12 (Sapin)
+- ✅ TikTok a poussé Sapin plus large : **213 vues en 12 h** (2,3× la moyenne récente, 98,6 % « Pour toi »). YouTube : **1 165 vues en 12 h**.
+- ❌ Rétention à 10 s : 9 % (contre 21 % pour Boulets).
+- 👉 **Les rebondissements doivent servir la question** (un gag lié au mystère, repris plus tard dans l'explication), et **la question doit être posée avant 6 s**.
+→ Appliqué à « Bûche » : la bûche flambe à 0,15 s, Bob verse du vin à ~4 s (= la vraie tradition provençale, rappelée à 16 s), question à ~5 s.
 
 ### Leçon pour la prochaine vidéo (mise à jour le 19/12)
 **Combiner les deux réussites** : l'accroche « compote » (gros plan, objet qui surgit ou flambe à 0,15 s, phrase de 5–6 mots avec « ton/tu » qui crée un manque) **et** les 2 rebondissements avant 6 s de « Boulets ». La question à ~6 s, l'explication après.
@@ -116,8 +124,11 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Compote : **15× plus de vues que sur TikTok** (1 135 contre 76), et la meilleure durée moyenne d'un Short de ~1 min.
 - Boulets rouges (YouTube, 3 j) : 1 321 vues, **863 vues engagées (record)**, +6 abonnés, contre 85 vues sur TikTok (**15×**).
 - 21/12 : « Boucanier » (publiée le 20/12) n'apparaît pas encore dans Windsor (TikTok ni YouTube) : à relire demain.
+- 22/12 : Boucanier est **toujours absente** des deux plateformes → sans doute pas publiée (à confirmer avec Taddeo).
+- 22/12, vues YouTube totales : Sapin **1 165 (12 h)**, Saga ép. 2 1 409, Corsaires 1 367, Boulets 1 356, Pommes 1 276, Père Noël 1 273, Surnoms 1 222, Compote 1 212. Le quota d'analyses YouTube de Windsor était épuisé : durée moyenne et abonnés seront relus demain.
 - Plus loin dans la vidéo (TikTok, part encore là à 20 s / 30 s) : Boulets 13 % / 10 %, Père Noël 11 % / 11 %, Compote 9 % / 6 %. Les rebondissements de Boulets gardent mieux le milieu.
 - Débrief du 20/12 : aucun nouveau commentaire TikTok depuis le 07/12 (tous ont une réponse).
+- Débrief du 22/12 : toujours aucun nouveau commentaire TikTok, 0 partage sur Sapin.
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
@@ -135,6 +146,6 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | dim. 20/12 | D'où vient le mot « boucanier » ? | clairière de Saint-Domingue, boucan | **livrée** le 19/12 à 17 h 25 (64,5 s, −14,0 LUFS), voix **659 crédits** → rien à produire le soir. **Story de midi** : reprendre le teaser `moteur_web/stories/2026-12-19.mp4` (« CE SOIR · 19H », boucanier) et le renvoyer, daté du 20/12 |
 | — | Saga ép. 3 — Rio 1711 *(si accord crédits, sinon cartoon)* | baie de Rio | en attente d'accord, à replacer |
 | lun. 21/12 | Pourquoi un sapin à Noël ? | cour d'un château enneigé | **livrée** à 17 h 20, **publiée le 21/12 au soir** (64,5 s, −14 LUFS) ; voix **626 crédits** (Bob 559 + Coco 67) |
-| — | **Épisode spécial** « Bob contre le Capitaine fantôme » (30,9 s, mode épique, pouvoir de la Tempête) | pont d'un navire sous l'orage | **livré** le 21/12 au soir ; 377 crédits (voix, musique, 6 bruitages) ; publication quand Taddeo le décide (hors programme TikTok > 1 min) |
-| mar. 22/12 | D'où vient la bûche de Noël ? | taverne | à faire |
+| — | **Épisode spécial** « Bob contre le Capitaine fantôme » (30,9 s, mode épique, pouvoir de la Tempête) | pont d'un navire sous l'orage | v1 livrée le 21/12 (377 crédits), **jugée trop statique** par Taddeo → **v2 en cours** : combat refait image par image (`tempete2.html`, `tp2_shots.js`), essai de 10 s envoyé le 21/12, **en attente de son avis** avant de faire la suite (0 crédit de plus prévu) |
+| mar. 22/12 | D'où vient la bûche de Noël ? | taverne de Noël + grande cheminée, flash-back en Provence | **script prêt** (débrief du 22/12, `videos/12_buche/script.txt`, ~64 s) ; voix estimée **~623 crédits** (Bob 539 + Coco 84), production à 17 h 13 ; story `stories/2026-12-22.mp4` envoyée |
 | mer. 23/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |

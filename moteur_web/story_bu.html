@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Story du 22/12 : teaser « D'où vient la bûche de Noël ? » (13 s, sans voix, 0 crédit). Pose la question, ne donne pas la réponse.
+window.EP = { total: 13, frame: t => storyFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="pn_world.js"></script>
+<script src="cc_world.js"></script>
+<script src="br_world.js"></script>
+<script src="sa_world.js"></script>
+<script src="sa_shots.js"></script>
+<script>
+// ---------- taverne de Noël : guirlandes, couronne, neige à la fenêtre ----------
+function xmasTavern(t) {
+  tavern(t, { noSign: true });
+  ctx.save(); rr(80, 300, 380, 300, 8); ctx.clip();
+  for (let i = 0; i < 40; i++) { const x = 80 + ((i * 97 + t * 30) % 380), y = 300 + ((i * 53 + t * 90) % 300); circle(x, y, 4 + (i % 3), '#ffffff'); }
+  ctx.restore();
+  for (let k = 0; k < 2; k++) { // guirlandes de houx sous la poutre
+    ctx.beginPath(); for (let x = -600; x <= 1700; x += 20) ctx.lineTo(x, 175 + k * 18 + Math.sin(x / 90) * 26); ctx.strokeStyle = k ? '#2f8f46' : '#1f6b33'; ctx.lineWidth = 22; ctx.stroke();
+  }
+  for (let x = -560; x < 1700; x += 130) circle(x, 198 + Math.sin(x / 90) * 26, 14, ['#d3202b', '#ffd93b', '#2453b8'][Math.abs(x / 130 | 0) % 3], OUT, 3);
+  ctx.beginPath(); ctx.arc(760, 820, 70, 0, 7); ctx.strokeStyle = '#1f6b33'; ctx.lineWidth = 34; ctx.stroke(); // couronne
+  for (let i = 0; i < 8; i++) circle(760 + Math.cos(i * 0.785) * 70, 820 + Math.sin(i * 0.785) * 70, 9, '#d3202b', OUT, 2);
+  poly([[730, 750], [760, 772], [790, 750], [776, 790], [744, 790]], '#d3202b', OUT, 3);
+}
+// ---------- la bûche (gâteau) ----------
+function buche(x, y, s, t, burnt = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ellipse(0, 14, 220, 30, 0, '#f4f4f4', OUT, 5);
+  const c1 = burnt ? '#2a1a10' : '#5b3417', c2 = burnt ? '#1b110a' : '#7a4a22';
+  rr(-60, -150, 44, 70, 16); fs(c1, OUT, 5); ellipse(-38, -150, 22, 12, 0, c2, OUT, 4);   // petite branche
+  rr(-180, -96, 340, 106, 46); fs(c1, OUT, 6);
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); for (let u = 0; u <= 1; u += 0.1) ctx.lineTo(-150 + i * 62 + Math.sin(u * 8 + i) * 8, -84 + u * 82); ctx.strokeStyle = burnt ? '#0d0806' : '#3e2210'; ctx.lineWidth = 4; ctx.stroke(); }
+  ellipse(158, -42, 36, 52, 0, c2, OUT, 5); ctx.beginPath(); for (let a = 0; a < 14; a += 0.3) ctx.lineTo(158 + Math.cos(a) * a * 2.2, -42 + Math.sin(a) * a * 3.2); ctx.strokeStyle = '#3e2210'; ctx.lineWidth = 3; ctx.stroke();
+  if (!burnt) {
+    ellipse(-110, -104, 34, 16, 0.4, '#2f8f46', OUT, 4); ellipse(-70, -108, 34, 16, -0.4, '#2f8f46', OUT, 4); [[-92, -112], [-80, -100], [-100, -98]].forEach(([a, b]) => circle(a, b, 9, '#d3202b', OUT, 3));
+    [[60, -10], [100, -6]].forEach(([a, b], i) => { rr(a - 6, b - 4, 12, 24, 4); fs('#f6f0e4', OUT, 3); ellipse(a, b - 6, 22, 14, 0, '#fffaf0', OUT, 3); });
+    for (let i = 0; i < 18; i++) circle(-160 + (i * 41) % 300, -90 + (i * 23) % 20, 3, '#ffffff');
+  }
+  ctx.restore();
+}
+function pitcher(x, y, s, ang) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); rr(-46, -70, 92, 120, 24); fs('#c9962f', OUT, 6); poly([[40, -70], [78, -86], [46, -50]], '#c9962f', OUT, 5); ctx.beginPath(); ctx.arc(-56, -10, 30, 1.6, 4.7); ctx.strokeStyle = OUT; ctx.lineWidth = 10; ctx.stroke(); rr(-46, -30, 92, 16, 4); fs('#7a1e2e'); ctx.restore(); }
+function soot(x, y, s) { ctx.save(); ctx.globalAlpha = 0.55; [[-40, -150, 34], [30, -120, 28], [60, -190, 22], [-10, -90, 24]].forEach(([a, b, r]) => circle(x + a * s, y + b * s, r * s, '#2b2b2b')); ctx.restore(); }
+function xmasTable(x, y, w) { tavernTable(x, y, w); ctx.beginPath(); ctx.moveTo(x - w / 2 - 10, y - 4);
+  for (let i = 0; i <= 12; i++) { const u = i / 12; ctx.lineTo(x - w / 2 + u * w, y + 150 + (i % 2) * 40); } ctx.lineTo(x + w / 2 + 10, y - 4); ctx.closePath(); fs('#c8202e', OUT, 6);
+  for (let i = 0; i < 12; i++) { const xx = x - w / 2 + (i + 0.5) * w / 12; circle(xx, y + 100 + (i % 2) * 20, 10, '#ffffff'); }
+  rr(x - w / 2 - 10, y - 8, w + 20, 26, 6); fs('#f6f0e4', OUT, 5); }
+const sBob = (t, x, y, s, pose, mood, o = {}) => drawBobFigure(t, { x, y, s, pose, mood, m: 0, coco: !!o.coco, hat: o.santa ? false : undefined, extra: o.santa ? () => santaHat(8, -252, 0.98, t, -0.1) : undefined });
+const POUR = pz([[-105, 95], [-122, 205]], [[150, -30], [250, -40]]);
+const T1 = 3.0, T2 = 6.2, T3 = 9.2, POP0 = 0.15, FLARE = 7.15;
+function storyFrame(t) {
+  ctx.save();
+  if (t < T1) { // gros plan : la bûche s'embrase devant Bob
+    const z = lerp(1.7, 1.45, easeOut(t / 0.6)), [sx, sy] = abShake(t, POP0, 16, 0.35);
+    abCam(560, 1000, z, sx, sy); xmasTavern(t);
+    sBob(t, 380, 1130, 0.95, NERVOUS, t > POP0 ? 'shock' : 'happy');
+    xmasTable(560, 1160, 900); buche(640, 1150, 0.95, t);
+    fireBlaze(640, 1080, 0.75, t, backOut(clamp((t - POP0) / 0.25, 0, 1))); abFlash(640, 1050, t, POP0, 1.2);
+  } else if (t < T2) { // Coco affolé au-dessus des flammes
+    const [sx, sy] = abShake(t, T1, 8, 0.3); abCam(620, 960, 1.35, sx, sy); xmasTavern(t);
+    xmasTable(560, 1160, 900); buche(640, 1150, 0.95, t); fireBlaze(640, 1080, 0.8, t, 1);
+    const cx = 640 + Math.sin(t * 5) * 90, cy = 930 + Math.sin(t * 18) * 24; drawCocoTalk(t, cx, cy, 0.58, (t * 6) % 1 < 0.5 ? 0.8 : 0); smokeFeathers(t, cx, cy + 60, 0.7);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > T1 + 0.35) stampText(t, T1 + 0.35, 540, 1440, 'AU FEU !', 420);
+  } else if (t < T3) { // Bob verse du vin… et ça flambe jusqu'au plafond
+    const [sx, sy] = abShake(t, FLARE, 26, 0.5); abCam(560, 980, 1.2, sx, sy); xmasTavern(t);
+    const burnt = t > FLARE;
+    sBob(t, 330, 1130, 0.9, burnt ? NERVOUS : POUR, burnt ? 'shock' : 'curious');
+    if (burnt) soot(330, 1130, 0.9);
+    xmasTable(560, 1160, 900); buche(640, 1150, 0.95, t, burnt ? 1 : 0);
+    if (!burnt) { const hx = 330 + 250 * 0.9, hy = 1130 - 40 * 0.9, a = lerp(0, 1.1, clamp((t - T2 - 0.2) / 0.4, 0, 1)); pitcher(hx + 20, hy - 30, 0.9, a);
+      if (t > T2 + 0.55) { ctx.beginPath(); ctx.moveTo(hx + 80, hy - 90); ctx.quadraticCurveTo(hx + 160, hy - 100, 620, 1060); ctx.strokeStyle = '#7a1e2e'; ctx.lineWidth = 14; ctx.stroke(); } }
+    const k = burnt ? lerp(2.6, 0.5, clamp((t - FLARE) / 1.4, 0, 1)) : 0.8; fireBlaze(640, 1080, 0.8, t, k); abFlash(640, 900, t, FLARE, 2.2);
+    if (burnt) abSmoke(330, 900, t, FLARE + 0.2, 1.2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > FLARE + 0.25) stampText(t, FLARE + 0.25, 540, 1440, 'OUPS !', 380);
+  } else { // la question + CE SOIR 19H
+    abCam(560, 1000, 1.05 + 0.02 * (t - T3)); xmasTavern(t);
+    sBob(t, 360, 1130, 0.85, SHRUG, 'curious', { santa: true }); soot(360, 1130, 0.85);
+    xmasTable(560, 1160, 900); buche(660, 1150, 0.85, t, 1); abSmoke(660, 1060, t, T3 + ((t - T3) % 1.2 < 0.6 ? 0 : 0.6), 0.7);
+    drawCocoTalk(t, 840, 1010, 0.6, 0); smokeFeathers(t, 840, 1000, 0.5);
+  }
+  ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if ([T1, T2, T3].some(a => t >= a && t - a < 1 / 30)) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, 1080, 1920); }
+  boxCard([["D'OÙ VIENT LA", '#FFFFFF', 66], ['BÛCHE DE NOËL ?', '#FFD93B', 74]], t, -99, T2 - 0.2, 'Énigme pirate n°12');
+  if (t >= T1 && t < T3) caption('TU SAIS POURQUOI ?', '#FFFFFF', 540, 1700, 80, popScale(t, T1), 1);
+  if (t >= T3) {
+    const k = backOut(clamp((t - T3) / 0.35, 0, 1)), pulse = 1 + 0.04 * Math.sin((t - T3) * 7);
+    ctx.save(); ctx.translate(540, 420); ctx.scale(k * pulse, k * pulse); ctx.rotate(-0.04);
+    rr(-470, -190, 940, 380, 40); fs('#d3202b', OUT, 12);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = '900 150px Pop'; ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.strokeText('CE SOIR', 0, -60); ctx.fillStyle = '#FFFFFF'; ctx.fillText('CE SOIR', 0, -60);
+    ctx.font = '900 130px Pop'; ctx.strokeText('· 19H ·', 0, 95); ctx.fillStyle = '#FFD93B'; ctx.fillText('· 19H ·', 0, 95);
+    ctx.restore();
+    caption('ET SI ON BRÛLAIT', '#FFFFFF', 540, 1560, 76, popScale(t, T3 + 0.5), 1);
+    caption('TA BÛCHE ?!', '#FFD93B', 540, 1650, 84, popScale(t, T3 + 0.6), 1);
+    caption('Énigme pirate n°12', '#FFD93B', 540, 1780, 56, popScale(t, T3 + 0.8), 1);
+  }
+}
+window.STORY_SFX = (function () {
+  const E = [], add = (k, t, g) => E.push([k, +t.toFixed(3), g]);
+  add('thudbig', 0, 0.2); add('fwoosh', POP0 - 0.05, 0.32); add('crackle', POP0 + 0.2, 0.12); add('bells', 0.5, 0.08);
+  add('whoosh', T1, 0.15); add('squawk', T1 + 0.15, 0.16); add('flutter', T1 + 0.2, 0.1); add('squawk', T1 + 1.3, 0.14); add('pop', T1 + 0.35, 0.2); add('crackle', T1 + 0.5, 0.12);
+  add('whoosh', T2, 0.15); add('splashs', T2 + 0.55, 0.22); add('fwoosh', FLARE - 0.1, 0.36); add('boom', FLARE, 0.12); add('pop', FLARE + 0.25, 0.18); add('cough', FLARE + 0.9, 0.2);
+  add('whoosh', T3, 0.15); add('thudbig', T3 + 0.05, 0.3); add('ding', T3 + 0.5, 0.2); add('bells', T3 + 0.3, 0.1); add('pop', T3 + 0.6, 0.14);
+  return { total: 13, off: 0, events: E, music: { from: 0, to: 12.6, bpm: 104, gain: 0.09 } };
+})();
+</script>
+<script>window.EP.total = 13;</script>
+<script src="engine.js"></script>
+</body></html>

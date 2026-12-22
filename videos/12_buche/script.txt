@@ -1,0 +1,35 @@
+« D'où vient la bûche de Noël ? » — Énigme pirate n°12 (mar. 22/12, 19 h)
+Décor : taverne de Noël (houx, couronne, neige à la fenêtre) + grande cheminée ; flash-back sépia en Provence.
+Voix : Bob = Capitaine Bob (uiqgyPTTbqMIzt4t34Uc), Coco = Jojo (Y5gRXpOutKnKQg3SmkiA), eleven_v4, 1 prise chacun.
+Coût estimé (estimate_only, 0 crédit dépensé) : Bob 539 + Coco 84 = ~623 crédits.
+Durée estimée : ~64 s (à recaler sur la vraie voix).
+
+FAITS VÉRIFIÉS (22/12)
+- Avant le gâteau : une vraie bûche (souvent d'arbre fruitier) brûlée dans l'âtre à Noël.
+- Provence, « cacho-fiò » : le plus vieux et le plus jeune de la maison portent la bûche trois fois autour de la table, puis le plus vieux l'arrose de vin (vin cuit) trois fois avant de l'allumer (récit de Frédéric Mistral, sources Provence).
+- Elle devait brûler plusieurs jours (de 3 à 12 selon les régions) ; les cendres étaient gardées comme protection / porte-bonheur jusqu'à l'année suivante.
+- Fin du XIXe siècle : les grands âtres disparaissent, remplacés par les poêles en fonte → la tradition passe sur la table.
+- Le gâteau : origine discutée. Pistes : un pâtissier de Saint-Germain-en-Laye (1834, non prouvé) ; Antoine Charabot, maison Quillet, rue de Buci à Paris, 1879 (piste la plus citée, rapportée par Pierre Lacam) ; le chocolatier lyonnais Félix Bonnat. Verdict : née sans doute à plusieurs endroits.
+
+SCRIPT (B = Bob, C = Coco) — minutage estimé
+0,1  B  Ta bûche, on la brûlait !                     [gros plan ; la bûche-gâteau s'embrase à 0,15 s (FWOOSH) ; titre « D'OÙ VIENT LA BÛCHE DE NOËL ? »]
+1,9  C  Croâ ! Mon dessert brûle !                    [Coco vole au-dessus des flammes, plumes qui fument]
+3,4  B  Vite, du vin !                                [Bob verse le pichet → la flamme monte au plafond, BOUM, Bob noir de suie (2e rebondissement ~4 s)]
+4,6  B  Alors, d'où vient la bûche de Noël ?          [question à ~5 s, Bob plein de suie, panneau « ? »]
+7,0  B  Avant, c'était un vrai tronc, brûlé dans la cheminée à Noël.      [sépia : grand âtre, énorme tronc qu'on traîne]
+11,0 B  En Provence, le plus vieux et le plus jeune le portent trois fois autour de la table.   [papi + gamin, compteur 1-2-3]
+16,4 B  Puis on l'arrose de vin… comme moi tout à l'heure !               [vin versé ; clin d'œil au début]
+19,8 C  Croâ ! Toi, t'as cramé le dessert !           [retour taverne, Coco moqueur]
+22,1 B  Il brûle des jours, et on garde ses cendres porte-bonheur.        [compteur de jours, cendres dans un pot]
+26,1 B  Mais au dix-neuvième siècle, les cheminées laissent place aux poêles en fonte.   [la cheminée se mure, POP d'un poêle en fonte]
+31,3 C  Croâ ! Un tronc dans un poêle ? Ça rentre pas !                   [gag : Coco pousse un tronc dans le petit poêle]
+34,4 B  Alors la bûche saute sur la table… en gâteau !                    [la bûche bondit et devient gâteau, étincelles]
+37,5 B  Qui l'a inventée ? Paris, Lyon, Saint-Germain… tout le monde la réclame !   [carte de France, 3 épingles qui tombent]
+42,2 B  Le nom le plus cité : Antoine Charabot, pâtissier à Paris, en 1879.         [carte « CHARABOT · 1879 · le plus cité »]
+47,4 B  Mon verdict ? L'idée est née à plusieurs endroits… et tant mieux !          [tampon VERDICT, Bob croque la bûche]
+51,7 B  Et toi, ta bûche : chocolat ou marrons ? Un mot !                 [2 panneaux A/B]
+55,1 B  Envoie ça au pote qui a toujours de la place pour la bûche !      [Coco tend un téléphone]
+59,1 B  Abonne-toi, moussaillon, pour la prochaine énigme !               [bouton S'ABONNER ; fin ~63–64 s]
+
+Leçons appliquées : accroche de 5 mots avec « ta », objet qui flambe à 0,15 s, 2 rebondissements liés au sujet avant 5 s
+(le vin versé = la vraie tradition, reprise à 16 s), question dite à ~5 s (Sapin : 7,7 s, trop tard).
