@@ -34,6 +34,9 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
   pour « Lire les pensées ». Mais 0–3 s ne bouge pas (≈ 53 % à 3 s sur tous les « Imagine… ») et la 2e moitié perd
   ≈ 1 point par seconde (31 % à 20 s → 19 % à la fin). Prochain levier : l'image 0 = l'image la plus intrigante de
   l'épisode (la menace, pas le quotidien) pendant « Imagine que tu puisses… », et des plans de 2e moitié plus courts.
+- Demande du créateur (22 déc.) : plus d'action et de rebondissements, moins mou. Règle : un rebondissement
+  toutes les 3–4 s (un plan qui change la situation, pas qui la décrit), 2e moitié en action continue,
+  plans de 2–3 s, flash blanc + bruitage sur chaque coup de théâtre.
 - Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
 - Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
 - Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
@@ -52,7 +55,7 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 |---|---|---|---|
 | lun. 21 déc. | Imagine… #5 Remonter le temps (`episodes/imagine05_remonter/`) | teaser `story_1221_remonter` | postée (37,97 s ✓) : 387 vues en 12 h, 19,9 % vue en entier |
 | mar. 22 déc. | — | — | |
-| mer. 23 déc. | Imagine… #6 : pouvoir proposé en commentaire, sinon « Parler aux animaux » | teaser | |
+| mer. 23 déc. | Imagine… #6 « Parler aux animaux » : script prêt (episodes/imagine06_animaux, ≈ 42 s, ≈ 300 crédits), version « plus d'action » | teaser | |
 | jeu. 24 déc. | — | — | |
 | ven. 25 déc. | Imagine… #7 : pouvoir proposé en commentaire, sinon « Voler » | teaser | |
 | sam. 26 déc. | — | — | |
