@@ -30,6 +30,10 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Écran des cartes après l'accroche = décrochage : « Lire les pensées » (18 déc.) 66 % à 2 s, 48 % à 4 s → 37 % à 6 s
   pendant les cartes (3–5,6 s), puis une deuxième moitié solide (34 % à 10 s, 20 % à la fin, 19,9 % vue en entier).
   À partir de l'épisode 5 : pas d'écran de cartes au début, le pouvoir se voit dès l'image 0 ; les cartes peuvent revenir à la fin.
+- Sans écran de cartes, le début tient mieux : « Remonter le temps » (21 déc.) 42 % à 6 s et 39 % à 10 s, contre 37 % et 34 %
+  pour « Lire les pensées ». Mais 0–3 s ne bouge pas (≈ 53 % à 3 s sur tous les « Imagine… ») et la 2e moitié perd
+  ≈ 1 point par seconde (31 % à 20 s → 19 % à la fin). Prochain levier : l'image 0 = l'image la plus intrigante de
+  l'épisode (la menace, pas le quotidien) pendant « Imagine que tu puisses… », et des plans de 2e moitié plus courts.
 - Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
 - Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
 - Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
@@ -46,7 +50,7 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 
 | Jour | Vidéo du soir (livrée avant 19h, postée par le créateur 19h–19h30) | Story (avant midi) | Statut |
 |---|---|---|---|
-| lun. 21 déc. | Imagine… #5 Remonter le temps (`episodes/imagine05_remonter/`) | teaser `story_1221_remonter` | livrées, postées ce soir |
+| lun. 21 déc. | Imagine… #5 Remonter le temps (`episodes/imagine05_remonter/`) | teaser `story_1221_remonter` | postée (37,97 s ✓) : 387 vues en 12 h, 19,9 % vue en entier |
 | mar. 22 déc. | — | — | |
 | mer. 23 déc. | Imagine… #6 : pouvoir proposé en commentaire, sinon « Parler aux animaux » | teaser | |
 | jeu. 24 déc. | — | — | |
