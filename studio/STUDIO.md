@@ -53,7 +53,7 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 
 | Jour | Vidéo du soir (livrée avant 19h, postée par le créateur 19h–19h30) | Story (avant midi) | Statut |
 |---|---|---|---|
-| lun. 21 déc. | Imagine… #5 Remonter le temps (`episodes/imagine05_remonter/`) | teaser `story_1221_remonter` | postée (37,97 s ✓) : 387 vues en 12 h, 19,9 % vue en entier |
+| lun. 21 déc. | Imagine… #5 Remonter le temps (`episodes/imagine05_remonter/`) | teaser `story_1221_remonter` | postée (37,97 s ✓) : 500 vues en 36 h, 21,6 % vue en entier, 0 abonné |
 | mar. 22 déc. | — | — | |
 | mer. 23 déc. | Imagine… #6 « Parler aux animaux » : script prêt (episodes/imagine06_animaux, ≈ 42 s, ≈ 300 crédits), version « plus d'action » | teaser | |
 | jeu. 24 déc. | — | — | |
