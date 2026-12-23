@@ -66,7 +66,7 @@ def build(T):
     scale = lambda ws: [(t, s / T, e / T) for t, s, e in ws]
     segs = {'bob': split(scale(BOB)), 'coco': split(W.COCO)}
     order = ['bob', 'coco', 'bob', 'bob', 'bob', 'bob', 'bob', 'coco', 'bob', 'bob', 'coco', 'bob', 'bob', 'bob', 'bob', 'bob', 'bob', 'bob']
-    PAUSE = {3: 0.5, 4: 0.2, 9: 0.15, 12: 0.2, 14: 0.25, 15: 0.15}   # 3 : laisser flamber la bûche (BOUM)
+    PAUSE = {3: 0.5, 4: 0.2, 7: 0.2, 9: 0.15, 11: 0.3, 12: 0.2, 13: 0.2, 14: 0.25, 15: 0.15}   # 3 : laisser flamber la bûche (BOUM)
     CUT = {}                             # plus long silence entre la fin d'une réplique et le début de la suivante
     for who, ss in segs.items():
         env, dt = rms_env(X[who])
@@ -95,7 +95,7 @@ def build(T):
         lines.append({'a': round(t, 3), 'd': round(d, 3)}); parts.append((who, a, b, t)); t += d
     return X, src, lines, words, parts, round(t + TAIL, 2)
 SKIP = set()   # répliques retirées au montage (aucune pour l'instant)
-T = 1.0; GAP = 0.2; TAIL = 1.7
+T = 1.0; GAP = 0.2; TAIL = 2.0
 X, src, lines, words, parts, total = build(T)
 print('total à vitesse normale', total)
 if total > 64.6:

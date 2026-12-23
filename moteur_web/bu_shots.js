@@ -264,10 +264,10 @@ SH.comment = (t, lt) => { // chocolat ou marrons ? (1 mot)
   bob(t, 540, 1180, 0.72, SHRUG, 'curious', { coco: false });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const TA = wordT(15, /^chocolat/, 1.2), TB = wordT(15, /^marrons/, 1.8), TC = wordT(15, /^mot/, 2.6);
-  imgCard(285, 720, popScale(t, TA - 0.05), 'CHOCOLAT', () => { buche(0, 60, 0.75, t); chocoBar(110, -120, 0.55); });
-  imgCard(795, 720, popScale(t, TB - 0.05), 'MARRONS', () => { buche(0, 60, 0.75, t); chestnut(-80, -110, 0.8); chestnut(60, -130, 0.7); });
-  abTitle('OU', '#FFFFFF', 540, 720, 90, t, TB - 0.05, LEND(15) + 0.3);
-  abTitle('EN 1 MOT !', '#FFD93B', 540, 330, 110, t, TC - 0.1, LEND(15) + 0.3);
+  imgCard(285, 630, 0.88 * popScale(t, TA - 0.05), 'CHOCOLAT', () => { buche(0, 60, 0.75, t); chocoBar(110, -120, 0.55); });
+  imgCard(795, 630, 0.88 * popScale(t, TB - 0.05), 'MARRONS', () => { buche(0, 60, 0.75, t); chestnut(-80, -110, 0.8); chestnut(60, -130, 0.7); });
+  abTitle('OU', '#FFFFFF', 540, 630, 90, t, TB - 0.05, LEND(15) + 0.3);
+  abTitle('EN 1 MOT !', '#FFD93B', 540, 250, 110, t, TC - 0.1, LEND(15) + 0.3);
 };
 SH.share = (t, lt) => { // envoie ça au pote qui a toujours de la place pour la bûche
   abCam(560, 1000, 1.0); xmasTavern(t);
