@@ -9,7 +9,7 @@ Leçons appliquées (débrief du 22 déc. 2026) :
  - 2e moitié = action continue, plans de 2–3 s (« Remonter le temps » perdait ≈ 1 point par seconde après 20 s) ;
  - histoire autonome, fin qui boucle sur l'image 0, phrase finale f12 + « Nouveau pouvoir dans 2 jours · abonne-toi ».
 
-Voix : SCRIPT ci-dessous (audio/a01–a09.mp3, Pierre) + a10 = imagine02_futur/audio/f12.mp3.
+Voix : SCRIPT ci-dessous (audio/a01–a09.mp3, Pierre, 299 crédits) + a10 = imagine02_futur/audio/f12.mp3.
 Rendu : python3 animaux.py sortie.mp4   ·   aperçu : python3 animaux.py dossier t1,t2,..."""
 import math, os, shutil, subprocess, sys
 import numpy as np
@@ -46,18 +46,28 @@ if not os.path.exists(os.path.join(ADIR, "a10.mp3")):
 
 # repères calés sur les mots (s depuis le début du clip) : estimations à remplacer par l'horodatage ElevenLabs
 WORDS = {
-    "a02_pot": 2.6,         # « … et le pot de fleurs »
-    "a03_rattrapes": 1.9,   # « Tu le rattrapes »
-    "a04_regardent": 3.9,   # « Et te regardent »
-    "a05_cours": 2.6,       # « Cours. »
-    "a05_arrivent": 3.2,    # « Ils arrivent. »
-    "a06_rats": 2.1,        # « Les rats jaillissent »
-    "a07_fuient": 2.0,      # « Ils fuient. »
-    "a07_avec": 2.7,        # « Avec toi. »
-    "a08_mere": 2.1,        # « Ta mère. »
-    "a08_grogne": 4.3,      # « … et tu n'entends que des grognements »
+    "a02_pot": 2.56,        # « … et le pot de fleurs »
+    "a03_rattrapes": 1.6,   # le plaquage tombe sur « rattrapes » (2.08)
+    "a04_regardent": 3.6,   # « te regardent »
+    "a05_cours": 2.37,      # « Cours. »
+    "a05_arrivent": 3.16,   # « Ils arrivent. »
+    "a06_rats": 2.0,        # « Les rats jaillissent »
+    "a07_fuient": 1.84,     # « Ils fuient. »
+    "a07_avec": 2.68,       # « Avec toi. »
+    "a08_mere": 2.8,        # « Ta mère. »
+    "a08_grogne": 5.84,     # « … grognements »
 }
-CUTS = {}   # début du 1er mot de chaque morceau de sous-titre (rempli après génération des voix)
+CUTS = {  # début du 1er mot de chaque morceau de sous-titre (horodatage ElevenLabs)
+    "a01": [1.16],
+    "a02": [1.15, 2.24, 3.2],
+    "a03": [1.0, 1.84],
+    "a04": [1.32, 2.48, 3.44],
+    "a05": [1.12, 2.32, 3.16],
+    "a06": [0.64, 2.0, 2.48],
+    "a08": [1.92, 2.8, 3.76, 4.84],
+    "a07": [1.733, 2.68],
+    "a09": [2.08],
+}
 
 GLD = (1.0, 0.78, 0.30)    # couleur du pouvoir (yeux, ondes)
 hashf = T.hashf
