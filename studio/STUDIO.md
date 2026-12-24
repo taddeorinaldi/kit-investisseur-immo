@@ -37,6 +37,10 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Demande du créateur (22 déc.) : plus d'action et de rebondissements, moins mou. Règle : un rebondissement
   toutes les 3–4 s (un plan qui change la situation, pas qui la décrit), 2e moitié en action continue,
   plans de 2–3 s, flash blanc + bruitage sur chaque coup de théâtre.
+- « Parler aux animaux » (23 déc.), plus d'action : la 2e moitié perd moins vite (≈ 0,7 point/s au lieu de 1) et le
+  temps moyen monte (15,7 s), mais 0–3 s ne bouge toujours pas (51 % à 3 s) : l'action seule ne retient pas au début.
+  Prochain test (#7) : ouvrir sur un flash-forward de 2 s du moment le plus choquant (phrase la plus forte d'abord),
+  PUIS « Imagine que tu puisses… ». Le « Imagine… » en ouverture est identique à chaque épisode : il ne surprend plus.
 - Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
 - Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
 - Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
@@ -55,7 +59,7 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 |---|---|---|---|
 | lun. 21 déc. | Imagine… #5 Remonter le temps (`episodes/imagine05_remonter/`) | teaser `story_1221_remonter` | postée (37,97 s ✓) : 500 vues en 36 h, 21,6 % vue en entier, 0 abonné |
 | mar. 22 déc. | — | — | |
-| mer. 23 déc. | Imagine… #6 « Parler aux animaux » : **livrée** (39,3 s, -14,4 LUFS, 299 crédits), version « plus d'action » | story_1223 livrée | |
+| mer. 23 déc. | Imagine… #6 « Parler aux animaux » : postée (39,27 s ✓, 299 crédits) : 109 vues en 12 h, 15,7 s de moyenne, 22,8 % vue en entier, version « plus d'action » | story_1223 livrée | |
 | jeu. 24 déc. | — | — | |
 | ven. 25 déc. | Imagine… #7 : pouvoir proposé en commentaire, sinon « Voler » | teaser | |
 | sam. 26 déc. | — | — | |
