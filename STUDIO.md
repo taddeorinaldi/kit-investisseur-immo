@@ -77,7 +77,8 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Père Noël | 90 | 73 % | 54 % | 44 % | 28 % | 16 % | 11,3 s |
 | **Cerveau en compote** (3 j) | 76 | **81 %** | **74 %** | **59 %** | 35 % | 17 % | 7,8 s |
 | Boulets rouges (3 j) | 85 | 70 % | 56 % | 47 % | 33 % | **21 %** | 8,9 s |
-| Sapin (36 h) | **220** | 75 % | 54 % | 41 % | 25 % | **9 %** | 5,3 s |
+| Sapin (60 h) | 223 | 75 % | 54 % | 41 % | 25 % | **9 %** | 5,2 s |
+| **Bûche** (12 h) | **221** | **78 %** | 57 % | 47 % | **37 %** | **24 %** | **13,9 s** |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -100,6 +101,11 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - ❌ Rétention à 10 s : 9 % (contre 21 % pour Boulets).
 - 👉 **Les rebondissements doivent servir la question** (un gag lié au mystère, repris plus tard dans l'explication), et **la question doit être posée avant 6 s**.
 → Appliqué à « Bûche » : la bûche flambe à 0,15 s, Bob verse du vin à ~4 s (= la vraie tradition provençale, rappelée à 16 s), question à ~5 s.
+
+### Leçon du 24/12 (Bûche à 12 h)
+- ✅ **Meilleure rétention depuis « Code »** : 37 % à 5 s et **24 % à 10 s** (Sapin : 25 % et 9 %), puis une courbe presque plate (22 % à 20 s, 16 % à 30 s). Temps moyen **13,9 s** (×2,6 par rapport à Sapin), 21 likes (9,5 % des vues, contre 5,4 % pour Sapin), 2 enregistrements, 2,1 % vue en entier. YouTube : **1 370 vues en 12 h** (meilleur départ de la chaîne), 25 likes.
+- ❌ Toujours **43 % partis avant 2 s**. 0 commentaire malgré « chocolat ou marrons ? », 0 partage, 0 abonné. Petite chute **entre 33 s et 41 s** (16 % → 11 %) : la liste « Paris, Lyon, Saint-Germain… » et la carte, plus lentes.
+- 👉 **Ce qui a marché** : le gag d'ouverture **est** l'indice de la réponse (le vin versé sur la bûche = la vraie tradition, rappelée à 16 s), et la question arrive à 5,8 s. **À refaire pour « Réveillon »** : un gag d'accroche qui sert la réponse, la question avant 6 s, **pas de liste de noms ou de lieux**, et une fin plus courte après le verdict. Pour les commentaires, essayer une réponse en **emoji** (« Réponds 🍫 ou 🌰 »), encore plus simple qu'un mot.
 
 ### Leçon du 23/12 (Sapin à 36 h)
 - ✅ Sapin reste la meilleure portée TikTok depuis le 09/12 (**220 vues**, contre 85–101 pour les 3 précédentes).
@@ -136,6 +142,8 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Débrief du 22/12 : toujours aucun nouveau commentaire TikTok, 0 partage sur Sapin.
 - 23/12, vues YouTube totales : Saga ép. 2 1 409, Corsaires 1 367, Boulets 1 363, Pommes 1 276, Père Noël 1 273, Surnoms 1 222, Compote 1 213, Code 1 199, Lapin 1 189, **Sapin 1 172 (36 h, 9 likes)**. Quota d'analyses YouTube de Windsor encore épuisé (durée moyenne et abonnés non lus). Boucanier toujours absente des deux plateformes.
 - Débrief du 23/12 : aucun nouveau commentaire TikTok (tous ont une réponse).
+- 24/12, vues YouTube totales : **Bûche 1 370 (12 h, 25 likes)**, Saga ép. 2 1 409, Corsaires 1 367, Boulets 1 363, Sapin 1 278 (+106 en 24 h, 11 likes), Pommes 1 277, Père Noël 1 273. Quota d'analyses YouTube encore épuisé. Boucanier toujours absente des deux plateformes.
+- Débrief du 24/12 : aucun nouveau commentaire TikTok. Bûche : 99,2 % « Pour toi ».
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
@@ -158,7 +166,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | — | **Épisode spécial** « Bob contre le Capitaine fantôme » (30,9 s, mode épique, pouvoir de la Tempête) | pont d'un navire sous l'orage | v1 (21/12, 377 crédits) jugée trop statique ; v2 (essai de 10 s image par image) **jugée trop pauvre** par Taddeo le 23/12 → **mis de côté**. Le moteur canvas ne suffit pas pour ce niveau d'animation épique |
 | mar. 22/12 | — (« Bûche » reportée : voix bloquée chez ElevenLabs, rien débité) | | |
 | mer. 23/12 | D'où vient la bûche de Noël ? | taverne de Noël + grande cheminée, flash-back en Provence | **livrée** le 23/12 vers 10 h 15 (62,1 s, −14,0 LUFS, pic −2,4 dBFS) ; voix **623 crédits** (Bob 539 + Coco 84), générée le matin à la demande de Taddeo (les prises du 22/12 avaient échoué sans rien débiter) → **rien à produire ce soir**. Story `stories/2026-12-23.mp4` envoyée (sondage : « maison ou achetée ? »). Crédits restants : ~2 162 jusqu'au 27/12 |
-| jeu. 24/12 | — | | |
+| jeu. 24/12 | — | | débrief seul (pas de story ni de script) |
 | ven. 25/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |
 | sam. 26/12 | — | | |
 | dim. 27/12 | à choisir (idées § 6) | | |
