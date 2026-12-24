@@ -66,7 +66,7 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | mer. 23 déc. | Imagine… #6 « Parler aux animaux » : postée (39,27 s ✓, 299 crédits) : 109 vues en 12 h, 15,7 s de moyenne, 22,8 % vue en entier, version « plus d'action » | story_1223 livrée | |
 | jeu. 24 déc. | — | — | |
 | ven. 25 déc. | Imagine… #7 « Voler… mais seulement quand tu éternues » : NOUVEAU STYLE couleur + absurde (validé par le créateur le 24/12), script prêt (episodes/imagine07_voler/voler.py, ≈ 46 s, ≈ 333 crédits) | teaser (en couleur, ton drôle) | |
-| sam. 26 déc. | — | — | |
+| sam. 26 déc. | — (pas de vidéo) · ESSAI 3D Blender validé par le créateur : 5 s, héros qui s’envole dans une ville colorée style « jouet », 0 crédit (pip install bpy), à comparer avec la 2D | — | |
 | dim. 27 déc. | Imagine… #8 : pouvoir proposé en commentaire, sinon « Se téléporter » | teaser | |
 | lun. 28 déc. | — | — | |
 | mar. 29 déc. | Imagine… #9 : pouvoir proposé en commentaire, sinon « Être immortel » | teaser | |
