@@ -41,6 +41,10 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
   temps moyen monte (15,7 s), mais 0–3 s ne bouge toujours pas (51 % à 3 s) : l'action seule ne retient pas au début.
   Prochain test (#7) : ouvrir sur un flash-forward de 2 s du moment le plus choquant (phrase la plus forte d'abord),
   PUIS « Imagine que tu puisses… ». Le « Imagine… » en ouverture est identique à chaque épisode : il ne surprend plus.
+- Nouveau style à tester (créateur, 24 déc.) : couleurs vives de jour, histoires absurdes mais divertissantes,
+  escalade comique (une idée folle poussée jusqu'au bout), un rebondissement toutes les 2–4 s, coupes sèches.
+  Personnages colorés (episodes/imagine07_voler/style_test.py : SUN, PINK, MINT, LILA). Si #7 marche mieux que
+  la série sombre, on garde ce style pour les épisodes suivants.
 - Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
 - Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
 - Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
@@ -61,7 +65,7 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | mar. 22 déc. | — | — | |
 | mer. 23 déc. | Imagine… #6 « Parler aux animaux » : postée (39,27 s ✓, 299 crédits) : 109 vues en 12 h, 15,7 s de moyenne, 22,8 % vue en entier, version « plus d'action » | story_1223 livrée | |
 | jeu. 24 déc. | — | — | |
-| ven. 25 déc. | Imagine… #7 : pouvoir proposé en commentaire, sinon « Voler » | teaser | |
+| ven. 25 déc. | Imagine… #7 « Voler… mais seulement quand tu éternues » : NOUVEAU STYLE couleur + absurde (validé par le créateur le 24/12), script prêt (episodes/imagine07_voler/voler.py, ≈ 46 s, ≈ 333 crédits) | teaser (en couleur, ton drôle) | |
 | sam. 26 déc. | — | — | |
 | dim. 27 déc. | Imagine… #8 : pouvoir proposé en commentaire, sinon « Se téléporter » | teaser | |
 | lun. 28 déc. | — | — | |
