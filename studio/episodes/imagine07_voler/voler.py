@@ -256,8 +256,22 @@ def takeoff_frame(ctx, t, rise=0.0):
 
 
 def sc_takeoff(ctx, t, dur):
-    if t < 1.6:
+    if t < 0.62:
         takeoff_frame(ctx, t, rise=0.0)
+    elif t < 1.6:   # la caméra le suit : la ville s'éloigne, il fonce vers nous
+        u = t - 0.62
+        cam(ctx, 1.0 + 0.02 * math.sin(t * 50), 540, 960)
+        ST.sky(ctx, t)
+        z = 0.95 - 0.55 * ease(u / 0.98)
+        ctx.save(); ctx.translate(540, 1500 + 420 * u); ctx.scale(z, z); ctx.translate(-540, -GYH)
+        for dx in (-1080, 0, 1080):
+            ctx.save(); ctx.translate(dx, 0); ST.town(ctx, GYH, t); ctx.restore()
+        house(ctx, 540, GYH, 1.0, HOUSES[0], hole=1.0); ctx.restore()
+        for k in range(4):
+            cloud(ctx, 120 + 290 * k, -200 + 2300 * ((u * 1.3 + 0.27 * k) % 1.0), 1.2, 0.9)
+        ST.speed_lines(ctx, 540, 900, 16, 700)
+        flyer(ctx, 540 + 14 * math.sin(t * 40), 1130 - 60 * u, 1.7 + 0.5 * u, SUN, t, horiz=False,
+              F=face(wide=1.0, open=0.9, brow=0.6, look=(0, -0.3)))
     else:   # dans les nuages : il fait un looping, ravi
         u = t - 1.6
         cam(ctx, 1.0, 540, 960)
@@ -268,6 +282,9 @@ def sc_takeoff(ctx, t, dur):
         flyer(ctx, 0, 0, 1.15, SUN, t, horiz=True, F=face(smile=1.0, look=(0.8, 0)))
         ctx.restore()
         ST.speed_lines(ctx, 540, 1000, 8, 300, a=0.5)
+        if u < 0.55:   # deuxième éternuement : c'est lui qui le fait tourner
+            puff(ctx, 540, 1180, 1.2, 3, 1 - clamp((u - 0.3) / 0.25))
+            bubble(ctx, 540, 1190, "ATCHOUM !", 78)
 
 
 # ------------------------------------------------------------ 2. du poivre partout
@@ -412,7 +429,7 @@ def shelf(ctx):
 
 
 def balance(ctx, t, tilt):
-    ctx.save(); ctx.translate(540, 1200)
+    ctx.save(); ctx.translate(540, 1200); ctx.scale(0.85, 0.85)
     rrect(ctx, -20, -380, 40, 420, 10); fill_ink(ctx, (0.45, 0.45, 0.50), 5)
     rrect(ctx, -140, 30, 280, 40, 12); fill_ink(ctx, (0.45, 0.45, 0.50), 5)
     ctx.rotate(tilt)
@@ -526,7 +543,7 @@ def sc_moon(ctx, t, dur, lune_at=1.7):
         def inner(cc):
             space(cc, tt, moon=(540, 900, 260))
             shaker(cc, 540, 650, 0.6, 0)
-            text(cc, "IL EN RESTE 1", 540, 1040, 54, (1, 1, 0.6))
+            label(cc, "IL EN RESTE 1", 540, 1010, 54, col=(0.1, 0.08, 0.2), bg=GOLD, rot=0)
         tv(c, tt, inner)
 
     def moon(c, tt):
@@ -687,7 +704,8 @@ def build_sfx(path):
             j0 = i0
         else:
             continue
-        j0 = max(0, j0)
+        if j0 < 0:   # image 0 : pas d'inspiration, on entend tout de suite « TCHOUM »
+            full, j0 = full[-j0:], 0
         m = min(len(full), len(x) - j0)
         if m > 0:
             x[j0:j0 + m] += full[:m]
@@ -705,7 +723,7 @@ def build():
     w = {k: 0.1 + v for k, v in WORDS.items()}
     plan = [
         (sc_takeoff, 3.0, [("v01", 0.0, ["Imagine que tu puisses #voler…#", "mais seulement", "quand tu *éternues.*"])],
-         [("crash", 0.0, 0.7), ("whip", 0.3), ("pass", 1.4), ("pop", 1.7)], titles, [(0.0, "atchoum")]),
+         [("crash", 0.0, 0.7), ("whip", 0.3), ("pass", 1.4), ("pop", 1.7)], titles, [(0.0, "atchoum"), (1.6, "atchoum")]),
         (lambda c, t, d: sc_pepper(c, t, d, w["v02_dent"]), 4.0,
          [("v02", 0.05, ["Alors tu mets du poivre", "*partout.*", "Dans ton café…", "dans ton #dentifrice.#"])],
          [("tap", 0.3), ("tap", 0.5), ("tap", 0.7), ("whip", None)], None, [(-0.55, "atchoum")]),
