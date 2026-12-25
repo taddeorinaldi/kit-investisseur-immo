@@ -1,0 +1,39 @@
+« Pourquoi dit-on « réveillon » ? » — Énigme pirate n°13 (ven. 25/12, 19 h)
+Décor : un port de nuit sous la neige (lune, étoiles, horloge du port, navire à quai, guirlande de lampions), table du réveillon sur le quai ;
+flash-back sépia : un village d'autrefois la nuit (clocher), une caravelle qui arrive en Amérique ; final : feu d'artifice de la Saint-Sylvestre.
+Voix : Bob = Capitaine Bob (uiqgyPTTbqMIzt4t34Uc), Coco = Jojo (Y5gRXpOutKnKQg3SmkiA), eleven_v4, 1 prise chacun.
+Coût estimé le 25/12 à 8 h (estimate_only, 0 crédit dépensé) : Bob 526 + Coco 117 = ~643 crédits (plafond du soir ≤ 707).
+Durée estimée : ~63 s (à recaler sur la vraie voix).
+
+FAITS VÉRIFIÉS (25/12)
+- « Réveillon » vient du verbe « réveiller » (+ suffixe -on) : c'est le repas de fête qu'on prend tard dans la nuit, quand on veille au lieu de dormir
+  (Merriam-Webster, Wiktionnaire, La Langue française ; l'historien Florent Quellier, univ. d'Angers, le relie à « veiller », puis « re-veiller »).
+- Autrefois, le 24 au soir, on faisait un repas MAIGRE (ni viande ni graisse : soupe, poisson, légumes) avant la messe de minuit ;
+  « à minuit et une minute, on peut consommer de la viande » : au retour, c'est le repas GRAS = le réveillon (F. Quellier, cité par Reporterre ; N. Crétin, citée par Gault&Millau).
+- Sous l'Ancien Régime, le mot n'était pas réservé à Noël (Quellier) ; aujourd'hui on réveillonne à Noël ET à la Saint-Sylvestre (Universalis).
+- « Dinde » vient de « poule d'Inde » : les découvreurs, persuadés d'être aux Indes, ont donné « d'Inde » aux animaux du Nouveau Monde
+  (Dictionnaire de l'Académie française, « Dire, ne pas dire »). Non retenu : la dinde au mariage de Charles IX en 1570 (légende non prouvée).
+
+SCRIPT (B = Bob, C = Coco) — minutage estimé
+0,1  B  Ta dinde ? Interdite avant minuit !            [gros plan : Bob fonce sur la dinde fumante dès 0 s ; Coco lui tape la fourchette à 0,5 s (BONK) ; titre « POURQUOI DIT-ON « RÉVEILLON » ? »]
+2,4  C  Croâ ! Pose cette fourchette, goinfre !        [Coco en colère sur la dinde, l'horloge du port à 23 h 59]
+4,4  B  Minuit ! À l'abordage !                        [BONG ! la cloche sonne, flash, Bob plonge sur la dinde (2e rebondissement lié à la réponse)]
+5,8  B  Alors, pourquoi on dit « réveillon » ?         [question avant 6 s ; Bob la bouche pleine, panneau « ? »]
+8,2  B  Autrefois, le soir du 24, on mangeait maigre : soupe et poisson, pas de viande.   [sépia : village la nuit, table avec soupe + poisson, viande barrée]
+13,2 B  Puis on veillait jusqu'à la messe de minuit.                                     [villageois avec lanternes, clocher au fond]
+16,0 C  Croâ ! Avec le ventre qui gargouille !                                           [GRRR… sur un ventre]
+18,2 B  Minuit passé, on passe au repas gras : enfin la viande !                         [l'horloge passe 0 h 01, rôti qui arrive, étoiles]
+21,6 B  Ce festin de la nuit, c'est le réveillon, de « réveiller » : on mange au lieu de dormir !   [mot « RÉVEILLER » + réveil qui sonne, Bob qui mange les yeux grands ouverts]
+26,4 C  Croâ… Réveillez-moi pour le dessert…                                             [Coco s'endort en bonnet de nuit, zzz]
+29,0 B  Et la dinde ? Les explorateurs se croyaient aux Indes…                           [caravelle, panneau « LES INDES ? »]
+32,6 B  Alors cet oiseau d'Amérique, ils l'ont appelé « poule d'Inde »… la dinde !        [la dinde vivante surgit, « POULE D'INDE » → « DINDE »]
+37,0 C  Croâ ! Et moi, je viens de Rio, pas d'Inde !                                     [Coco vexé, pancarte « RIO »]
+39,6 B  Et on ne réveillonne pas qu'à Noël : on remet ça à la Saint-Sylvestre !           [retour au port, feu d'artifice]
+44,2 B  Mon verdict ? Le réveillon, c'est le festin de ceux qui ne dorment pas… et qui ont faim !   [tampon VERDICT]
+49,4 B  Et toi, au prochain réveillon : dinde ou huîtres ? Réponds avec un emoji !        [2 cartes : dinde / huîtres, « EN 1 EMOJI ! »]
+53,6 B  Envoie ça au pote qui s'endort toujours avant minuit !                           [avion en papier, Coco qui ronfle]
+57,0 B  Abonne-toi, moussaillon, pour la prochaine énigme !                              [bouton S'ABONNER ; fin ~62–63 s]
+
+Leçons appliquées (Bûche, 24/12) : le gag d'accroche sert la réponse (pas de viande avant minuit = la vraie règle, reprise à 18 s),
+2 rebondissements avant 5 s (fourchette tapée, BONG de minuit), question à ~6 s, pas de liste de noms ou de lieux,
+réponse en emoji pour les commentaires, raison de partager liée au sujet (le pote qui s'endort avant minuit).

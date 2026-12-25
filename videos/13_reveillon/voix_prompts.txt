@@ -1,0 +1,10 @@
+Consignes exactes de la voix « Réveillon » (eleven_v4, 1 prise chacune). Estimées le 25/12 à 8 h : Bob 526 + Coco 117 = 643 crédits.
+
+BOB (Capitaine Bob, uiqgyPTTbqMIzt4t34Uc) :
+[shouting] Ta dinde ? Interdite avant minuit ! [pause] [excited] Minuit ! À l'abordage ! [pause] [curious] Alors, pourquoi on dit « réveillon » ? [pause] [storytelling] Autrefois, le soir du vingt-quatre, on mangeait maigre : soupe et poisson, pas de viande. [pause] Puis on veillait jusqu'à la messe de minuit. [pause] Minuit passé, on passe au repas gras : enfin la viande ! [pause] Ce festin de la nuit, c'est le réveillon, de « réveiller » : on mange au lieu de dormir ! [pause] [mysterious] Et la dinde ? Les explorateurs se croyaient aux Indes… [pause] [amused] Alors cet oiseau d'Amérique, ils l'ont appelé « poule d'Inde »… la dinde ! [pause] Et on ne réveillonne pas qu'à Noël : on remet ça à la Saint-Sylvestre ! [pause] [confident] Mon verdict ? Le réveillon, c'est le festin de ceux qui ne dorment pas… et qui ont faim ! [pause] [cheerful] Et toi, au prochain réveillon : dinde ou huîtres ? Réponds avec un emoji ! [pause] Envoie ça au pote qui s'endort toujours avant minuit ! [pause] Abonne-toi, moussaillon, pour la prochaine énigme !
+
+COCO (Jojo, Y5gRXpOutKnKQg3SmkiA) :
+[high voice] [outraged] Croâ ! Pose cette fourchette, goinfre ! [pause] [smug] Croâ ! Avec le ventre qui gargouille ! [pause] [sleepy] Croâ… Réveillez-moi pour le dessert… [pause] [mocking] Croâ ! Et moi, je viens de Rio, pas d'Inde !
+
+Ordre des répliques (bob/coco) : bob, coco, bob, bob, bob, bob, coco, bob, bob, coco, bob, bob, coco, bob, bob, bob, bob, bob
+Si une prise reste « pending » plus de 20 min : ne pas relancer sans l'accord de Taddeo (risque de double débit).

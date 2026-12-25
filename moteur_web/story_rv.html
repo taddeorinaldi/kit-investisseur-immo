@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Story du 25/12 : teaser « Pourquoi dit-on « réveillon » ? » (13 s, sans voix, 0 crédit). Pose la question, ne donne pas la réponse.
+window.EP = { total: 13, frame: t => storyFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="pn_world.js"></script>
+<script src="cc_world.js"></script>
+<script src="br_world.js"></script>
+<script src="sa_world.js"></script>
+<script src="sa_shots.js"></script>
+<script src="bu_world.js"></script>
+<script src="rv_world.js"></script>
+<script>
+const sBob = (t, x, y, s, pose, mood, o = {}) => drawBobFigure(t, { x, y, s, pose, mood, m: 0, coco: false, hat: o.santa ? false : undefined, extra: o.santa ? () => santaHat(8, -252, 0.98, t, -0.1) : undefined });
+const REACH = pz([[-105, 95], [-122, 205]], [[170, -20], [300, -30]]);
+const T1 = 2.8, T2 = 6.0, T3 = 9.2, POP0 = 0.15, BONG = 6.3;
+function storyFrame(t) {
+  ctx.save();
+  if (t < T1) { // gros plan : Bob fonce sur la dinde… Coco lui tape sur la fourchette
+    const z = lerp(1.6, 1.4, easeOut(t / 0.6)), [sx, sy] = abShake(t, 0.55, 14, 0.3);
+    abCam(540, 1110, z, sx, sy); portNight(t, { hh: 11, mm: 58 });
+    const lunge = t < 0.55 ? easeOut(t / 0.55) : lerp(1, 0.2, clamp((t - 0.55) / 0.3, 0, 1));
+    sBob(t, 360 + 60 * lunge, 1250, 0.95, REACH, t < 0.55 ? 'smug' : 'shock');
+    quayTable(t, 600, 1290, 820); roastTurkey(660, 1270, 0.75, t);
+    const cx = lerp(980, 760, clamp((t - 0.3) / 0.25, 0, 1)), cy = 1010 + Math.sin(t * 16) * 10; drawCocoTalk(t, cx, cy, 0.58, t > 0.55 && t < 1.6 && (t * 7) % 1 < 0.5 ? 0.9 : 0);
+    abFlash(620, 1120, t, 0.55, 0.8);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > 0.6) stampText(t, 0.6, 540, 1440, 'PAS AVANT MINUIT !', 720);
+  } else if (t < T2) { // l'horloge du port : 23 h 59… le ventre de Bob gargouille
+    const u = (t - T1) / (T2 - T1); abCam(820, lerp(780, 840, u), lerp(1.9, 1.75, u)); portNight(t, { hh: 11, mm: 59, towerS: 0.62 });
+    const tick = Math.floor((t - T1) * 2) % 2; ctx.setTransform(1, 0, 0, 1, 0, 0);
+    caption(tick ? 'TIC…' : 'TAC…', '#FFFFFF', tick ? 300 : 780, 1250, 90, 1, 1);
+    caption('23 H 59', '#FFD93B', 540, 1440, 110, popScale(t, T1 + 0.2), 1);
+  } else if (t < T3) { // BONG ! minuit : Bob plonge sur la dinde, Coco dort déjà
+    const [sx, sy] = abShake(t, BONG, 22, 0.5); abCam(560, 1040, 1.25, sx, sy);
+    const mid = t > BONG; portNight(t, { hh: mid ? 12 : 11, mm: mid ? 0 : 59, ring: mid ? 1 : 0 });
+    const dive = mid ? easeOut((t - BONG) / 0.35) : 0;
+    sBob(t, 330 + 180 * dive, 1250 - 40 * dive, 0.9, mid ? UP : NERVOUS, mid ? 'happy' : 'worried');
+    quayTable(t, 600, 1290, 820); roastTurkey(660, 1270, 0.75, t, { bite: mid ? clamp((t - BONG - 0.4) / 0.4, 0, 1) : 0 });
+    drawCocoTalk(t, 920, 1150, 0.5, 0); nightcap(920, 1060, 0.6, t, -0.2); zzz(990, 1000, t);
+    abFlash(880, 600, t, BONG, 1.6);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (mid) stampText(t, BONG + 0.05, 540, 1440, 'BONG ! MINUIT !', 640);
+  } else { // la question + CE SOIR 19H
+    abCam(560, 1060, 1.05 + 0.02 * (t - T3)); portNight(t, { hh: 12, mm: 1 });
+    sBob(t, 360, 1250, 0.85, SHRUG, 'curious', { santa: true });
+    quayTable(t, 600, 1290, 820); roastTurkey(660, 1270, 0.72, t, { bite: 1 });
+    drawCocoTalk(t, 900, 1150, 0.5, 0); nightcap(900, 1060, 0.6, t, -0.2); zzz(970, 1000, t);
+  }
+  ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if ([T1, T2, T3].some(a => t >= a && t - a < 1 / 30)) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, 1080, 1920); }
+  boxCard([['POURQUOI DIT-ON', '#FFFFFF', 66], ['« RÉVEILLON » ?', '#FFD93B', 78]], t, -99, T1 - 0.1, 'Énigme pirate n°13');
+  if (t >= T2 && t < T3) caption('TU SAIS POURQUOI ?', '#FFFFFF', 540, 1700, 80, popScale(t, T2), 1);
+  if (t >= T3) {
+    const k = backOut(clamp((t - T3) / 0.35, 0, 1)), pulse = 1 + 0.04 * Math.sin((t - T3) * 7);
+    ctx.save(); ctx.translate(540, 420); ctx.scale(k * pulse, k * pulse); ctx.rotate(-0.04);
+    rr(-470, -190, 940, 380, 40); fs('#d3202b', OUT, 12);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = '900 150px Pop'; ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.strokeText('CE SOIR', 0, -60); ctx.fillStyle = '#FFFFFF'; ctx.fillText('CE SOIR', 0, -60);
+    ctx.font = '900 130px Pop'; ctx.strokeText('· 19H ·', 0, 95); ctx.fillStyle = '#FFD93B'; ctx.fillText('· 19H ·', 0, 95);
+    ctx.restore();
+    caption('POURQUOI DIT-ON', '#FFFFFF', 540, 1560, 76, popScale(t, T3 + 0.5), 1);
+    caption('« RÉVEILLON » ?', '#FFD93B', 540, 1650, 84, popScale(t, T3 + 0.6), 1);
+    caption('Énigme pirate n°13', '#FFD93B', 540, 1780, 56, popScale(t, T3 + 0.8), 1);
+  }
+}
+window.STORY_SFX = (function () {
+  const E = [], add = (k, t, g) => E.push([k, +t.toFixed(3), g]);
+  add('whoosh', 0, 0.18); add('thudbig', 0.55, 0.22); add('squawk', 0.5, 0.16); add('pop', 0.6, 0.2); add('flutter', 0.35, 0.1); add('bells', 0.4, 0.06);
+  add('whoosh', T1, 0.15); for (let i = 0; i < 6; i++) add('tick', T1 + 0.25 + i * 0.5, 0.18);
+  add('whoosh', T2, 0.15); add('boom', BONG, 0.1); add('ding', BONG, 0.3); add('ding', BONG + 0.7, 0.22); add('ding', BONG + 1.4, 0.16); add('thudbig', BONG + 0.35, 0.2); add('pop', BONG + 0.05, 0.16);
+  add('whoosh', T3, 0.15); add('thudbig', T3 + 0.05, 0.3); add('ding', T3 + 0.5, 0.2); add('bells', T3 + 0.3, 0.1); add('pop', T3 + 0.6, 0.14);
+  return { total: 13, off: 0, events: E, music: { from: 0, to: 12.6, bpm: 104, gain: 0.09 } };
+})();
+</script>
+<script>window.EP.total = 13;</script>
+<script src="engine.js"></script>
+</body></html>

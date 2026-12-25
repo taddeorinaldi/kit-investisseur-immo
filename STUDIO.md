@@ -78,7 +78,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | **Cerveau en compote** (3 j) | 76 | **81 %** | **74 %** | **59 %** | 35 % | 17 % | 7,8 s |
 | Boulets rouges (3 j) | 85 | 70 % | 56 % | 47 % | 33 % | **21 %** | 8,9 s |
 | Sapin (60 h) | 223 | 75 % | 54 % | 41 % | 25 % | **9 %** | 5,2 s |
-| **Bûche** (12 h) | **221** | **78 %** | 57 % | 47 % | **37 %** | **24 %** | **13,9 s** |
+| **Bûche** (36 h) | **225** | **78 %** | 57 % | 47 % | **37 %** | **25 %** | **13,8 s** |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -144,6 +144,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Débrief du 23/12 : aucun nouveau commentaire TikTok (tous ont une réponse).
 - 24/12, vues YouTube totales : **Bûche 1 370 (12 h, 25 likes)**, Saga ép. 2 1 409, Corsaires 1 367, Boulets 1 363, Sapin 1 278 (+106 en 24 h, 11 likes), Pommes 1 277, Père Noël 1 273. Quota d'analyses YouTube encore épuisé. Boucanier toujours absente des deux plateformes.
 - Débrief du 24/12 : aucun nouveau commentaire TikTok. Bûche : 99,2 % « Pour toi ».
+- Débrief du 25/12 : Bûche à 36 h = **225 vues TikTok (+4 en 24 h : une seule vague, comme toujours)**, 13,8 s de moyenne, rétention inchangée (25 % à 10 s, 22 % à 20 s, 17 % à 30 s, 12 % à 40 s), 97,9 % « Pour toi ». Aucun nouveau commentaire. YouTube : quota Windsor épuisé (relu demain).
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
@@ -167,6 +168,6 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | mar. 22/12 | — (« Bûche » reportée : voix bloquée chez ElevenLabs, rien débité) | | |
 | mer. 23/12 | D'où vient la bûche de Noël ? | taverne de Noël + grande cheminée, flash-back en Provence | **livrée** le 23/12 vers 10 h 15 (62,1 s, −14,0 LUFS, pic −2,4 dBFS) ; voix **623 crédits** (Bob 539 + Coco 84), générée le matin à la demande de Taddeo (les prises du 22/12 avaient échoué sans rien débiter) → **rien à produire ce soir**. Story `stories/2026-12-23.mp4` envoyée (sondage : « maison ou achetée ? »). Crédits restants : ~2 162 jusqu'au 27/12 |
 | jeu. 24/12 | — | | débrief seul (pas de story ni de script) |
-| ven. 25/12 | Pourquoi dit-on « réveillon » ? | port de nuit | à faire |
+| ven. 25/12 | Pourquoi dit-on « réveillon » ? | port de nuit sous la neige (horloge du port), flash-back sépia (village, caravelle), feu d'artifice | **script prêt** (débrief du 25/12, `videos/13_reveillon/script.txt`, ~63 s, faits vérifiés) ; voix estimée **~643 crédits** (Bob 526 + Coco 117 ; plafond ≤ 707), consignes exactes dans `voix_prompts.txt` ; décor `rv_world.js` ; story `stories/2026-12-25.mp4` envoyée (sondage : « tu tiens jusqu'à minuit ? »). Crédits restants : 2 162 jusqu'au 27/12 à 19 h 41 |
 | sam. 26/12 | — | | |
 | dim. 27/12 | à choisir (idées § 6) | | |
