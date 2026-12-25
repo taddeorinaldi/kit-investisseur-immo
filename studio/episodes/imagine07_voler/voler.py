@@ -46,19 +46,13 @@ SCRIPT = {
 if not os.path.exists(os.path.join(ADIR, "v10.mp3")):
     shutil.copy(os.path.join(STUDIO, "episodes", "imagine02_futur", "audio", "f12.mp3"), os.path.join(ADIR, "v10.mp3"))
 
-# repères (s depuis le début du clip) — estimations, à caler sur l'horodatage ElevenLabs
-WORDS = {
-    "v02_dent": 3.4,      # « dans ton dentifrice »
-    "v03_ville": 2.2,     # « Puis toute la ville »
-    "v04_avions": 3.6,    # « Les avions »
-    "v05_or": 3.5,        # « Il vaut plus cher que l'or »
-    "v06_voleurs": 2.5,   # « Les voleurs »
-    "v07_lune": 1.7,      # « sur la Lune »
-    "v08_premier": 2.6,   # « Tu arrives le premier »
-    "v08_gueri": 4.3,     # « Et là… ton rhume est guéri »
-    "v09_chat": 3.4,      # « jusqu'à ce qu'un chat »
-}
-CUTS = {}
+# repères (s depuis le début du clip), calés sur l'horodatage des mots ElevenLabs
+WORDS = {"v02_dent": 3.28, "v03_ville": 1.84, "v04_avions": 3.28, "v05_or": 3.04, "v06_voleurs": 2.12, "v07_lune": 1.92,
+         "v08_premier": 2.52, "v08_gueri": 4.48, "v09_chat": 3.85}
+# début de chaque sous-titre (sauf le premier)
+CUTS = {"v01": [1.90, 2.60], "v02": [1.36, 2.08, 3.32], "v03": [0.96, 1.84, 2.80], "v04": [1.60, 2.16, 3.28, 3.84],
+        "v05": [1.12, 2.16, 3.04, 3.84], "v06": [1.00, 2.12, 2.72], "v07": [1.92], "v08": [1.36, 2.52, 3.80, 4.48],
+        "v09": [1.60, 3.52, 4.36]}
 AN.SCRIPT, AN.ADIR, AN.CUTS = SCRIPT, ADIR, CUTS   # lay() lit ces trois-là
 
 FU.ADIR = ADIR
@@ -288,7 +282,33 @@ def sc_takeoff(ctx, t, dur):
 
 
 # ------------------------------------------------------------ 2. du poivre partout
-def sc_pepper(ctx, t, dur, dent_at=3.4):
+def sc_pepper(ctx, t, dur, dent_at=3.4, chat_at=1.0, cafe_at=2.05):
+    def shower(c, tt):   # il se secoue deux poivriers sur la tête, il en pleut partout
+        cam(c, 1.25, 540, 1000)
+        kitchen(c)
+        a = 0.35 * math.sin(tt * 32)
+        J = draw_char(c, 540, 1180, pose(arm_l=(-2.35 - 0.4 * a, -0.2), arm_r=(2.35 - 0.4 * a, 0.2), leg_l=(0.25, 0.1), leg_r=(-0.25, 0.1)),
+                      SUN, face(smile=1.0, wide=0.6, look=(0, -0.7)), f=1, s=1.3)
+        for k, h in enumerate(("arm_l", "arm_r")):
+            hx, hy = J[h]
+            hx += (hx - 540) * 0.55; hy -= 30
+            shaker(c, hx, hy, 0.75, PI + a + 0.3 * (k - 0.5))
+            grains(c, hx, hy + 60, tt + k, 45, 160)
+        for k in range(6):
+            grains(c, 120 + 170 * k, 420 + 90 * (k % 2), tt + 0.3 * k, 26, 170)
+
+    def on_cat(c, tt):   # même le chat y passe
+        cam(c, 1.35, 540, 1080)
+        kitchen(c)
+        hop = clamp((tt - 0.5) / 0.35)
+        cat(c, 540, 1285 - 1000 * hop * hop, 1.5, tt * 3, f=1)
+        sh = math.sin(tt * 34) * 0.3
+        shaker(c, 540, 700, 1.0, PI + sh)
+        grains(c, 540, 770, tt, 50, 90)
+        if hop > 0:
+            puff(c, 540, 1240, 0.9, 1, 1 - 0.5 * hop)
+            bubble(c, 540, 1235, "TCHI !", 64)
+
     def coffee(c, tt):
         cam(c, 1.6, 540, 1050)
         kitchen(c)
@@ -322,7 +342,7 @@ def sc_pepper(ctx, t, dur, dent_at=3.4):
             puff(c, 540, 1090, 1.0, 2)
             bubble(c, 540, 1090, "ATCHOUM !", 60)
 
-    cut(ctx, t, [(0, coffee), (dent_at, brush)])
+    cut(ctx, t, [(0, shower), (chat_at, on_cat), (cafe_at, coffee), (dent_at, brush)])
     flash(ctx, t, dur - 0.55)
 
 
@@ -615,8 +635,9 @@ def sc_stuck(ctx, t, dur, chat_at=3.4):
         draw_char(c, 430, 1100 - 60, pose(leg_l=(1.4, 1.5), leg_r=(1.3, 1.5), arm_l=(1.0, 1.2), arm_r=(0.6, 1.6),
                                           lean=0.15), SUN, face(look=(0.7, -0.6), brow=0.4, blink=blinkv(tt, [1.1, 2.6])),
                   f=1, s=1.1)
-        if int(tt * 2) % 2 == 0 and tt > 1.0:
-            text(c, "Ah… ah… ?", 430, 640, 54, (1, 1, 1))
+        for k, (t0, j) in enumerate(((0.3, "JOUR 1"), (1.3, "JOUR 47"), (2.2, "JOUR 365"))):   # le temps passe…
+            if t0 <= tt < (1.3, 2.2, 99)[k]:
+                label(c, j, 430, 620, 62, col=(0.1, 0.08, 0.2), bg=GOLD, a=pop_a(tt, t0, 0.1))
 
     def kitty(c, tt):
         T_ = tt + chat_at
@@ -724,9 +745,9 @@ def build():
     plan = [
         (sc_takeoff, 3.0, [("v01", 0.0, ["Imagine que tu puisses #voler…#", "mais seulement", "quand tu *éternues.*"])],
          [("crash", 0.0, 0.7), ("whip", 0.3), ("pass", 1.4), ("pop", 1.7)], titles, [(0.0, "atchoum"), (1.6, "atchoum")]),
-        (lambda c, t, d: sc_pepper(c, t, d, w["v02_dent"]), 4.0,
+        (lambda c, t, d: sc_pepper(c, t, d, w["v02_dent"]), 5.15,
          [("v02", 0.05, ["Alors tu mets du poivre", "*partout.*", "Dans ton café…", "dans ton #dentifrice.#"])],
-         [("tap", 0.3), ("tap", 0.5), ("tap", 0.7), ("whip", None)], None, [(-0.55, "atchoum")]),
+         [("tap", 0.15), ("tap", 0.35), ("tap", 0.55), ("whip", 1.0), ("pop", 1.55), ("tap", 2.3), ("tap", 2.5), ("whip", None)], None, [(-0.55, "atchoum")]),
         (lambda c, t, d: sc_commute(c, t, d, w["v03_ville"]), 3.6,
          [("v03", 0.05, ["Tu vas au travail", "*en volant.*", "Puis #toute la ville#", "fait pareil."])],
          [("pass", 0.2), ("pop", w["v03_ville"]), ("pass", w["v03_ville"] + 0.4)], None,
@@ -753,7 +774,7 @@ def build():
         (lambda c, t, d: sc_stuck(c, t, d, w["v09_chat"]), 5.4,
          [("v09", 0.05, ["Coincé sur la Lune.", "Plus un seul éternuement…", "jusqu'à ce qu'*un chat*",
                          "s'assoie #à côté de toi.#"])],
-         [("pop", w["v09_chat"] + 0.4), ("heart", w["v09_chat"] + 0.5, 5.4)], None, []),
+         [("tap", 0.3), ("tap", 1.3), ("tap", 2.2), ("pop", w["v09_chat"] + 0.4), ("heart", w["v09_chat"] + 0.5, 5.4)], None, []),
         (sc_loop, 3.3, [("v10", 0.25, ["Alors…", "tu le choisirais *quand même ?*"])],
          [("whip", 0.4), ("pass", 0.8), ("crash", 2.3 + 0.2, 0.7)], titles_end, [(0.35, "atchoum")]),
     ]
@@ -801,4 +822,10 @@ FU.ADIR = ADIR
 if __name__ == "__main__":
     if len(sys.argv) > 2:
         os.makedirs(sys.argv[1], exist_ok=True)
+    else:   # musique joyeuse synthétisée (0 crédit), un peu plus présente que l'ancienne nappe sombre
+        import subprocess, tempfile
+        sys.path.insert(0, STUDIO)
+        import musique_joyeuse
+        FU.MUSIC = os.path.join(tempfile.mkdtemp(), "musique.wav")
+        subprocess.run([sys.executable, musique_joyeuse.__file__, FU.MUSIC, f"{TOTAL + 1:.2f}"], check=True)
     FU.main()

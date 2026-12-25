@@ -41,6 +41,7 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
   temps moyen monte (15,7 s), mais 0–3 s ne bouge toujours pas (51 % à 3 s) : l'action seule ne retient pas au début.
   Prochain test (#7) : ouvrir sur un flash-forward de 2 s du moment le plus choquant (phrase la plus forte d'abord),
   PUIS « Imagine que tu puisses… ». Le « Imagine… » en ouverture est identique à chaque épisode : il ne surprend plus.
+- Voix avec balise ([excited]…) : l'horodatage du 1er mot peut être faux (balise comptée comme un mot) ; vérifier l'enveloppe sonore avant de couper le début d'un clip.
 - Le héros ne doit JAMAIS quitter l'écran dans les 3 premières secondes (pas de décor vide) : 2–3 plans dans les 2 premières secondes (débrief du 25 déc. : ≈ 50 % de départs avant 3 s sur toutes les vidéos).
 - Nouveau style à tester (créateur, 24 déc.) : couleurs vives de jour, histoires absurdes mais divertissantes,
   escalade comique (une idée folle poussée jusqu'au bout), un rebondissement toutes les 2–4 s, coupes sèches.
@@ -64,9 +65,9 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 |---|---|---|---|
 | lun. 21 déc. | Imagine… #5 Remonter le temps (`episodes/imagine05_remonter/`) | teaser `story_1221_remonter` | postée (37,97 s ✓) : 500 vues en 36 h, 21,6 % vue en entier, 0 abonné |
 | mar. 22 déc. | — | — | |
-| mer. 23 déc. | Imagine… #6 « Parler aux animaux » : postée (39,27 s ✓, 299 crédits) : 109 vues en 36 h (bloquée depuis 12 h), 15,6 s de moyenne, 22,7 % vue en entier, 50 % à 3 s, version « plus d'action » | story_1223 livrée | |
+| mer. 23 déc. | Imagine… #6 « Parler aux animaux » : postée (39,27 s ✓, 299 crédits) : 112 vues en 48 h (bloquée depuis 12 h), 15,6 s de moyenne, 22,7 % vue en entier, 50 % à 3 s, version « plus d'action » | story_1223 livrée | |
 | jeu. 24 déc. | — | — | |
-| ven. 25 déc. | Imagine… #7 « Voler… mais seulement quand tu éternues » : NOUVEAU STYLE couleur + absurde (validé par le créateur le 24/12), script + scènes prêts et vérifiés (episodes/imagine07_voler/voler.py, ≈ 46 s, devis 338 crédits, voix v01–v09 à générer) | story_1225_voler livrée (11,5 s, 0 crédit, musique studio/musique_joyeuse.py) | |
+| ven. 25 déc. | Imagine… #7 « Voler… mais seulement quand tu éternues » : NOUVEAU STYLE couleur + absurde (validé par le créateur le 24/12), rendu en cours (episodes/imagine07_voler/voler.py, ≈ 42,4 s, 336 crédits réels), musique joyeuse synthétisée | story_1225_voler livrée (11,5 s, 0 crédit, musique studio/musique_joyeuse.py) | |
 | sam. 26 déc. | — (pas de vidéo) · ESSAI 3D Blender : NOTRE bonhomme en 3D et en couleurs (PAS de style manga, choix du créateur le 24/12), 5 s d’envol, à partir de episodes/essai3d_blender/notre_style_test.py, 0 crédit. Personnage VALIDÉ par le créateur : ne rien changer (cheveux compris) ; seul le décor du fond peut être enrichi (collines, arbres) | — | |
 | dim. 27 déc. | Imagine… #8 : pouvoir proposé en commentaire, sinon « Se téléporter » | teaser | |
 | lun. 28 déc. | — | — | |
