@@ -314,13 +314,13 @@ def sc_pepper(ctx, t, dur, dent_at=3.4):
             rrect(c, hx, hy - 10, 150, 20, 8); fill_ink(c, (0.35, 0.75, 0.95), 4)
             rrect(c, hx - 10, hy - 22, 40, 26, 8); fill_ink(c, (0.98, 0.98, 0.98), 4)
             grains(c, hx + 10, hy - 30, T_, 14, 20)
-            text(c, "Ah… ah…", 760, 560, 54, (0.2, 0.2, 0.25), alpha=pop_a(T_, dent_at + 0.4))
+            text(c, "Ah… ah…", 420, 640, 50, (0.2, 0.2, 0.25), alpha=pop_a(T_, dent_at + 0.4))
         else:
             u = T_ - sneeze
             flyer(c, 540, 1180 - 2600 * u * u - 600 * u, 1.3, SUN, T_, horiz=False,
                   F=face(wide=1.0, open=0.6, look=(0, -0.8)))
-            puff(c, 540, 1380, 1.6, 2)
-            bubble(c, 540, 1380, "ATCHOUM !", 80)
+            puff(c, 540, 1090, 1.0, 2)
+            bubble(c, 540, 1090, "ATCHOUM !", 60)
 
     cut(ctx, t, [(0, coffee), (dent_at, brush)])
     flash(ctx, t, dur - 0.55)
