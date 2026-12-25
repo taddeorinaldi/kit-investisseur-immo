@@ -64,7 +64,7 @@ body { font-family: 'Nunito'; color: #2a2118; -webkit-print-color-adjust: exact;
 .title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.15in; }
 .title h1 { margin: 0; font: 900 34pt/1.05 'Pop'; color: #c8202e; } .title h2 { margin: 0; font: 900 18pt 'SignSC'; color: #1b1b1b; } .title p { margin: 0; font: 700 12pt 'Nunito'; color: #7a5a3a; }
 """
-pages = ['<div class="page odd"><div class="cream"></div><div class="trim"><div class="title"><div class="medal" style="width:2.2in;height:2.2in;background:#ffd27a"><img src="art/bc/bob.png"></div><h1>LES ÉNIGMES<br>DU CAPITAINE BOB</h1><h2>Pourquoi dit-on… ?</h2><p>Maquette d\'essai : 2 doubles pages (8–12 ans)</p></div></div></div>']
+pages = ['<div class="page odd"><div class="cream"></div><div class="trim"><div class="title"><div class="medal" style="width:2.2in;height:2.2in;background:#ffd27a"><img src="art/bc/bob.png"></div><h1>LES ÉNIGMES<br>DU CAPITAINE BOB</h1><h2>Pourquoi dit-on… ?</h2><p>Maquette d\'essai : 2 doubles pages</p></div></div></div>']
 pn = 2
 for e in E:
     long = ' long' if len(e['q2']) > 18 else ''

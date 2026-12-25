@@ -23,7 +23,7 @@ body {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; font-famil
 .rib {{ display: inline-block; margin-top: 0.1in; font: 900 20pt 'SignSC'; color: #fff; background: #c8202e; border: 4px solid #1b1b1b; border-radius: 8px; padding: 0.02in 0.25in 0.06in; transform: rotate(-2deg); }}
 .age {{ position: absolute; left: 0.45in; bottom: 0.55in; width: 1.35in; height: 1.35in; border-radius: 50%; background: #FFD93B; border: 5px solid #1b1b1b; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-10deg); font-family: 'Pop'; font-weight: 900; color: #1b1b1b; }}
 .age .x {{ font-size: 23pt; line-height: 1; }} .age .y {{ font-size: 13pt; line-height: 1; }}
-.band {{ position: absolute; right: 0.5in; bottom: 0.6in; background: rgba(22,24,38,.88); border: 4px solid #111; border-radius: 0.2in; padding: 0.1in 0.22in; font: 800 13pt 'Pop'; color: #fff; text-align: center; }}
+.band {{ position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 0.6in; background: rgba(22,24,38,.88); border: 4px solid #111; border-radius: 0.2in; padding: 0.1in 0.22in; font: 800 13pt 'Pop'; color: #fff; text-align: center; }}
 .band b {{ color: #FFD93B; font-weight: 900; }}
 .card {{ position: absolute; left: 0.75in; top: 0.75in; width: 7.0in; background: #fff6e0; border: 5px solid #1b1b1b; border-radius: 0.3in; padding: 0.35in 0.4in 0.3in 0.4in; font-size: 14pt; line-height: 1.42; font-weight: 700; color: #2a2118; }}
 .card p {{ margin: 0 0 0.12in; }} .card b {{ font-weight: 900; color: #c8202e; }} .card .ahoy {{ font: 900 22pt 'Pop'; color: #c8202e; margin-bottom: 0.08in; }}
@@ -40,7 +40,6 @@ body {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; font-famil
 <div class="back"><div class="card">{blurb}</div><div class="coco"><img src="art/bc/coco.png"></div><div class="brand">Histoires de Bob<i>Personnage fictif, faits réels.</i></div><div class="pol" style="left:1.1in;top:4.0in;transform:rotate(-5deg)"><img src="art/bc/main.png"><span>D'où vient « boucanier » ?</span></div><div class="pol" style="left:4.55in;top:3.95in;transform:rotate(4deg)"><img src="art/br/main.png"><span>Tirer à boulets rouges ?</span></div></div>
 <div class="spine"></div>
 <div class="front"><img class="art" src="art/couv/cover.png"><div class="ttl"><div class="a">LES ÉNIGMES</div><div class="b">DU CAPITAINE BOB</div><div class="rib">{fr("Pourquoi dit-on… ?")}</div></div>
-<div class="age"><span class="y">de</span><span class="x">8–12</span><span class="y">ans</span></div>
 <div class="band"><b>20 énigmes</b> de pirate<br>Vraies histoires · Quiz</div></div>
 </div></body></html>"""
 open('couverture.html', 'w').write(html); print(f'{PAGES} pages -> tranche {SPINE:.4f} in, largeur totale {W:.4f} in')
