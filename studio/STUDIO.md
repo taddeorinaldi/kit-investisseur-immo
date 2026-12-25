@@ -14,6 +14,18 @@ Tout est procédural (pycairo + numpy + PIL + ffmpeg) : **seules les voix coûte
 
 Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /tmp/x.mp4 t1,t2,...` (planche de contrôle).
 
+## NOUVELLE FORMULE (créateur, 25 déc., après « Voler ») — prioritaire sur les règles plus anciennes
+- **Fini les pouvoirs, « Imagine que tu puisses… » et « Alors… tu le choisirais quand même ? »** (ne plus utiliser f12.mp3).
+- **Mini-séries absurdes de 3 ou 4 épisodes**, même genre et même rythme que « Voler » (episodes/imagine07_voler/voler.py) :
+  couleurs vives, escalade comique, un plan toutes les 1–2 s, un rebondissement toutes les 2–4 s, musique joyeuse, récit en « tu ».
+- Chaque épisode doit se comprendre SEUL dès l'image 0 (« Partie 2 » du métro : 5,7 % vue en entier) : ouvrir sur l'image la
+  plus folle de l'épisode, contexte en une demi-phrase drôle, jamais de « Dans l'épisode précédent » ni de « Partie 2 » en gros ;
+  numéro en petit dans le titre (ex. « LE CHAT PRÉSIDENT · 2/4 »).
+- Fin : une vraie chute PUIS une image de suspense d'1–2 s qui lance l'épisode suivant ; en petit « La suite dans 2 jours · abonne-toi »
+  (dernier épisode : fin complète, « Nouvelle histoire dans 2 jours · abonne-toi »). Toujours pas de « FIN… ou pas ? ».
+- Légende : finir par une question sur l'histoire (« À ton avis, il fait quoi ensuite ? 👇 »), pas sur les pouvoirs.
+- Une idée proposée en commentaire peut devenir un gag de l'épisode suivant ou la prochaine série.
+
 ## Règles éditoriales (demandées par le créateur)
 - Répondre en **français**.
 - Style stickman blanc à tête ronde, minimaliste, **jamais enfantin**.
@@ -49,8 +61,8 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
   Personnages colorés (episodes/imagine07_voler/style_test.py : SUN, PINK, MINT, LILA). Si #7 marche mieux que
   la série sombre, on garde ce style pour les épisodes suivants.
 - Durée cible 40–55 s, changements de plan fréquents, fin qui boucle sur le début.
-- Jamais « FIN… ou pas ? ». Une nouvelle histoire à chaque vidéo.
-- Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
+- Jamais « FIN… ou pas ? ».
+- (ARRÊTÉE le 25 déc.) Série « Imagine… » : 4 cartes de pouvoirs au début (horloge, œil, silhouette pointillée, ondes), récit à la 2e personne, action + suspense, **contrepartie révélée à la fin**, dernière phrase « Alors… tu le choisirais quand même ? ».
 
 ## Voix (ElevenLabs, eleven_v4, generations_count 1, estimate_only d'abord)
 - Narrateur à partir de l'épisode 2 : **Pierre** `tNzBzSLJ9eF9PpvcnIms` (français de France, documentaire, mystérieux).
@@ -70,18 +82,29 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | jeu. 24 déc. | — | — | |
 | ven. 25 déc. | Imagine… #7 « Voler… mais seulement quand tu éternues » : NOUVEAU STYLE couleur + absurde (validé par le créateur le 24/12), **livrée** (episodes/imagine07_voler/voler.py, ≈ 42,4 s, 336 crédits réels), musique joyeuse synthétisée | story_1225_voler livrée (11,5 s, 0 crédit, musique studio/musique_joyeuse.py) | |
 | sam. 26 déc. | — (pas de vidéo) · ESSAI 3D Blender : NOTRE bonhomme en 3D et en couleurs (PAS de style manga, choix du créateur le 24/12), 5 s d’envol, à partir de episodes/essai3d_blender/notre_style_test.py, 0 crédit. Personnage VALIDÉ par le créateur : ne rien changer (cheveux compris) ; seul le décor du fond peut être enrichi (collines, arbres) | — | |
-| dim. 27 déc. | Imagine… #8 : pouvoir proposé en commentaire, sinon « Se téléporter » | teaser | |
+| dim. 27 déc. | Mini-série A 1/4 « Mon chat est président » : le chat est élu | teaser | choix de la série proposé au créateur le 25/12 ; sans réponse : série A |
 | lun. 28 déc. | — | — | |
-| mar. 29 déc. | Imagine… #9 : pouvoir proposé en commentaire, sinon « Être immortel » | teaser | |
+| mar. 29 déc. | Mini-série A 2/4 : ses lois absurdes | teaser | |
 | mer. 30 déc. | — | — | |
-| jeu. 31 déc. | Imagine… #10 : pouvoir proposé en commentaire, sinon « Contrôler les rêves » | teaser | |
+| jeu. 31 déc. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
 | ven. 1er janv. | — (prolonger le tableau d'une semaine, un jour sur deux) | — | |
+| sam. 2 janv. | Mini-série A 4/4 : le chat démissionne (fin complète) | teaser | |
+
+### Mini-série A « Mon chat est président » (4 épisodes)
+1. Ton chat (le roux de « Voler ») marche sur ton téléphone et s'inscrit à l'élection. Il ne promet rien : il gagne avec 99 %.
+   Suspense : première décision, il appuie sur le gros bouton rouge.
+2. Le bouton rouge : la sieste devient obligatoire. Les croquettes remplacent l'argent, les cartons deviennent des logements de luxe.
+   Suspense : dans la nuit, des milliers d'yeux… les chiens.
+3. Les chiens font la révolution. L'armée du chat a une seule arme : le laser. Quelqu'un lance une balle, la guerre s'arrête.
+   Suspense : le chat a disparu, il reste son collier.
+4. Tout le pays le cherche. Il était sur ton lit depuis le début. Il démissionne, et choisit son remplaçant : toi.
+### Séries proposées en alternative
+- B « Mon frigo a fugué » (3 épisodes) : il part en vacances, tous les objets de la maison le suivent, il faut négocier avec le grille-pain.
+- C « La Lune est tombée dans mon jardin » (4 épisodes) : elle veut rester, tout le monde veut la récupérer, il faut la remonter.
 
 - Le jour d'une vidéo : le débrief de 7h47 écrit le script et les scènes (0 crédit), la story de 10h41 fait le teaser,
   la tâche de 17h23 génère les voix, rend, vérifie et livre. Mettre « livrée » + coût réel dans le tableau.
-- Fin de chaque « Imagine… » : garder la phrase f12, et afficher en petit pendant les 2,5 dernières secondes
-  « Nouveau pouvoir dans 2 jours · abonne-toi » (0 abonné gagné depuis le 15 déc. malgré 20–29 % de vue en entier).
-  Légende : finir par « Quel pouvoir pour l'épisode N+1 ? 👇 » pour faire venir les commentaires.
+- Fin et légende : voir « NOUVELLE FORMULE » en haut.
 
 ## Historique (13–19 déc.)
 - 13 déc. : Imagine… #2 Voir le futur · 14 déc. : « Le dernier métro » partie 1 (v2) · 15 déc. : pas de production.

@@ -89,7 +89,7 @@ def titles(t):
 def titles_end(t):
     out = titles(t)
     if t > 0.5:
-        out.append(("NOUVEAU POUVOIR DANS 2 JOURS · *ABONNE-TOI*", 1730, 34))
+        out.append(("NOUVELLE HISTOIRE DANS 2 JOURS · *ABONNE-TOI*", 1730, 34))
     return out
 
 
