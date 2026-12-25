@@ -39,6 +39,8 @@ function lineWords(i) {
   return words.map((o, k) => { const s = L.a + L.d * 0.96 * acc / tot; acc += wt[k]; const e = L.a + L.d * 0.96 * (acc - (/[.!?…:,]$/.test(o.w) ? 3 : 0.6)) / tot; return { w: o.w, s, e }; });
 }
 const ALLW = LINES.map((L, i) => lineWords(i));
+// le « ouvrant va avec le mot qui suit (« poule d'Inde », « réveiller »)
+ALLW.forEach(ws => ws.forEach((w, k) => { if (/ «$/.test(w.w) && ws[k + 1]) { w.w = w.w.replace(/ «$/, ''); ws[k + 1].w = '« ' + ws[k + 1].w; } }));
 function isKey(L, w) { const n = norm(w); if (!n) return false; return L.keys.some(k => k.split(/[\s-]+/).map(norm).includes(n.replace(/-/g, '')) || norm(k) === n.replace(/-/g, '')); }
 function estMouth(who, t) {
   for (let i = 0; i < LINES.length; i++) {
@@ -145,8 +147,8 @@ SH.hook = (t, lt) => { // gros plan : Bob fonce sur la dinde dès 0 s… Coco lu
   ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > SLAP + 0.05) stampText(t, SLAP + 0.05, 540, 1440, 'INTERDITE !', 520);
 };
 SH.coco = (t, lt) => { // Coco en colère, l'horloge du port à 23 h 59
-  const [sx, sy] = abShake(t, LINES[1].a, 8, 0.3); abCam(700, 1000, 1.3, sx, sy); portNight(t, { hh: 11, mm: 59 });
-  bob(t, 330, 1250, 0.9, NERVOUS, 'worried', { coco: false }); portTable(t);
+  const [sx, sy] = abShake(t, LINES[1].a, 8, 0.3); abCam(640, 1000, 1.3, sx, sy); portNight(t, { hh: 11, mm: 59 });
+  bob(t, 390, 1250, 0.9, NERVOUS, 'worried', { coco: false }); portTable(t);
   drawCocoTalk(t, 700, 1060 + Math.sin(t * 9) * 6, 0.62, npcMouth('coco', t)[0]);
   ctx.setTransform(1, 0, 0, 1, 0, 0); caption('23 H 59', '#FFD93B', 540, 1440, 110, popScale(t, LINES[1].a + 0.3), 1);
 };
@@ -201,7 +203,7 @@ SH.reveiller = (t, lt) => { // « réveiller » : on mange au lieu de dormir
   abCam(560, 1060, 1.1); portNight(t, { hh: 12, mm: 20 });
   bob(t, 360, 1250, 0.9, EAT, 'shock', { coco: false }); drumstick(360 + 70 * 0.9, 1250 - 150 * 0.9, 0.55, -0.6);
   portTable(t, { bite: 1 });
-  const TR = wordT(8, /^«?réveiller/, 2.2); alarmClock(860, 1060, 0.55 * popScale(t, TR - 0.15), t, t > TR ? 1 : 0);
+  const TR = wordT(8, /^(«\s)?réveiller/, 2.2); alarmClock(860, 1060, 0.55 * popScale(t, TR - 0.15), t, t > TR ? 1 : 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   abTitle('RÉVEILLON', '#FFD93B', 540, 330, 120, t, wordT(8, /^réveillon/, 1.4) - 0.1, TR - 0.05);
   abTitle('« RÉVEILLER »', '#FFFFFF', 540, 330, 110, t, TR - 0.05, LEND(8) + 0.2);
@@ -221,7 +223,7 @@ SH.indes = (t, lt) => { // les explorateurs se croyaient aux Indes
 SH.poule = (t, lt) => { // la dinde surgit : « poule d'Inde » → « dinde »
   abCam(600, 1100, 1.15); abSky(t, 0, 1200); abSea(t, 1200, 40);
   ctx.fillStyle = '#f0d69a'; ctx.fillRect(-400, 1350, 2000, 1200); palm(900, 1360, t, 0.9);
-  const TP = wordT(11, /^poule/, 2.4), TD = wordT(11, /^dinde/, 3.6);
+  const TP = wordT(11, /^(«\s)?poule/, 2.4), TD = wordT(11, /^dinde/, 3.6);
   liveTurkey(560, 1560, 0.9 * popScale(t, LINES[11].a + 0.3), t);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (t > TP - 0.1) sign(540, 360, "POULE D'INDE", '', t, TP - 0.1);
@@ -298,10 +300,10 @@ window.RV_SFX = (function () {
   [0, 0.4, 0.8, 1.2, 1.6, 2.0].forEach(d => add('step', A(5) + 0.2 + d, 0.08)); add('ding', wordT(5, /^minuit/, 2.2), 0.12);
   add('squawk', A(6) + 0.05, 0.1); add('boing', wordT(6, /^gargouille/, 1.3), 0.12); add('trombone', wordT(6, /^gargouille/, 1.3) + 0.1, 0.06);
   add('ding', A(7) + 0.1, 0.2); add('pop', wordT(7, /^gras/, 1.6) - 0.1, 0.2); add('cheer', wordT(7, /^viande/, 2.6), 0.06); add('sparkle', wordT(7, /^viande/, 2.6), 0.14);
-  add('pop', wordT(8, /^réveillon/, 1.4) - 0.1, 0.16); const TR = wordT(8, /^«?réveiller/, 2.2); for (let d = 0; d < 1.0; d += 0.1) add('tick', TR + d, 0.1); add('ding', TR, 0.18);
+  add('pop', wordT(8, /^réveillon/, 1.4) - 0.1, 0.16); const TR = wordT(8, /^(«\s)?réveiller/, 2.2); for (let d = 0; d < 1.0; d += 0.1) add('tick', TR + d, 0.1); add('ding', TR, 0.18);
   add('squawk', A(9) + 0.05, 0.06); add('pop', A(9) + 0.4, 0.12);
   add('gull', A(10) + 0.2, 0.08); add('pop', wordT(10, /^Indes/, 2.6) - 0.15, 0.16);
-  add('pop', A(11) + 0.3, 0.16); add('squawk', A(11) + 0.4, 0.06); add('thudbig', wordT(11, /^poule/, 2.4) - 0.1, 0.16); add('ding', wordT(11, /^dinde/, 3.6), 0.2);
+  add('pop', A(11) + 0.3, 0.16); add('squawk', A(11) + 0.4, 0.06); add('thudbig', wordT(11, /^(«\s)?poule/, 2.4) - 0.1, 0.16); add('ding', wordT(11, /^dinde/, 3.6), 0.2);
   add('squawk', A(12) + 0.05, 0.12); add('pop', wordT(12, /^Rio/, 1.2) - 0.1, 0.16);
   const T0 = wordT(13, /^Saint/, 3.2) - 0.4; for (let i = 0; i < 5; i++) { add('whiz', T0 + i * 0.35, 0.06); add('boom', T0 + i * 0.35 + 0.35, 0.05); } add('cheer', T0 + 0.6, 0.06);
   add('thudbig', A(14) + 0.1, 0.2); add('ding', wordT(14, /^faim/, 4.2) - 0.3, 0.14);

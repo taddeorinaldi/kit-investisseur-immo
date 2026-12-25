@@ -65,7 +65,7 @@ def build(T):
     scale = lambda ws: [(t, s / T, e / T) for t, s, e in ws]
     segs = {'bob': split(scale(BOB)), 'coco': split(W.COCO)}
     order = ['bob', 'coco', 'bob', 'bob', 'bob', 'bob', 'coco', 'bob', 'bob', 'coco', 'bob', 'bob', 'coco', 'bob', 'bob', 'bob', 'bob', 'bob']
-    PAUSE = {2: 0.3, 4: 0.2, 7: 0.2, 10: 0.2, 13: 0.2, 14: 0.25, 15: 0.15}   # 2 : laisser sonner le BONG de minuit (à recaler sur la vraie voix)
+    PAUSE = {2: 0.3, 14: 0.15}   # 2 : laisser sonner le BONG de minuit
     CUT = {}                             # plus long silence entre la fin d'une réplique et le début de la suivante
     for who, ss in segs.items():
         env, dt = rms_env(X[who])
