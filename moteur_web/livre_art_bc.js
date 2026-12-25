@@ -10,3 +10,11 @@ ART.main = () => { const t = 3.2;
 };
 ART.coco = () => { abCam(-10, -80, 1.45); drawCocoTalk(3.2, 0, 0, 0.8, 0.7); tears(3.2, 45, -60, 0.8); };
 ART.bob = () => { abCam(0, -150, 1.5); bob(99, 0, 0, 0.9, EXPLAIN, 'smug', { coco: false }); };
+// couverture (partie avant, fond perdu à droite, en haut et en bas)
+ART.cover = () => { const t = 1.3;
+  abCam(540, 1010, 0.78); campScene(t, { ship: 'jolly', shipX: 660, shipS: 0.42, noPalms: true });
+  palm(-80, 1420, t, 1.15); palm(1180, 1430, t, 1.1, true);
+  bob(99, 470, 1210, 1.25, EXPLAIN, 'happy', { coco: false });
+  drawCocoTalk(t, 900, 1050, 0.75, 0.75);
+  qmarks(t, 860, 780, 0.9);
+};
