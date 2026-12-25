@@ -817,6 +817,38 @@ def init():
 AN.SEGS, AN.STARTS = SEGS, STARTS   # render_loop d'animaux lit SEGS / STARTS de son module
 FU.SEGS, FU.STARTS, FU.TOTAL, FU.init, FU.render = SEGS, STARTS, TOTAL, init, AN.render_loop
 FU.build_sfx = build_sfx
+
+
+def mix_audio(video, out):
+    """Mixage de cet épisode : répliques au même niveau, bruitages et musique qui s'effacent sous la voix, limiteur."""
+    import subprocess
+
+    def rms(f):
+        x = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                                         capture_output=True).stdout, np.int16) / 32768
+        x = x[np.abs(x) > 0.01]
+        return 20 * math.log10(math.sqrt((x ** 2).mean()))
+    args, ch, n = ["ffmpeg", "-y", "-loglevel", "error", "-i", video], [], 0
+    for k, S in enumerate(SEGS):
+        for clip, at in S["cues"]:
+            f = os.path.join(ADIR, clip + ".mp3"); args += ["-i", f]; n += 1
+            ms = int(round((STARTS[k] + at) * 1000))
+            ch.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={-17 - rms(f):.2f}dB,adelay={ms}|{ms}[v{n}]")
+    args += ["-i", FU.MUSIC, "-i", os.path.join(ADIR, "sfx.wav")]
+    st = "aresample=48000,aformat=channel_layouts=stereo"
+    fc = ";".join(ch) + ";" + "".join(f"[v{i}]" for i in range(1, n + 1))
+    fc += (f"amix=inputs={n}:normalize=0,acompressor=threshold=0.13:ratio=2.5:attack=5:release=90,apad,atrim=0:{TOTAL:.3f},"
+           "asplit=3[vo][s1][s2]"
+           f";[{n + 1}:a]{st},atrim=0:{TOTAL:.3f},afade=t=out:st={TOTAL - 1.2:.3f}:d=1.2,volume=0.20[mu]"
+           ";[mu][s1]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[md]"
+           f";[{n + 2}:a]{st},atrim=0:{TOTAL:.3f},volume=0.50[fx];[fx][s2]sidechaincompress=threshold=0.04:ratio=6:attack=4:release=160[fd]"
+           f";[vo][md][fd]amix=inputs=3:normalize=0,atempo={FU.SPEED},volume=8.4dB,alimiter=limit=0.72:attack=3:release=60:level=0[a]")
+    args += ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+             "-ar", "48000", "-movflags", "+faststart", "-shortest", out]
+    subprocess.run(args, check=True)
+
+
+FU.mix_audio = mix_audio
 FU.ADIR = ADIR
 
 if __name__ == "__main__":
