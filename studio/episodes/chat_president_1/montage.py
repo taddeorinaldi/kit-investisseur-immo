@@ -100,9 +100,9 @@ def bruitages():
     put(sweep(.5, 520, 160) * np.exp(-T(.5) / .25), p("score1", .02), .22); put(pop(), p("score1", .06)); put(boing(), p("score1", 1.4), .6)
     put(ding(1319), p("trone", .05)); put(ding(1760), p("trone", .20)); [put(tap(), p("trone", .2 + .25 * k), .4) for k in range(6)]; put(thud(), p("carton", .02), .6); put(pop(), p("carton", .06)); put(ronron(1.0), p("carton", .25), .22)
     put(whoosh(.4), p("bureau", -.1), .6); put(thud(), p("bouton", .45), .8); put(ding(740), p("bouton", .45)); put(whoosh(), p("pancarte", -.06)); put(boing(), p("pancarte", .16), .7)
-    for a in (.05, .55, 1.05, 1.5): put(np.sin(2 * np.pi * 55 * T(.22)) * np.exp(-T(.22) / .07), p("regard", a), .75)   # battements de cœur
+    for a in (.05, .55, 1.05, 1.5): put(np.sin(2 * np.pi * 55 * T(.22)) * np.exp(-T(.22) / .07), p("regard", a), .32)   # battements de cœur
     put(sweep(2.3, 90, 640) * (T(2.3) / 2.3) ** 2, CLIC - 2.35, .16); put(bruit(2.3, 900, 7000) * (T(2.3) / 2.3) ** 3, CLIC - 2.35, .10)
-    put(tap(), CLIC, 2.); put(thud(), CLIC + .01, 1.5); put(sirene(TOTAL - CLIC - .10), CLIC + .14, .55); return np.clip(x[:int(TOTAL * SR)], -1, 1)
+    put(tap(), CLIC, 2.6); put(thud(), CLIC + .01, 2.0); put(sirene(TOTAL - CLIC - .10), CLIC + .14, .72); return np.clip(x[:int(TOTAL * SR)], -1, 1)
 
 
 def ecrit(f, y):
@@ -125,7 +125,7 @@ def son(out):
     n = len(START); args += ["-i", mu, "-i", fx]; st = f"aresample={SR},aformat=channel_layouts=stereo"
     fc = ";".join(ch) + ";" + "".join(f"[v{i}]" for i in range(n)) + (f"amix=inputs={n}:normalize=0,acompressor=threshold=0.13:ratio=2.5:attack=5:release=90,apad,atrim=0:{TOTAL},asplit=3[vo][s1][s2]"
         f";[{n}:a]{st},volume=0.20[mu];[mu][s1]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[md]"
-        f";[{n + 1}:a]{st},volume=0.55[fx];[fx][s2]sidechaincompress=threshold=0.04:ratio=6:attack=4:release=160[fd]"
+        f";[{n + 1}:a]{st},volume=0.42[fx];[fx][s2]sidechaincompress=threshold=0.022:ratio=9:attack=4:release=160[fd]"
         ";[vo][md][fd]amix=inputs=3:normalize=0,volume=8.4dB,alimiter=limit=0.72:attack=3:release=60:level=0[a]")
     subprocess.run(args + ["-filter_complex", fc, "-map", "[a]", "-ar", str(SR), out], check=True)
 

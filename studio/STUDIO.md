@@ -82,13 +82,19 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | jeu. 24 déc. | — | — | |
 | ven. 25 déc. | Imagine… #7 « Voler… mais seulement quand tu éternues » : NOUVEAU STYLE couleur + absurde (validé par le créateur le 24/12), **livrée** (episodes/imagine07_voler/voler.py, ≈ 42,4 s, 336 crédits réels), musique joyeuse synthétisée ; le créateur n'a pas pu poster le 25 : il la poste le 26 au soir (planning inchangé) | story_1225_voler livrée (11,5 s, 0 crédit, musique studio/musique_joyeuse.py) | |
 | sam. 26 déc. | — (pas de vidéo) · ESSAI 3D Blender : NOTRE bonhomme en 3D et en couleurs (PAS de style manga, choix du créateur le 24/12), 5 s d’envol, à partir de episodes/essai3d_blender/notre_style_test.py, 0 crédit. Personnage VALIDÉ par le créateur : ne rien changer (cheveux compris) ; seul le décor du fond peut être enrichi (collines, arbres) | — | livré (envol.py + montage.py, 5 s) : 57 min de calcul pour 120 images en 1080×1920, soit 28,5 s par image ; un épisode de 45 s à 24 i/s ≈ 8 h 30. **Le créateur aime la 3D (26/12)** : on passe les épisodes en 3D |
-| dim. 27 déc. | Mini-série A 1/4 « Mon chat est président » : le chat est élu, EN 3D (`episodes/chat_president_1/`), voix et rendu lancés dès le 26 | teaser | voix faites (304 crédits), montage prêt, rendu 1080p lancé le 26 (≈ 6 h 30) |
+| dim. 27 déc. | Mini-série A 1/4 « Mon chat est président » : le chat est élu, EN 3D (`episodes/chat_president_1/`), voix et rendu lancés dès le 26 | teaser | **livrée** le 26 au soir (37,4 s, 304 crédits, -13,8 LUFS) ; le 27 à 17h23 : rappel + légende seulement |
 | lun. 28 déc. | — | — | |
 | mar. 29 déc. | Mini-série A 2/4 : ses lois absurdes | teaser | |
 | mer. 30 déc. | — | — | |
 | jeu. 31 déc. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
 | ven. 1er janv. | — (prolonger le tableau d'une semaine, un jour sur deux) | — | |
 | sam. 2 janv. | Mini-série A 4/4 : le chat démissionne (fin complète) | teaser | |
+
+### Épisodes en 3D : organisation
+- Kit commun : `stick3d/kit3d.py` (bonhomme validé, chat, foule, décors). Modèle d'épisode : `episodes/chat_president_1/` (temps.py, film3d.py, rendu.sh, montage.py).
+- **Commencer la VEILLE** (le jour « — ») dès le matin : voix, brouillon basse définition envoyé au créateur, puis rendu 1080p ≈ 8 h pour 37 s (900 images, ≈ 33 s chacune).
+- Un calcul en arrière-plan est coupé au bout de 2 h : relancer `rendu.sh`, il reprend où il en était. Contrôler une planche à chaque relance. Rendre depuis une copie figée des scripts.
+- Son : chaque réplique au moins 6 dB au-dessus de la musique et des bruitages (réglages de montage.py de l'épisode 1).
 
 ### Mini-série A « Mon chat est président » (4 épisodes)
 1. Ton chat (le roux de « Voler ») marche sur ton téléphone et s'inscrit à l'élection. Il ne promet rien : il gagne avec 99 %.
