@@ -36,7 +36,7 @@ def habille(im, t):
     for a, b, x in CAPS:
         if a <= t < b: R.draw_caption(f, x, t - a if a > 0 else 1, b - t, 1400, 78)
     if t < 4.2: R.draw_caption(f, "MON CHAT EST PRÉSIDENT · 1/4", 1, 4.2 - t, 165, 42)
-    if t > ALARME + .12: R.draw_caption(f, "La suite dans 2 jours · *abonne-toi*", t - ALARME - .12, 9, 1430, 46)
+    if t > ALARME + .12: R.draw_caption(f, "La suite dans 2 jours · *abonne-toi*", t - ALARME - .12, 9, 1535, 46)
     return f.convert("RGB")
 
 

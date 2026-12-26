@@ -122,7 +122,7 @@ box((0, 6, 0), (40, .3, 30), mat((1, .86, .52), .8), 0); bpy.ops.mesh.primitive_
 for k in range(-3, 4): cyl((k * 1.15 - 5.2, 4.6, .2), .55, 9.5, mat((.30, .50, .95) if k % 2 else WHITE.node_tree.nodes[0].inputs[0].default_value[:3], .8) if k % 2 else WHITE, n=20)
 text("BUREAU DE VOTE", .58, RED, None, (1.6, 5.7, 3.4), outline=WHITE); box((0, -1.5, -3.2), (6.5, 2.2, .28), WOOD, .08)
 urne = empty(None, (.35, -1.6, -2.1)); box((0, 0, 0), (2.0, 1.5, 1.9), mat((.70, .88, 1), .1), .08, urne); box((0, 0, 1.0), (2.2, 1.7, .22), mat((.24, .60, .98)), .06, urne); box((0, 0, 1.12), (1.1, .16, .03), BLACK, 0, urne)
-text("VOTE", .55, WHITE, urne, (0, -.80, 0), outline=mat((.24, .60, .98)), depth=.02); bul = empty(); cat_icon(.36, bul, (0, 0, 0), COLS[5])
+text("VOTE", .55, WHITE, urne, (0, -.80, .28), outline=mat((.24, .60, .98)), depth=.02); bul = empty(); cat_icon(.36, bul, (0, 0, 0), COLS[5])
 
 # --- 8. résultats : deux barres
 deco("scores")
@@ -193,7 +193,7 @@ def tel(t, u, d):
     phone.location = (.1, -2.3, -2.72); phone.rotation_euler = (-PI / 2 + .02, 0, .10); ok.scale = (.001,) * 3; phone.scale = (1.25,) * 3
     mug.location = FAR; x = lerp(3.6, -.35, u); chat.at((x, -1.2 - 1.2 * u, -.95), -PI / 2 - .35, .80); chat.pose(walk=t * 11, pupil=.35, eye=.75, tail=math.sin(t * 7), head=(.15, 0, .9), brow=.2)
     toi.at((-3.0, 2.4, 0), .5); toi.pose(HEAD, math.sin(t * 30) * .4, (1.3, 1.6), 1.2, .13, 1.); btn.scale = (1 + .1 * math.sin(t * 16),) * 3
-    look((lerp(.9, .3, u), lerp(-8.8, -7.9, u), lerp(2.2, 1.7, u)), (lerp(.6, .1, u), -1.6, -2.0), 46, .04 * math.sin(t * 6)); return "salon"
+    look((lerp(.9, .3, u), lerp(-8.8, -7.9, u), lerp(2.2, 1.7, u)), (lerp(.6, .1, u), -1.6, -2.75), 46, .04 * math.sin(t * 6)); return "salon"
 
 
 def ecran(t, u, d):
@@ -278,7 +278,7 @@ def mere(t, u, d):
     maman.at((-1.0, .9, .30), .10); q = ease((t - .15) / .45); drop = ease((t - .70) / .30)
     maman.pose((DOWN, lambda s, w: [(.12, .03, -1.32), (1.0, -.7, -1.35), (1.25, -1.75, lerp(-.95, -.55, q) - .35 * drop)]), 0, (1.5, .55), 1 if t < 1.15 else .16, .05, head=(.08, .12 * math.sin(t * 5), 0))
     bul.location = (.38, -1.6, lerp(-.35, -.10, q) - 1.9 * drop); bul.scale = (1 if drop < .98 else .001,) * 3; bul.rotation_euler = (0, .06 * math.sin(t * 9), 0)
-    toi.at((2.2, 3.0, .15), .25); a = ease((t - .55) / .15); toi.pose(HEAD, math.sin(t * 40) * .4, (1.2 + .4 * a, .8 + 1.8 * a), 1.2, .14, 1.); look((lerp(.9, .4, u), lerp(-11.8, -10.3, u), .75), (.35, 0, -.85)); return "vote"
+    toi.at((2.2, 3.0, .15), .25); a = ease((t - .55) / .15); toi.pose(HEAD, math.sin(t * 40) * .4, (1.2 + .4 * a, .8 + 1.8 * a), 1.2, .14, 1.); look((lerp(.9, .4, u), lerp(-11.8, -10.3, u), .75), (.35, 0, -1.35)); return "vote"
 
 
 def barre(h): bar.scale = (1, 1, max(.02, h))
@@ -289,24 +289,24 @@ def score99(t, u, d):
     chat.at((-1.7, -.2, h + 2.3 + b)); chat.pose(pupil=.8 if t > 1.5 else .5, eye=1, mouth=.12 * (t > 1.5), wide=.2, paw=(1.15, -.5, .2 + .1 * math.sin(t * 14)) if t > 1.55 else None, tail=math.sin(t * 6))
     p99.location = (-1.7, -2.0, h - 1.4); k = max(.001, back((t - .95) / .25)) if t > .95 else .001; p99.scale = (k,) * 3; toi.at((2.6, 0, 5.62), -.2); toi.pose(mouth=(1.1, 1.3), eye=1.1, brow=.1, tilt=1., head=(-.35 * g, 0, -.3)); p1.location = FAR
     if t > 1.5: conf.set(t, (-1, -1.5, h + 1), 5, 2.5, 7)
-    z = lerp(3.0, h - .2, ease((t - .3) / 1.3)); look((lerp(1.6, .2, g), lerp(-15.5, -13.5, u), z + 1.0), (-.45, 0, z)); return "scores"
+    z = 3 + .5 * ((h - 3.2) + math.sqrt((h - 3.2) ** 2 + .8)) - .16; look((lerp(1.6, .2, g), lerp(-16.0, -13.8, u), z + 1.0), (lerp(.55, -.45, g), 0, z)); return "scores"
 
 
 def score1(t, u, d):
     barre(17.5); chat.at(FAR); toi.at((2.6, 0, 5.55), -.15); a = ease((t - .95) / .2)
     toi.pose(lambda s, w: [(s * .12, .03, -1.32), (s * .85, -.25, lerp(-1.95, -1.75, a)), (s * lerp(.86, 1.45, a), -.45, lerp(-2.7, -1.25, a))], 0, (1.2, lerp(.35, .5, a)), cligne(t, .75), .06, 1., head=(.05, .14 * a, 0))
     p1.location = (2.6, -2.1, 1.25); k = max(.001, back((t - .05) / .25)); p1.scale = (k * 1.1,) * 3; p99.location = FAR
-    look((2.3, lerp(-16.0, -12.6, ease(t / .9)), lerp(5.0, 4.6, u)), (2.3, 0, 2.95)); return "scores"
+    look((2.3, lerp(-16.5, -13.5, ease(t / .9)), lerp(4.4, 4.0, u)), (2.35, 0, 2.15)); return "scores"
 
 
 def trone(t, u, d):
     k = ease(t / 1.6); carton.location = (1.9, -2.6, -5.05) if t > .9 else (1.9, -2.6, -5.05); chat.at((lerp(-2.7, .1, k), lerp(-4.2, -3.4, k), -3.2), lerp(1.9, 1.35, k) - 0, .95)
-    chat.pose(walk=t * 11 * (1 - .3 * k), pupil=.6, tail=math.sin(t * 6), head=(0, 0, -.9 + 0 * k)); look((lerp(-1.2, .6, u), lerp(-16.5, -15.0, u), .2), (.35, 0, -2.75)); return "trone"
+    chat.pose(walk=t * 11 * (1 - .3 * k), pupil=.6, tail=math.sin(t * 6), head=(0, 0, -.9 + 0 * k)); look((lerp(-1.2, .6, u), lerp(-16.5, -15.0, u), .2), (.35, 0, -3.05)); return "trone"
 
 
 def en_carton(t, u, d):
     k = back(t / .30); chat.at((1.9, -2.6, lerp(-5.6, -3.0, k)), 0, .95); chat.pose(pupil=1, eye=1 if t < .65 else .14, mouth=.05, wide=.2, tail=math.sin(t * 8), head=(0, .12 * math.sin(t * 7), 0), brow=-.3)
-    carton.rotation_euler = (0, .05 * math.sin(t * 30) * math.exp(-t * 4), 0); look((lerp(1.1, 1.5, u), lerp(-12.0, -11.0, u), -1.4), (1.25, 0, -3.5)); return "trone"
+    carton.rotation_euler = (0, .05 * math.sin(t * 30) * math.exp(-t * 4), 0); look((lerp(1.1, 1.5, u), lerp(-12.0, -11.0, u), -1.4), (1.25, 0, -4.1)); return "trone"
 
 
 def bureau(t, u, d):
