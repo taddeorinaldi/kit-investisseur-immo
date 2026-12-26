@@ -24,7 +24,7 @@ Statut : **✅ prêt** (faits déjà vérifiés pour une vidéo) · **🔄 à re
 | 15 | Pourquoi dit-on « mettre les voiles » ? | 🆕 sources faibles | Au départ, c'est le geste des marins qui hissent les voiles pour partir. La date du sens « s'en aller » est à confirmer dans le TLFi | À remplacer si on ne trouve pas de source solide |
 | 16 | Pourquoi dit-on « tomber dans les pommes » ? | 🔄 | Plusieurs pistes (« être dans les pommes cuites » chez George Sand, ou « se pâmer »), puis le verdict | — |
 | 17 | Pourquoi dit-on « avoir le cerveau en compote » ? | ✅ (vidéo du 16/12) | La compote, c'était d'abord de la viande ou des fruits cuits longtemps jusqu'à être écrasés | — |
-| 18 | Pourquoi un sapin à Noël ? | ✅ (vidéo du 21/12) | L'Alsace et le sapin décoré de pommes, puis les boules de verre | — |
+| 18 | Pourquoi un sapin à Noël ? | ✅ (vidéo du 21/12) | L'« arbre du paradis » décoré de pommes dans les pièces de théâtre du Moyen Âge, puis Sélestat en Alsace (1521), qui paie des gardes pour surveiller ses sapins | — |
 | 19 | D'où vient la bûche de Noël ? | ✅ (vidéo du 23/12) | Le vrai tronc brûlé dans la cheminée, puis le gâteau | On garde la vraie tradition provençale (un peu de vin versé sur la bûche), sans le gag de Bob qui fait tout flamber |
 | 20 | Pourquoi dit-on « réveillon » ? | ✅ (vidéo du 25/12) | Le repas maigre, la veillée, puis le festin de la nuit ; la dinde est la « poule d'Inde » | Le dos de la couverture parle de la dinde, donc cette énigme doit être dans le livre |
 
