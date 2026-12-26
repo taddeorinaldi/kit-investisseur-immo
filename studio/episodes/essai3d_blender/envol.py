@@ -221,7 +221,8 @@ def frame(i):
         sw = 1 + (.16 * ease(u / .125) if not boom else .16 * math.exp(-go * 9) * math.cos(go * 30))
         mine.scale = (sw, sw, 2 - sw if boom else sw); roof_ok.scale = (sw,) * 3; roof_ok.location[2] = 4.9 * (sw if not boom else 1)
         g = max(go, 0); hz = 5.0 + 11.5 * g - 1.6 * g * g
-        roof_ok.location[2] = roof_ok.location[2] if not boom else -50; roof_ko.location[2] = 4.325 if boom else -50; hole.location[2] = 4.84 if boom else -50
+        roof_ok.location[2] = roof_ok.location[2] if not boom else -50; dz = 3.8 * (1 - sw)   # le toit suit la maison qui s'écrase
+        roof_ko.location[2] = 4.325 + dz if boom else -50; hole.location[2] = 4.84 + dz if boom else -50; roof_ko.scale = (sw, sw, 1)
         root.scale = (SC, SC, SC * (1 + .25 * math.exp(-g * 5))); root.location = (0, -.1, hz if boom else -50)
         root.rotation_euler = (-.12, .10 * math.sin(g * 7), .5 * math.sin(g * 2.4))
         pose(lambda s: ARM_UP(s, math.sin(g * 26 + s)), .8 * math.sin(g * 20), eye=1.15, mth=(1.25, 1.5), brow=.10, sway=.05 * math.sin(g * 14))

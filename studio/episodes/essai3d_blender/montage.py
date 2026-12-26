@@ -37,6 +37,6 @@ y = np.stack([x, x], 1) + mu[:n] * env[:, None]; y = np.tanh(y * 1.1); y = y / n
 wav = os.path.join(tempfile.mkdtemp(), "son.wav")
 with wave.open(wav, "wb") as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((y * 32767).astype(np.int16).tobytes())
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", os.path.join(sys.argv[1], "f%03d.png"), "-i", wav,
-                "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+                "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-13:TP=-1.5:LRA=11", "-ar", "48000",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", sys.argv[2]], check=True)
 print("ok", sys.argv[2])
