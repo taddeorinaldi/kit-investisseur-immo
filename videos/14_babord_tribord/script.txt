@@ -1,0 +1,44 @@
+« Pourquoi dit-on « bâbord » et « tribord » ? » — Énigme pirate n°14 (dim. 27/12)
+Décor : port d'Amsterdam en plein jour (maisons à pignons à redents colorées, moulin qui tourne, drapeau hollandais, tulipes),
+le pont du navire de Bob à quai ; flash-back « autrefois » : une nef vue de l'arrière, grand aviron de gouverne à droite, barreur ;
+gag vers 33 s : le navire accoste du mauvais côté, CRAC, la rame casse et Coco tombe à l'eau. Fichiers : moteur_web/bt_world.js, story_bt.html.
+Voix : Bob = Capitaine Bob (uiqgyPTTbqMIzt4t34Uc), Coco = Jojo (Y5gRXpOutKnKQg3SmkiA), eleven_v4, 1 prise chacun.
+Coût estimé le 27/12 à 8 h (estimate_only, 0 crédit dépensé) : Bob 555 + Coco 114 = ~670 crédits (plafond du soir ≤ 737).
+⚠️ Solde ElevenLabs le 27/12 à 8 h : 580 crédits seulement jusqu'à la recharge (27/12 à 19 h 41) → voix complète impossible à 17 h 30.
+Durée estimée : ~61–63 s (à recaler sur la vraie voix).
+
+FAITS VÉRIFIÉS (26–27/12)
+- « Tribord » vient du néerlandais « stierboord », « le bord du gouvernail » (stier = gouvernail, boord = bord) ;
+  en français : destrebort (1484), estribord (1573), stribord, puis tribord (Larousse ; Wiktionnaire « tribord »).
+- « Bâbord » vient du néerlandais « bakboord », « le côté du dos » du barreur, qui fait face à l'aviron de gouverne (areq.net ; Larousse ; Digischool).
+- Avant le gouvernail fixé au milieu de l'arrière, on gouvernait avec un aviron sur le côté droit, sans doute parce que la plupart
+  des marins étaient droitiers ; on accostait donc par l'autre côté pour ne pas abîmer l'aviron (NOAA ; Royal Museums Greenwich ;
+  Wikipédia « Port and starboard »). C'est aussi l'origine de l'anglais « port » (côté du quai).
+- Pourquoi pas « gauche / droite » : ils changent selon le sens où l'on regarde ; bâbord et tribord sont toujours pris en regardant
+  vers l'avant du navire (NOAA).
+- Astuce « batterie » : BA (bâbord) à gauche, TRI (tribord) à droite (Digischool). Feux : rouge à bâbord, vert à tribord.
+Non retenu : l'origine scandinave (vieux norrois « stjórnborði ») évoquée par quelques sources, hypothèse minoritaire pour le français.
+
+SCRIPT (B = Bob, C = Coco) — minutage estimé
+0,1  B  Dis « gauche », et tu frottes le pont !                [gros plan Bob, il pointe le spectateur ; un seau vole et arrose Coco (SPLASH) ; titre « POURQUOI DIT-ON BÂBORD ET TRIBORD ? »]
+2,5  C  Croâ ! Pourquoi « bâbord » et « tribord », d'abord ?  [Coco trempé, le seau sur la tête, frotte le pont au balai-brosse ; bulles] → question à 2,5 s
+5,3  B  Ces deux mots, on les a piqués… aux Hollandais !       [WHOOSH : le port d'Amsterdam, moulin, drapeau qui claque]
+7,9  B  Autrefois, on dirigeait avec une grande rame, sur le côté droit !   [« autrefois » : la nef vue de l'arrière, l'aviron brille à droite, flèche verte]
+11,7 C  Croâ ! Pourquoi à droite ?                             [Coco penche la tête, « ? »]
+13,5 B  Parce que la plupart des marins étaient droitiers !     [Bob montre son bras droit, panneau « DROITIERS 💪 »]
+16,3 B  Cette rame, en hollandais : « stier ». Le bord : « boord ».   [tuiles de bois STIER + BOORD]
+20,1 B  « Stierboord »… c'est devenu « tribord » !            [les tuiles se collent : STIERBOORD → TRIBORD (vert, flèche droite), DING]
+22,9 C  Croâ ! Et bâbord, alors ?                              [Coco croise les ailes]
+24,7 B  Pour tenir sa rame, le barreur tournait le dos à l'autre côté.     [le barreur tient l'aviron, flèche « DOS » vers la gauche]
+28,5 B  Le dos, en hollandais : « bak ». « Bakboord »… bâbord ! [tuiles BAK + BOORD → BÂBORD (rouge, flèche gauche)]
+32,1 B  Et pour ne pas écraser la rame, on accostait par bâbord !          [rebondissement : le navire de Bob accoste du mauvais côté, CRAC, Coco tombe à l'eau, PLOUF]
+35,5 C  Croâ ! Et pourquoi pas juste gauche et droite ?         [Coco ressort de l'eau, furieux]
+38,1 B  Parce que ta gauche change quand tu te retournes ! Bâbord, jamais !  [Bob se retourne : « GAUCHE » change de côté, « BÂBORD » reste collé au navire]
+41,9 B  L'astuce : « batterie ». « Ba » à gauche, « tri » à droite !       [panneau BA-TTE-RIE : BA en rouge à gauche, TRI en vert à droite ; feux rouge / vert]
+45,7 B  Mon verdict ? Deux mots hollandais, nés d'une rame… et d'un dos tourné !   [tampon VERDICT]
+49,7 B  Et toi, matelot : gaucher ou droitier ? Réponds en un mot !        [2 cartes : ✋ GAUCHER / DROITIER 🤚, « EN 1 MOT ! »]
+53,3 B  Envoie ça au pote qui confond toujours bâbord et tribord !         [avion en papier, Coco qui tourne en rond]
+56,3 B  Abonne-toi, moussaillon, pour la prochaine énigme !    [bouton S'ABONNER ; fin ~61–63 s]
+
+Leçons appliquées (Réveillon, 26/12, et Bûche) : question dite dès 2,5 s (Réveillon : 7,7 s, trop tard) ; un seul fil (une rame, un dos), sans liste de noms
+ni de dates ; rebondissement visuel vers 33 s et 38 s ; décor clair et contrasté dès l'image 0 ; réponse en 1 mot (gaucher ou droitier) ; raison de partager.

@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Story du 27/12 : teaser « Pourquoi dit-on bâbord et tribord ? » (13 s, sans voix, 0 crédit). Pose la question, ne donne pas la réponse.
+window.EP = { total: 13, frame: t => storyFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+window.STORY_HOUR = window.STORY_HOUR || '19H';
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="pn_world.js"></script>
+<script src="cc_world.js"></script>
+<script src="br_world.js"></script>
+<script src="sa_world.js"></script>
+<script src="sa_shots.js"></script>
+<script src="bu_world.js"></script>
+<script src="bc_world.js"></script>
+<script src="bt_world.js"></script>
+<script>
+const sBob = (t, x, y, s, pose, mood, o = {}) => drawBobFigure(t, { x, y, s, pose, mood, m: 0, coco: false, flip: o.flip });
+const SHOUT = pz([[-105, 95], [-122, 205]], [[170, -60], [300, -120]]);   // il pointe le spectateur
+const T1 = 3.0, T2 = 6.4, T3 = 9.4, SPL = 0.75;
+function storyFrame(t) {
+  ctx.save();
+  if (t < T1) { // gros plan : Bob crie « GAUCHE ? » … le seau d'eau arrose Coco
+    const z = lerp(1.75, 1.5, easeOut(t / 0.6)), [sx, sy] = abShake(t, SPL, 16, 0.35);
+    abCam(520, 1010, z, sx, sy); dutchDeck(t);
+    sBob(t, 420, 1100, 0.95, t < SPL ? SHOUT : UP, t < SPL ? 'angry' : 'happy');
+    const wet = t > SPL;
+    drawCocoTalk(t, 760, wet ? 1080 : 1040, 0.55, 0);
+    if (!wet) { const u = clamp(t / SPL, 0, 1); bucket(lerp(1100, 780, u), lerp(620, 880, u) - 220 * Math.sin(u * Math.PI), 0.7, lerp(0, 2.6, u)); }
+    else { bucket(780, 900, 0.7, Math.PI); bigSplash(t, SPL, 770, 1000, 1.2); soapBubbles(t, 760, 1100, 6, 0.8); }
+    scrubBrush(640, 1330, 0.7, 0.5);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > SPL) stampText(t, SPL, 540, 1460, '« GAUCHE » ? INTERDIT !', 760);
+  } else if (t < T2) { // Bob se retourne : sa gauche change de côté… BÂBORD ? TRIBORD ?
+    const u = (t - T1) / (T2 - T1); abCam(540, 1150, lerp(1.25, 1.18, u)); dutchDeck(t);
+    const turns = Math.floor((t - T1) / 0.8), flip = turns % 2 === 1;
+    sBob(t, 540, 1120, 0.85, NERVOUS, 'worried', { flip });
+    drawCocoTalk(t, 900, 1290, 0.4, 0); dizzy(t, 900, 1170, 0.7);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    sideArrow(flip ? 840 : 240, 860, flip ? 1 : -1, 'GAUCHE ?', '#5b6fb5', popScale(t, T1 + turns * 0.8), 0.85);
+    sideArrow(220, 1420, -1, 'BÂBORD ?', BT_RED, popScale(t, T1 + 1.2), 0.8);
+    sideArrow(860, 1420, 1, 'TRIBORD ?', BT_GREEN, popScale(t, T1 + 1.6), 0.8);
+  } else if (t < T3) { // l'ancêtre mystérieux : une vieille nef vue de l'arrière, sa grande rame qui brille
+    const u = (t - T2) / (T3 - T2); abCam(540, lerp(1000, 960, u), lerp(1.0, 1.08, u));
+    dutchPort(t, { h0: 1250, noMill: true, flag: false }); sternShip(t, 520, 1300, 0.9, { oar: 1, glow: 1 }); oldTint(0.34);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); qmarks(t, 540, 520, 1);
+    caption('UN SECRET VIEUX DE 500 ANS…', '#FFFFFF', 540, 1640, 66, popScale(t, T2 + 0.3), 1);
+  } else { // la question + CE SOIR
+    abCam(540, 1060, 1.0 + 0.02 * (t - T3)); dutchDeck(t);
+    sBob(t, 380, 1130, 0.85, SHRUG, 'curious'); drawCocoTalk(t, 800, 1150, 0.5, 0);
+  }
+  ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if ([T1, T2, T3].some(a => t >= a && t - a < 1 / 30)) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, 1080, 1920); }
+  boxCard([['POURQUOI DIT-ON', '#FFFFFF', 66], ['BÂBORD ET TRIBORD ?', '#FFD93B', 72]], t, -99, T1 - 0.1, 'Énigme pirate n°14');
+  if (t >= T1 && t < T2) caption('LEQUEL EST À GAUCHE ?', '#FFFFFF', 540, 1680, 76, popScale(t, T1 + 2.0), 1);
+  if (t >= T3) {
+    const k = backOut(clamp((t - T3) / 0.35, 0, 1)), pulse = 1 + 0.04 * Math.sin((t - T3) * 7);
+    ctx.save(); ctx.translate(540, 420); ctx.scale(k * pulse, k * pulse); ctx.rotate(-0.04);
+    rr(-470, -190, 940, 380, 40); fs('#d3202b', OUT, 12);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = '900 150px Pop'; ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.strokeText('CE SOIR', 0, -60); ctx.fillStyle = '#FFFFFF'; ctx.fillText('CE SOIR', 0, -60);
+    ctx.font = '900 130px Pop'; ctx.strokeText('· ' + window.STORY_HOUR + ' ·', 0, 95); ctx.fillStyle = '#FFD93B'; ctx.fillText('· ' + window.STORY_HOUR + ' ·', 0, 95);
+    ctx.restore();
+    caption('POURQUOI DIT-ON', '#FFFFFF', 540, 1560, 76, popScale(t, T3 + 0.5), 1);
+    caption('BÂBORD ET TRIBORD ?', '#FFD93B', 540, 1650, 84, popScale(t, T3 + 0.6), 1);
+    caption('Énigme pirate n°14', '#FFD93B', 540, 1780, 56, popScale(t, T3 + 0.8), 1);
+  }
+}
+window.STORY_SFX = (function () {
+  const E = [], add = (k, t, g) => E.push([k, +t.toFixed(3), g]);
+  add('whoosh', 0, 0.18); add('gull', 0.1, 0.08); add('toss', 0.15, 0.16); add('splash', SPL, 0.3); add('squawk', SPL + 0.05, 0.18); add('thud', SPL, 0.15); add('pop', SPL + 0.05, 0.18);
+  add('whoosh', T1, 0.15); for (let i = 0; i < 4; i++) add('swish', T1 + i * 0.8, 0.14); add('pop', T1 + 1.2, 0.16); add('pop', T1 + 1.6, 0.16); add('boing', T1 + 2.4, 0.14);
+  add('whoosh', T2, 0.15); add('rope', T2 + 0.1, 0.1); add('sparkle', T2 + 0.5, 0.14); add('gull', T2 + 1.2, 0.07);
+  add('whoosh', T3, 0.15); add('thudbig', T3 + 0.05, 0.3); add('ding', T3 + 0.5, 0.2); add('pop', T3 + 0.6, 0.14);
+  return { total: 13, off: 0, events: E, music: { from: 0, to: 12.6, bpm: 108, gain: 0.09 } };
+})();
+</script>
+<script>window.EP.total = 13;</script>
+<script src="engine.js"></script>
+</body></html>

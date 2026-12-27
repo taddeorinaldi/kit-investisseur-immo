@@ -79,6 +79,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Boulets rouges (3 j) | 85 | 70 % | 56 % | 47 % | 33 % | **21 %** | 8,9 s |
 | Sapin (60 h) | 223 | 75 % | 54 % | 41 % | 25 % | **9 %** | 5,2 s |
 | **Bûche** (60 h) | **222** | 77 % | 57 % | 47 % | **37 %** | **25 %** | **13,7 s** |
+| Réveillon (12 h, publiée le 26/12) | — | 74 % | 52 % | 41 % | 31 % | 18 % | 9,0 s |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -101,6 +102,11 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - ❌ Rétention à 10 s : 9 % (contre 21 % pour Boulets).
 - 👉 **Les rebondissements doivent servir la question** (un gag lié au mystère, repris plus tard dans l'explication), et **la question doit être posée avant 6 s**.
 → Appliqué à « Bûche » : la bûche flambe à 0,15 s, Bob verse du vin à ~4 s (= la vraie tradition provençale, rappelée à 16 s), question à ~5 s.
+
+### Leçon du 27/12 (Réveillon à 12 h)
+- ✅ L'accroche tient comme d'habitude (74 % à 1 s), et les likes partent vite (25 en 12 h).
+- ❌ Entre 3 s et 7 s, on passe de 41 % à 23 % : deux gags d'affilée (Coco à 2,6 s, le BONG de minuit à 5,6 s) avant la question, posée seulement à 7,7 s. À 10 s, il reste 18 %, contre 25 % pour Bûche.
+- 👉 La question doit être dite avant 4 s, et le début de la réponse avant 6 s : un seul gag avant la question, pas deux. Appliqué à « bâbord et tribord » (question à 2,5 s, réponse lancée à 5,3 s).
 
 ### Leçon du 26/12 (Bûche à 60 h)
 - ✅ Le milieu tient : 37 % à 5 s, puis la courbe ne perd que 4 points entre 10 s et 20 s (25 % → 21 %).
@@ -151,6 +157,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Débrief du 24/12 : aucun nouveau commentaire TikTok. Bûche : 99,2 % « Pour toi ».
 - Débrief du 25/12 : Bûche à 36 h = **225 vues TikTok (+4 en 24 h : une seule vague, comme toujours)**, 13,8 s de moyenne, rétention inchangée (25 % à 10 s, 22 % à 20 s, 17 % à 30 s, 12 % à 40 s), 97,9 % « Pour toi ». Aucun nouveau commentaire. YouTube : quota Windsor épuisé (relu demain).
 - Débrief du 26/12 : Bûche à 60 h = 222 spectateurs TikTok, 13,7 s, 22 likes, 2 enregistrements, 0 commentaire, 0 partage, 0 abonné. Courbe : 1 s 77 %, 2 s 57 %, 3 s 47 %, 5 s 37 %, 10 s 25 %, 20 s 21 %, 30 s 17 %, 40 s 12 %, **50 s 7 %**, 60 s 2 %. **Réveillon (25/12) absente de TikTok dans Windsor** → pas encore publiée ? (à confirmer avec Taddeo). Aucun nouveau commentaire. YouTube : quota Windsor épuisé (comme chaque matin avant 9 h).
+- Débrief du 27/12 : Réveillon (publiée le 26/12 à 19 h 10, 12 h) = 25 likes (déjà plus que Bûche à 60 h), 2 enregistrements, 0 commentaire, 0 partage, 0 abonné, 98 % « Pour toi », 9,0 s de moyenne. Courbe : 1 s 74 %, 2 s 52 %, 3 s 41 %, 5 s 31 %, 7 s 23 %, 10 s 18 %, 20 s 11 %, 30 s 10 %, 40 s 6 %. Nombre de spectateurs pas encore donné par TikTok. Aucun nouveau commentaire. YouTube : quota Windsor encore épuisé à 8 h.
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
@@ -174,9 +181,9 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | mar. 22/12 | — (« Bûche » reportée : voix bloquée chez ElevenLabs, rien débité) | | |
 | mer. 23/12 | D'où vient la bûche de Noël ? | taverne de Noël + grande cheminée, flash-back en Provence | **livrée** le 23/12 vers 10 h 15 (62,1 s, −14,0 LUFS, pic −2,4 dBFS) ; voix **623 crédits** (Bob 539 + Coco 84), générée le matin à la demande de Taddeo (les prises du 22/12 avaient échoué sans rien débiter) → **rien à produire ce soir**. Story `stories/2026-12-23.mp4` envoyée (sondage : « maison ou achetée ? »). Crédits restants : ~2 162 jusqu'au 27/12 |
 | jeu. 24/12 | — | | débrief seul (pas de story ni de script) |
-| ven. 25/12 | Pourquoi dit-on « réveillon » ? | port de nuit sous la neige (horloge du port), flash-back sépia (village, caravelle), feu d'artifice | **livrée** le 25/12 vers 17 h 20 (64,2 s, −14,0 LUFS, pic −3,4 dBFS ; Bob −16,3 dB RMS, Coco −17,2 dB) ; voix **643 crédits** (Bob 526 + Coco 117, 1 prise chacune, vitesse normale) ; story `stories/2026-12-25.mp4` envoyée. Crédits restants : ~1 220 jusqu'au 27/12 à 19 h 41 — **non publiée le 25/12 : Taddeo la publie le 26/12 au soir** |
+| ven. 25/12 | Pourquoi dit-on « réveillon » ? | port de nuit sous la neige (horloge du port), flash-back sépia (village, caravelle), feu d'artifice | **livrée** le 25/12 vers 17 h 20 (64,2 s, −14,0 LUFS, pic −3,4 dBFS ; Bob −16,3 dB RMS, Coco −17,2 dB) ; voix **643 crédits** (Bob 526 + Coco 117, 1 prise chacune, vitesse normale) ; story `stories/2026-12-25.mp4` envoyée. Crédits restants : ~1 220 estimés (**580 relevés le 27/12**) jusqu'au 27/12 à 19 h 41 — **non publiée le 25/12 : Taddeo la publie le 26/12 au soir** |
 | sam. 26/12 | **Réveillon** (la vidéo du 25/12, publiée ce soir par Taddeo) | port de nuit sous la neige | **livrée** (rien à produire le soir). Story : reprendre `moteur_web/stories/2026-12-25.mp4` (sans date). Débrief fait ; liste des 20 énigmes du livre prête (`livre/liste_tome1.md`) |
-| dim. 27/12 | Pourquoi dit-on « bâbord » et « tribord » ? (Taddeo veut une vidéo le 27/12 pour garder le rythme ; sujet proposé le 26/12, changeable) | chantier naval hollandais (moulins, quai d'Amsterdam) : nouveau décor | débrief du 27/12 : faits, script, story, devis voix (0 crédit) ; production 17 h 30. **Crédits : ~1 220 restants avant la recharge du 27/12 à 19 h 41** → la voix (~650) passe |
+| dim. 27/12 | Pourquoi dit-on « bâbord » et « tribord » ? (énigme n°14) | port d'Amsterdam en plein jour (`bt_world.js`) | script, faits et story faits (`videos/14_babord_tribord/`, `stories/2026-12-27.mp4` et `_21h.mp4`). Voix estimée **~670 crédits** (Bob 555 + Coco 114), plafond 737. ⚠️ **Il ne reste que 580 crédits jusqu'à la recharge (19 h 41)** : la voix complète est impossible à 17 h 30 → **choix demandé à Taddeo** (voir le débrief du 27/12). Sans réponse : ne rien générer à 17 h 30. |
 | lun. 28/12 | — | | débrief seul |
 | mar. 29/12 | proposition : Les pirates enterraient-ils vraiment leurs trésors ? (Kidd, Gardiners Island 1699, *L'Île au trésor* 1883) | île au trésor (plage, palmiers, coffre) | à confirmer |
 | mer. 30/12 | — | | débrief seul |

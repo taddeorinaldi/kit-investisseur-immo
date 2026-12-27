@@ -1,0 +1,10 @@
+Consignes exactes de la voix « Bâbord et tribord » (eleven_v4, 1 prise chacune). Estimation du 27/12 à 8 h : voir script.txt.
+
+BOB (Capitaine Bob, uiqgyPTTbqMIzt4t34Uc) :
+[shouting] Dis « gauche », et tu frottes le pont ! [pause] [proud] Ces deux mots, on les a piqués… aux Hollandais ! [pause] [storytelling] Autrefois, on dirigeait avec une grande rame, sur le côté droit ! [pause] [laughs] Parce que la plupart des marins étaient droitiers ! [pause] [storytelling] Cette rame, en hollandais : « stier ». Le bord : « boord ». [pause] [excited] « Stierboord »… c'est devenu « tribord » ! [pause] [storytelling] Pour tenir sa rame, le barreur tournait le dos à l'autre côté. [pause] Le dos, en hollandais : « bak ». « Bakboord »… bâbord ! [pause] [warning] Et pour ne pas écraser la rame, on accostait par bâbord ! [pause] [mocking] Parce que ta gauche change quand tu te retournes ! Bâbord, jamais ! [pause] [cheerful] L'astuce : « batterie ». « Ba » à gauche, « tri » à droite ! [pause] [confident] Mon verdict ? Deux mots hollandais, nés d'une rame… et d'un dos tourné ! [pause] [cheerful] Et toi, matelot : gaucher ou droitier ? Réponds en un mot ! [pause] Envoie ça au pote qui confond toujours bâbord et tribord ! [pause] Abonne-toi, moussaillon, pour la prochaine énigme !
+
+COCO (Jojo, Y5gRXpOutKnKQg3SmkiA) :
+[high voice] [mocking] Croâ ! Pourquoi « bâbord » et « tribord », d'abord ? [pause] [curious] Croâ ! Pourquoi à droite ? [pause] [smug] Croâ ! Et bâbord, alors ? [pause] [outraged] Croâ ! Et pourquoi pas juste gauche et droite ?
+
+Ordre des répliques (bob/coco) : bob, coco, bob, bob, coco, bob, bob, bob, coco, bob, bob, bob, coco, bob, bob, bob, bob, bob, bob
+Si une prise reste « pending » plus de 20 min : ne pas relancer sans l'accord de Taddeo (risque de double débit).
