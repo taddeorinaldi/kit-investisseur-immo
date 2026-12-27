@@ -38,6 +38,8 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 
 ---
 
+- **Format des descriptions (demandé par Taddeo le 27/12)** : toujours donner dans la discussion un seul bloc à copier, exactement comme `videos/13_reveillon/publication.txt` (=== TIKTOK (publier vers 19 h) ===, === YOUTUBE SHORTS ===, === INSTAGRAM REELS ===), 4 lignes courtes + hashtags, sans section en plus.
+
 ## 2. Crédits ElevenLabs (règle pour les tâches automatiques)
 - Le débrief du matin **annonce** le coût de la voix du soir.
 - À 17 h 30, la voix est générée **seulement si le coût ≤ 1 000 crédits et ≤ l'annonce du matin + 10 %**. Sinon : on n'y touche pas, et on prévient Taddeo.
