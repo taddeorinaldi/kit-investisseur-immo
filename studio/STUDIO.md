@@ -56,6 +56,10 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Mixage : reprendre `mix_audio` de imagine07_voler/voler.py (répliques au même niveau, bruitages et musique qui s'effacent sous la voix, ≈ -14 LUFS) ; vérifier que la voix est au moins 6 dB au-dessus du reste.
 - Voix avec balise ([excited]…) : l'horodatage du 1er mot peut être faux (balise comptée comme un mot) ; vérifier l'enveloppe sonore avant de couper le début d'un clip.
 - Le héros ne doit JAMAIS quitter l'écran dans les 3 premières secondes (pas de décor vide) : 2–3 plans dans les 2 premières secondes (débrief du 25 déc. : ≈ 50 % de départs avant 3 s sur toutes les vidéos).
+- « Voler » (26 déc., 75 vues en 12 h, chiffres encore fragiles) : le début tient (90 % à 1 s, 49 % à 3 s) mais on perd tout ensuite,
+  49 % à 3 s → 20 % à 8 s (salière, tasse : gros plans d'OBJETS, héros absent) puis 17 % à 21 s → 10 % à 24 s (balance, coffre, liste).
+  8,6 s de moyenne, 9,6 % vue en entier (les autres : 14–18 s, 20–28 %). Règle : **le héros (ou le chat) est dans CHAQUE plan**,
+  jamais plus de 0,5 s d'objet seul, pas d'énumération de situations sans lui ; entre 3 et 8 s, une action du héros, pas une explication.
 - Nouveau style à tester (créateur, 24 déc.) : couleurs vives de jour, histoires absurdes mais divertissantes,
   escalade comique (une idée folle poussée jusqu'au bout), un rebondissement toutes les 2–4 s, coupes sèches.
   Personnages colorés (episodes/imagine07_voler/style_test.py : SUN, PINK, MINT, LILA). Si #7 marche mieux que
@@ -80,14 +84,14 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | mar. 22 déc. | — | — | |
 | mer. 23 déc. | Imagine… #6 « Parler aux animaux » : postée (39,27 s ✓, 299 crédits) : 112 vues en 48 h (bloquée depuis 12 h), 15,6 s de moyenne, 22,7 % vue en entier, 50 % à 3 s, version « plus d'action » | story_1223 livrée | |
 | jeu. 24 déc. | — | — | |
-| ven. 25 déc. | Imagine… #7 « Voler… mais seulement quand tu éternues » : NOUVEAU STYLE couleur + absurde (validé par le créateur le 24/12), **livrée** (episodes/imagine07_voler/voler.py, ≈ 42,4 s, 336 crédits réels), musique joyeuse synthétisée ; le créateur n'a pas pu poster le 25 : il la poste le 26 au soir (planning inchangé) | story_1225_voler livrée (11,5 s, 0 crédit, musique studio/musique_joyeuse.py) | |
+| ven. 25 déc. | Imagine… #7 « Voler… mais seulement quand tu éternues » : NOUVEAU STYLE couleur + absurde (validé par le créateur le 24/12), **livrée** (episodes/imagine07_voler/voler.py, ≈ 42,4 s, 336 crédits réels), musique joyeuse synthétisée ; le créateur n'a pas pu poster le 25 : il l'a postée le 26 à 19h16 (42,4 s ✓) | story_1225_voler livrée (11,5 s, 0 crédit, musique studio/musique_joyeuse.py) | |
 | sam. 26 déc. | — (pas de vidéo) · ESSAI 3D Blender : NOTRE bonhomme en 3D et en couleurs (PAS de style manga, choix du créateur le 24/12), 5 s d’envol, à partir de episodes/essai3d_blender/notre_style_test.py, 0 crédit. Personnage VALIDÉ par le créateur : ne rien changer (cheveux compris) ; seul le décor du fond peut être enrichi (collines, arbres) | — | livré (envol.py + montage.py, 5 s) : 57 min de calcul pour 120 images en 1080×1920, soit 28,5 s par image ; un épisode de 45 s à 24 i/s ≈ 8 h 30. **Le créateur aime la 3D (26/12)** : on passe les épisodes en 3D |
 | dim. 27 déc. | Mini-série A 1/4 « Mon chat est président » : le chat est élu, EN 3D (`episodes/chat_president_1/`), voix et rendu lancés dès le 26 | teaser | **livrée** le 26 au soir (37,4 s, 304 crédits, -13,8 LUFS) ; le 27 à 17h23 : rappel + légende seulement |
-| lun. 28 déc. | — | — | |
+| lun. 28 déc. | (rien à poster) PRÉPARER l'épisode 2/4 en 3D dès le matin : script, voix, brouillon au créateur, rendu 1080p ≈ 8 h (voir « Épisodes en 3D ») | — | |
 | mar. 29 déc. | Mini-série A 2/4 : ses lois absurdes | teaser | |
-| mer. 30 déc. | — | — | |
+| mer. 30 déc. | (rien à poster) PRÉPARER l'épisode 3/4 en 3D dès le matin : script, voix, brouillon au créateur, rendu 1080p ≈ 8 h (voir « Épisodes en 3D ») | — | |
 | jeu. 31 déc. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
-| ven. 1er janv. | — (prolonger le tableau d'une semaine, un jour sur deux) | — | |
+| ven. 1er janv. | (rien à poster) PRÉPARER l'épisode 4/4 en 3D dès le matin : script, voix, brouillon au créateur, rendu 1080p ≈ 8 h (voir « Épisodes en 3D ») + prolonger le tableau | — | |
 | sam. 2 janv. | Mini-série A 4/4 : le chat démissionne (fin complète) | teaser | |
 
 ### Épisodes en 3D : organisation
