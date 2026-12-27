@@ -35,10 +35,9 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 2. Rendu `render.js`, **planche d'aperçus** (≈20 images) vérifiée à l'œil : rien de coupé, titre qui ne touche pas Bob, sous-titres lisibles, panneaux au bon moment.
 3. Son : bruitages + mixage, **−14 LUFS** (mesurer avec `ebur128` sur le mp4 final), chaque voix à un niveau proche de Bob, aucune réplique qui chevauche.
 4. Livraison : `<épisode>_final.mp4` + `videos/NN_sujet/publication.txt` (TikTok / YouTube / Instagram, 5 hashtags max) + commit et push.
+- **Format des descriptions (demandé par Taddeo le 27/12)** : toujours donner dans la discussion un seul bloc à copier, exactement comme `videos/13_reveillon/publication.txt` (=== TIKTOK (publier vers 19 h) ===, === YOUTUBE SHORTS ===, === INSTAGRAM REELS ===), 4 lignes courtes + hashtags, sans section en plus.
 
 ---
-
-- **Format des descriptions (demandé par Taddeo le 27/12)** : toujours donner dans la discussion un seul bloc à copier, exactement comme `videos/13_reveillon/publication.txt` (=== TIKTOK (publier vers 19 h) ===, === YOUTUBE SHORTS ===, === INSTAGRAM REELS ===), 4 lignes courtes + hashtags, sans section en plus.
 
 ## 2. Crédits ElevenLabs (règle pour les tâches automatiques)
 - Le débrief du matin **annonce** le coût de la voix du soir.
