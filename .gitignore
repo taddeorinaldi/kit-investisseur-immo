@@ -7,3 +7,5 @@ timeline.json
 audio/
 st_*/
 __pycache__/
+# images générées de la saga (lourdes, gardées sur le flow ElevenLabs)
+saga/*/img/
