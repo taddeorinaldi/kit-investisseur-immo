@@ -1,0 +1,33 @@
+LA VIE DE BOB — ÉPISODE 3 : « RIO, 1711 » (Bob perd son œil et trouve Coco)
+Formule « décor vivant » (CLAUDE.md § 12) : vieux Bob en voix off, images réalistes animées en code, clip(s) Kling.
+Flow ElevenLabs : QRHRpS6kPJm5D4D272e8. Bob a 15 ans (né en 1696) : référence Bob enfant 70JV7UjScsIe5W03nP6l « vieilli à 15 ans » ;
+vieux Bob (accroche et fin) : référence E6MsO8f7hg3uzqR1vIGw. Après l'éclat : pansement sur l'œil droit (le bandeau viendra ensuite).
+
+FAITS VÉRIFIÉS (27/12)
+- Septembre 1711, guerre de Succession d'Espagne : l'escadre de Duguay-Trouin attaque Rio de Janeiro (Wikipédia « Battle of Rio de Janeiro »).
+- Financement : 700 000 livres avancées par des armateurs malouins, payés sur le butin (Babigeon, Service historique de la Défense).
+- Forces : sources variables (12, 15 ou 17 navires) ; « environ 6 000 hommes » partout → dit « une quinzaine de navires, six mille hommes ».
+- Motif : l'échec de Duclerc en 1710 ; ses hommes étaient prisonniers à Rio, Duclerc y meurt le 18 mars 1711 ; le raid libère les survivants.
+- 12 septembre 1711 : l'escadre force l'entrée de la baie, masquée par la brume / un épais brouillard, sous le feu des forts
+  (Le Peuple breton, Starbay, Herodote.net, Wikipédia FR ; quelques sources disent 11 ou 14 septembre).
+- 21 septembre 1711 : prise de la ville (Herodote.net, Wikipédia) → « neuf jours plus tard ».
+- Rançon : montant variable selon les sources → non chiffré dans le script. Non retenu : l'orage de la nuit du 20 septembre (non confirmé).
+- Fictif : Bob, son œil (éclat de bois), Coco (perroquet vert aux ailes rouges, crie « Ladrão ! », « Voleur ! » en portugais).
+
+SCRIPT (voix off du vieux Bob ; C = Coco) — plans
+1  Tu veux savoir ce qu'il y a sous mon bandeau ?                 [p01 vieux Bob, gros plan, bougie, il touche son bandeau — clip Kling]
+2  Un trou… et une histoire. Celle de Rio, en 1711.               [p01 suite + titre « LA VIE DE BOB · ÉPISODE 3 »]
+3  J'ai quinze ans. Les armateurs de Saint-Malo paient une flotte à Duguay-Trouin : cap sur le Brésil !   [p02 Saint-Malo, remparts, Bob à 15 ans porte un rouleau de cordage]
+4  Une quinzaine de navires, six mille hommes. Le but : délivrer nos marins, prisonniers à Rio depuis l'année d'avant.   [p03 la flotte en mer, lumière dorée]
+5  Le 12 septembre, un brouillard épais tombe sur la baie.        [p05 la baie dans le brouillard, pains de sucre, navires fantômes]
+6  On fonce dedans… droit sous les canons des forts portugais.   [p06 fort de pierre qui tire dans la brume, éclairs orange]
+7  Un boulet frappe le pont ! Le bois explose en éclats…          [p07 impact sur le pont, éclats de bois, Bob se protège (sans sang)]
+8  Un éclat me prend l'œil droit. Je ne vois plus que du rouge.   [p08 gros plan Bob, main sur l'œil droit, fumée, lumière rouge (sans plaie visible)]
+9  Neuf jours plus tard, Rio est à nous.                          [p09 la ville de 1711 (églises blanches, toits rouges), drapeau français, Bob avec un pansement]
+10 Dans une maison vide, j'entends une petite voix…             [p10 maison coloniale vide, rayons de soleil, perchoir]
+   C : Ladrão ! Ladrão !
+11 « Voleur », en portugais ! Un perroquet vert, aux ailes rouges. Il m'a mordu le doigt… et ne m'a plus jamais quitté.   [p11 Coco mord le doigt de Bob, Bob rit]
+12 Ce jour-là, j'ai perdu un œil… et j'ai gagné Coco.            [p12 coucher de soleil sur la baie, Bob et Coco sur l'épaule]
+13 Et toi : tu aurais gardé l'œil, ou le perroquet ? Réponds en un mot !   [p04 vieux Bob + Coco ; cartes ŒIL / PERROQUET]
+14 Envoie ça au pote qui parle autant que Coco. La suite : ma boucle d'oreille en or. Abonne-toi, moussaillon !   [« À SUIVRE… »]
+(p04 = Duguay-Trouin sur la dunette, Bob derrière lui, inséré sur la phrase 3 ou 4 selon le minutage.)
