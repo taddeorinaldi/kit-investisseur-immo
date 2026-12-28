@@ -182,8 +182,8 @@ class Man:
 
 # ------------------------------------------------------------ le chat
 class Cat:
-    def __init__(s, sash=True):
-        o_, d_, w_, pk = mat((1, .56, .14), .55), mat((.86, .38, .08), .55), mat((1, .95, .88), .55), mat((.98, .52, .58), .5)
+    def __init__(s, sash=True, poil=(1, .56, .14), raies=(.86, .38, .08)):
+        o_, d_, w_, pk = mat(poil, .55), mat(raies, .55), mat((1, .95, .88), .55), mat((.98, .52, .58), .5)
         r = s.root = empty(); h = s.head = empty(r)
         ball((0, 0, 0), (1.02, .90, .88), o_, h, 56)
         for d in (-1, 1):
@@ -232,6 +232,19 @@ class Cat:
 
     def at(s, p, rz=0., sc_=1., rx=0., ry=0.):
         s.root.location = p; s.root.rotation_euler = (rx, ry, rz); s.root.scale = sc_ if isinstance(sc_, tuple) else (sc_,) * 3; return s
+
+
+def dog(col=(.62, .40, .22), dark=(.36, .20, .10), parent=None):
+    """Chien assis (pattes à z = -2.6, face vers -Y). Renvoie (racine, tête, mâchoire)."""
+    c, k, w = mat(col, .6), mat(dark, .6), mat((.96, .88, .76), .6); r = empty(parent); h = empty(r)
+    ball((0, 0, 0), (1.0, .95, .95), c, h); ball((0, -.85, -.25), (.52, .58, .38), w, h); ball((0, -1.40, -.05), (.20, .15, .15), BLACK, h, 20)
+    j = ball((0, -.86, -.62), (.38, .42, .10), mat((.55, .08, .12)), h, 24)
+    for d in (-1, 1):
+        ball((d * 1.0, .05, -.02), (.22, .42, .74), k, h, 28, (0, d * -.28, 0)); ball((d * .38, -.80, .26), (.21, .12, .23), WHITE, h, 24); ball((d * .36, -.90, .25), (.10, .06, .12), BLACK, h, 16)
+        Tube(2, .06, k, h).set([(d * .16, -.90, .46), (d * .56, -.74, .64)]); cyl((d * .20, -1.22, -.50), .07, .22, WHITE, h, (PI, 0, 0), .01, 10)
+        Tube(3, .22, c, r).set([(d * .36, .0, -1.3), (d * .42, -.30, -1.9), (d * .38, -.36, -2.4)]); ball((d * .38, -.46, -2.45), (.28, .36, .20), w, r, 20); ball((d * .66, -.05, -2.35), (.34, .52, .28), c, r, 24)
+    ball((0, .35, -1.65), (.78, .70, 1.0), c, r); ball((0, .0, -1.55), (.48, .42, .70), w, r, 28); cyl((0, .10, -.86), .66, .20, RED, r); ball((0, -.58, -.98), .15, GOLD, r, 16)
+    Tube(3, .13, c, r).set([(0, .9, -2.0), (.7, 1.3, -1.7), (.9, 1.3, -.9)]); return r, h, j
 
 
 def cat_icon(size, parent=None, p=(0, 0, 0), bg=(.25, .60, .98)):
