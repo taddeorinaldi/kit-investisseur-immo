@@ -9,7 +9,7 @@ Les règles de fond (personnage, voix, accroche, sous-titres, formats, moteur) s
 
 | Heure | Qui | Quoi |
 |---|---|---|
-| ~8 h | Claude (tâche programmée) | **Débrief** court envoyé en notification → réponses aux commentaires → script + scènes de la vidéo du jour → **story** livrée avant midi |
+| 9 h 10 | Claude (tâche programmée) | **Débrief** court envoyé en notification → réponses aux commentaires → script + scènes de la vidéo du jour → **story** livrée avant midi |
 | 12 h–13 h | Taddeo | poste la story (+ le sondage proposé) |
 | ~17 h 30 | Claude (tâche programmée) | **Production** : voix (estimation puis génération), rendu, planche d'aperçus, contrôle du son → livraison **avant 19 h** : vidéo + description + 5 hashtags |
 | 19 h–19 h 30 | Taddeo | poste la vidéo (TikTok, YouTube Shorts, Instagram) |
@@ -167,7 +167,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Débrief du 25/12 : Bûche à 36 h = **225 vues TikTok (+4 en 24 h : une seule vague, comme toujours)**, 13,8 s de moyenne, rétention inchangée (25 % à 10 s, 22 % à 20 s, 17 % à 30 s, 12 % à 40 s), 97,9 % « Pour toi ». Aucun nouveau commentaire. YouTube : quota Windsor épuisé (relu demain).
 - Débrief du 26/12 : Bûche à 60 h = 222 spectateurs TikTok, 13,7 s, 22 likes, 2 enregistrements, 0 commentaire, 0 partage, 0 abonné. Courbe : 1 s 77 %, 2 s 57 %, 3 s 47 %, 5 s 37 %, 10 s 25 %, 20 s 21 %, 30 s 17 %, 40 s 12 %, **50 s 7 %**, 60 s 2 %. **Réveillon (25/12) absente de TikTok dans Windsor** → pas encore publiée ? (à confirmer avec Taddeo). Aucun nouveau commentaire. YouTube : quota Windsor épuisé (comme chaque matin avant 9 h).
 - Débrief du 27/12 : Réveillon (publiée le 26/12 à 19 h 10, 12 h) = 25 likes (déjà plus que Bûche à 60 h), 2 enregistrements, 0 commentaire, 0 partage, 0 abonné, 98 % « Pour toi », 9,0 s de moyenne. Courbe : 1 s 74 %, 2 s 52 %, 3 s 41 %, 5 s 31 %, 7 s 23 %, 10 s 18 %, 20 s 11 %, 30 s 10 %, 40 s 6 %. Nombre de spectateurs pas encore donné par TikTok. Aucun nouveau commentaire. YouTube : quota Windsor encore épuisé à 8 h.
-- Débrief du 28/12 : Réveillon à 36 h = 215 spectateurs TikTok, 25 likes (+0 en 24 h), 2 enregistrements, 0 commentaire, 0 partage, 0 abonné, 8,9 s ; courbe inchangée (20 s 11 %, 30 s 9 %, 40 s 6 %, 50 s 5 %). Bûche : 224 spectateurs, 22 likes (plus rien ne bouge). Saga ép. 3 publiée le 27/12 à 19 h 22 : 4 likes, nombre de spectateurs pas encore donné. Aucun nouveau commentaire. YouTube : quota Windsor épuisé (il se recharge à 9 h, heure de Paris ; le débrief passe à 7 h 49, donc trop tôt).
+- Débrief du 28/12 : Réveillon à 36 h = 215 spectateurs TikTok, 25 likes (+0 en 24 h), 2 enregistrements, 0 commentaire, 0 partage, 0 abonné, 8,9 s ; courbe inchangée (20 s 11 %, 30 s 9 %, 40 s 6 %, 50 s 5 %). Bûche : 224 spectateurs, 22 likes (plus rien ne bouge). Saga ép. 3 publiée le 27/12 à 19 h 22 : 4 likes, nombre de spectateurs pas encore donné. Aucun nouveau commentaire. YouTube : quota Windsor épuisé (il se recharge à 9 h, heure de Paris) → **débrief décalé de 7 h 47 à 9 h 10 à la demande de Taddeo (28/12)** ; chiffres YouTube à lire au passage de 9 h 10.
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
