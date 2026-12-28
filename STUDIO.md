@@ -109,7 +109,10 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - ❌ **Pire rétention de la chaîne sur TikTok** : 60 % à 1 s, 28 % à 2 s, 16 % à 3 s, 10 % à 5 s, 3 % à 10 s, 2,8 s de moyenne, 4 likes. La diffusion est normale (97 % « Pour toi ») : c'est l'image et le rythme qui font partir.
 - ❌ Ce qu'on voit à l'écran : un seul plan sombre du vieux Bob pendant 4,5 s, sans action, avec une phrase lente (le mot « bandeau » n'arrive qu'à 1,8 s). Au changement de plan, l'histoire commence comme un cours (« Celle de Rio… ») : encore 10 % → 3 % entre 5 s et 7 s.
 - Les 3 épisodes réalistes sont les plus faibles à 2 s (33 %, 49 %, 28 %) ; les cartoons tiennent entre 45 % et 74 %. L'épisode a coûté 12 453 crédits, contre ~650 pour un cartoon.
-- 👉 **Ne pas refaire d'épisode réaliste avant d'avoir lu les chiffres YouTube** (l'ép. 2 y avait rapporté +10 abonnés). Piste à proposer à Taddeo : la suite de la saga en cartoon.
+- ❌ **YouTube (lu à 9 h 10) : 29 vues en 14 h**, contre 1 165 (Sapin) et 1 370 (Bûche) en 12 h. YouTube ne l'a presque pas montrée. Une vidéo y fait presque toutes ses vues le 1er jour (ép. 2 : 1 207 sur 1 410 ; ép. 1 : 84 sur 111), donc un rattrapage est peu probable. Cause inconnue ; à noter : titre presque identique à celui du 27/11 (« Pourquoi les pirates portaient un bandeau ? »).
+- Saga réaliste sur YouTube : 111, 1 410 (+10 abonnés) et 29 vues. Une réussite sur trois ; les cartoons font entre 770 et 1 550 vues à chaque fois.
+- 👉 **Plus d'épisode réaliste sans demande de Taddeo.** Proposition faite le 28/12 : continuer la saga en cartoon (~650 crédits). Relire Rio le 29/12 pour confirmer.
+- 👉 Ne pas reprendre un titre YouTube déjà utilisé, même à peu près.
 - 👉 « Bâbord et tribord » respecte déjà la leçon : décor clair, seau d'eau sur Coco dès l'image 0, question à 2,5 s.
 
 ### Leçon du 27/12 (Réveillon à 12 h)
@@ -150,6 +153,10 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Cerveau en compote (5 j) | 1 200 | 670 | **42,2 s** | **54 %** | 25 | +2 |
 | Boulets rouges (3 j) | 1 321 | **863** | 29,1 s | 38 % | 20 | **+6** |
 | Père Noël (6 j) | 1 259 | 704 | 25,4 s | 34 % | 19 | +1 |
+| **Bûche** (5 j, lu le 28/12) | **1 550** | **890** | 29,7 s | 41 % | 26 | +4 |
+| Réveillon (38 h, lu le 28/12) | 1 483 | — | — | — | 25 | — |
+| Sapin (7 j, lu le 28/12) | 1 305 | 745 | 23,1 s | 31 % | 10 | +2 |
+| Saga ép. 3 « Rio » (14 h, lu le 28/12) | **29** | — | — | — | 2 | — |
 | Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
 | Code des pirates | 1 195 | 633 | 35,3 s | 51 % | 49 | +4 |
 - Compote : **15× plus de vues que sur TikTok** (1 135 contre 76), et la meilleure durée moyenne d'un Short de ~1 min.
@@ -167,7 +174,9 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Débrief du 25/12 : Bûche à 36 h = **225 vues TikTok (+4 en 24 h : une seule vague, comme toujours)**, 13,8 s de moyenne, rétention inchangée (25 % à 10 s, 22 % à 20 s, 17 % à 30 s, 12 % à 40 s), 97,9 % « Pour toi ». Aucun nouveau commentaire. YouTube : quota Windsor épuisé (relu demain).
 - Débrief du 26/12 : Bûche à 60 h = 222 spectateurs TikTok, 13,7 s, 22 likes, 2 enregistrements, 0 commentaire, 0 partage, 0 abonné. Courbe : 1 s 77 %, 2 s 57 %, 3 s 47 %, 5 s 37 %, 10 s 25 %, 20 s 21 %, 30 s 17 %, 40 s 12 %, **50 s 7 %**, 60 s 2 %. **Réveillon (25/12) absente de TikTok dans Windsor** → pas encore publiée ? (à confirmer avec Taddeo). Aucun nouveau commentaire. YouTube : quota Windsor épuisé (comme chaque matin avant 9 h).
 - Débrief du 27/12 : Réveillon (publiée le 26/12 à 19 h 10, 12 h) = 25 likes (déjà plus que Bûche à 60 h), 2 enregistrements, 0 commentaire, 0 partage, 0 abonné, 98 % « Pour toi », 9,0 s de moyenne. Courbe : 1 s 74 %, 2 s 52 %, 3 s 41 %, 5 s 31 %, 7 s 23 %, 10 s 18 %, 20 s 11 %, 30 s 10 %, 40 s 6 %. Nombre de spectateurs pas encore donné par TikTok. Aucun nouveau commentaire. YouTube : quota Windsor encore épuisé à 8 h.
-- Débrief du 28/12 : Réveillon à 36 h = 215 spectateurs TikTok, 25 likes (+0 en 24 h), 2 enregistrements, 0 commentaire, 0 partage, 0 abonné, 8,9 s ; courbe inchangée (20 s 11 %, 30 s 9 %, 40 s 6 %, 50 s 5 %). Bûche : 224 spectateurs, 22 likes (plus rien ne bouge). Saga ép. 3 publiée le 27/12 à 19 h 22 : 4 likes, nombre de spectateurs pas encore donné. Aucun nouveau commentaire. YouTube : quota Windsor épuisé (il se recharge à 9 h, heure de Paris) → **débrief décalé de 7 h 47 à 9 h 10 à la demande de Taddeo (28/12)** ; chiffres YouTube à lire au passage de 9 h 10.
+- Débrief du 28/12 : Réveillon à 36 h = 215 spectateurs TikTok, 25 likes (+0 en 24 h), 2 enregistrements, 0 commentaire, 0 partage, 0 abonné, 8,9 s ; courbe inchangée (20 s 11 %, 30 s 9 %, 40 s 6 %, 50 s 5 %). Bûche : 224 spectateurs, 22 likes (plus rien ne bouge). Saga ép. 3 publiée le 27/12 à 19 h 22 : 4 likes, nombre de spectateurs pas encore donné. Aucun nouveau commentaire. YouTube : quota Windsor épuisé (il se recharge à 9 h, heure de Paris) → **débrief décalé de 7 h 47 à 9 h 10 à la demande de Taddeo (28/12)** ; chiffres YouTube lus à 9 h 10.
+- 28/12 à 9 h 10, YouTube : **47 abonnés** (31 le 16/12), 17 595 vues au total. Bûche 1 550 (record de la chaîne, 890 vues engagées, 1 partage = le premier), Réveillon 1 483 (38 h), Saga ép. 2 1 410, Corsaires 1 367, Boulets 1 363, Sapin 1 305, Pommes 1 277, Père Noël 1 274, Surnoms 1 223, Compote 1 213, Code 1 199, Lapin 1 189, Saga ép. 1 111, Ocracoke 48, **Saga ép. 3 29 (14 h)**. Les analyses détaillées ont ~2 jours de retard (rien encore pour Réveillon ni Rio). Quota OK à 9 h 10.
+- Courbe YouTube de Bûche : 82 % à 10 % de la vidéo (~6 s), 60 % à 20 % (~12 s), 38 % à la moitié, 10 % à 90 %. Saga ép. 2 : 39 % à la moitié et encore 34 % à 85 %, d'où ses abonnés (hypothèse).
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
