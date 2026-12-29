@@ -63,6 +63,11 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - « Mon chat est président » 1/4 (27 déc., 78 vues en 12 h) : l'histoire tient (17 % à 22 s → 15 % à 37 s, meilleur taux de j'aime du compte),
   mais l'image 0 trop calme (un chat qui salue) perd 32 % des gens dès la 1re seconde (« Voler » et son toit qui explose : 10 %).
   Règle : **l'image 0 est un choc physique en cours** (explosion, écrasement, chute), jamais une pose. Appliqué au 2/4 (réveil pulvérisé).
+- Comparaison (29 déc.), gens encore là à 3 s / 10 s : « Voir le futur » 60 / 44 % (615 vues), autres « Imagine » 49-56 / 33-39 %,
+  « Voler » 48 / 20 %, « Chat président » 1/4 38 / 27 % (≈ 80 vues chacune : petit échantillon). Les nouveaux formats perdent surtout avant 10 s.
+  Ce qui tenait : **une promesse comprise dès la 1re phrase** (une règle simple, « et toi tu ferais quoi ? »). À garder dans l'absurde :
+  1re phrase = la règle folle de l'épisode, 1re conséquence avant 3 s, nouvelle conséquence toutes les 2-3 s jusqu'à 10 s.
+  Bilan de la série à faire après le 2/4 (débrief du 30 déc.) avant d'écrire la suite.
 - Nouveau style à tester (créateur, 24 déc.) : couleurs vives de jour, histoires absurdes mais divertissantes,
   escalade comique (une idée folle poussée jusqu'au bout), un rebondissement toutes les 2–4 s, coupes sèches.
   Personnages colorés (episodes/imagine07_voler/style_test.py : SUN, PINK, MINT, LILA). Si #7 marche mieux que
