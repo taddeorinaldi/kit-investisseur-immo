@@ -34,7 +34,7 @@ function storyFrame(t) {
     sBob(t, 420, 1100, 0.95, t < SPL ? SHOUT : UP, t < SPL ? 'angry' : 'happy');
     const wet = t > SPL;
     drawCocoTalk(t, 760, wet ? 1080 : 1040, 0.55, 0);
-    if (!wet) { const u = clamp(t / SPL, 0, 1); bucket(lerp(1100, 780, u), lerp(620, 880, u) - 220 * Math.sin(u * Math.PI), 0.7, lerp(0, 2.6, u)); }
+    if (!wet) { const u = clamp(t / SPL, 0, 1); bucket(lerp(725, 775, u), lerp(800, 850, u), 0.6, lerp(0.35, 2.6, u * u)); }
     else { bucket(780, 900, 0.7, Math.PI); bigSplash(t, SPL, 770, 1000, 1.2); soapBubbles(t, 760, 1100, 6, 0.8); }
     scrubBrush(640, 1330, 0.7, 0.5);
     ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > SPL) stampText(t, SPL, 540, 1460, '« GAUCHE » ? INTERDIT !', 760);
@@ -44,7 +44,7 @@ function storyFrame(t) {
     sBob(t, 540, 1120, 0.85, NERVOUS, 'worried', { flip });
     drawCocoTalk(t, 900, 1290, 0.4, 0); dizzy(t, 900, 1170, 0.7);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    sideArrow(flip ? 840 : 240, 860, flip ? 1 : -1, 'GAUCHE ?', '#5b6fb5', popScale(t, T1 + turns * 0.8), 0.85);
+    sideArrow(flip ? 885 : 195, 860, flip ? 1 : -1, 'GAUCHE ?', '#5b6fb5', popScale(t, T1 + turns * 0.8), 0.85);
     sideArrow(220, 1420, -1, 'BÂBORD ?', BT_RED, popScale(t, T1 + 1.2), 0.8);
     sideArrow(860, 1420, 1, 'TRIBORD ?', BT_GREEN, popScale(t, T1 + 1.6), 0.8);
   } else if (t < T3) { // l'ancêtre mystérieux : une vieille nef vue de l'arrière, sa grande rame qui brille

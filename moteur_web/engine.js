@@ -363,7 +363,7 @@ function drawBobFigure(t, o) {
   } else {
     ctx.beginPath(); ctx.arc(10, -112, 36, 0.25 * Math.PI, 0.75 * Math.PI); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke();
   }
-  const bl = mood === 'smug' ? 0.35 : (t % 3.7) < 0.12 ? 0.15 : 1;
+  const bl = mood === 'smug' ? 0.35 : ((t + 1.0) % 3.7) < 0.12 ? 0.15 : 1; // +1.0 : jamais de clignement sur l'image 0 (miniature)
   const er = mood === 'shock' ? 19 : 13;
   if (mood === 'shock') circle(46, -182, 27, '#fff', OUT, 4);
   ellipse(46, -182, er, er * bl, 0, OUT);

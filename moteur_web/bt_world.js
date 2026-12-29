@@ -115,9 +115,10 @@ function navLight(x, y, col, t, s = 1) {
 function sideArrow(x, y, dir, txt, col, k = 1, s = 1) {
   if (k <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k);
-  ctx.beginPath(); ctx.moveTo(dir * 190, 0); ctx.lineTo(dir * 90, -80); ctx.lineTo(dir * 90, -40); ctx.lineTo(-dir * 150, -40); ctx.lineTo(-dir * 150, 40); ctx.lineTo(dir * 90, 40); ctx.lineTo(dir * 90, 80); ctx.closePath(); fs(col, OUT, 8);
+  ctx.font = '900 54px Pop'; const W = Math.max(150, ctx.measureText(txt).width - 30); // la flèche s'allonge pour contenir le mot
+  ctx.beginPath(); ctx.moveTo(dir * 190, 0); ctx.lineTo(dir * 90, -80); ctx.lineTo(dir * 90, -44); ctx.lineTo(-dir * W, -44); ctx.lineTo(-dir * W, 44); ctx.lineTo(dir * 90, 44); ctx.lineTo(dir * 90, 80); ctx.closePath(); fs(col, OUT, 8);
   ctx.font = '900 54px Pop'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = OUT; ctx.lineWidth = 10;
-  ctx.strokeText(txt, -dir * 20, 4); ctx.fillStyle = '#ffffff'; ctx.fillText(txt, -dir * 20, 4, 300);
+  const cx = dir * (112 - W) / 2; ctx.strokeText(txt, cx, 4); ctx.fillStyle = '#ffffff'; ctx.fillText(txt, cx, 4);
   ctx.restore();
 }
 // ---------- tuile de mot (planche de bois) : « STIER », « BOORD », « BAK »… ----------

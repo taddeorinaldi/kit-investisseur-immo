@@ -1,10 +1,10 @@
-« Pourquoi dit-on « bâbord » et « tribord » ? » — Énigme pirate n°14 (dim. 27/12)
+« Pourquoi dit-on « bâbord » et « tribord » ? » — Énigme pirate n°14 (mar. 29/12)
 Décor : port d'Amsterdam en plein jour (maisons à pignons à redents colorées, moulin qui tourne, drapeau hollandais, tulipes),
 le pont du navire de Bob à quai ; flash-back « autrefois » : une nef vue de l'arrière, grand aviron de gouverne à droite, barreur ;
 gag vers 33 s : le navire accoste du mauvais côté, CRAC, la rame casse et Coco tombe à l'eau. Fichiers : moteur_web/bt_world.js, story_bt.html.
 Voix : Bob = Capitaine Bob (uiqgyPTTbqMIzt4t34Uc), Coco = Jojo (Y5gRXpOutKnKQg3SmkiA), eleven_v4, 1 prise chacun.
 Coût estimé le 27/12 à 8 h (estimate_only, 0 crédit dépensé) : Bob 555 + Coco 114 = ~670 crédits (plafond du soir ≤ 737).
-⚠️ Solde ElevenLabs le 27/12 à 8 h : 580 crédits seulement jusqu'à la recharge (27/12 à 19 h 41) → voix complète impossible à 17 h 30.
+Estimation refaite le 29/12 au matin : Bob 546 + Coco 112 = 659 crédits (plafond du soir : 725). Solde : 93 502 crédits.
 Durée estimée : ~61–63 s (à recaler sur la vraie voix).
 
 FAITS VÉRIFIÉS (26–27/12)

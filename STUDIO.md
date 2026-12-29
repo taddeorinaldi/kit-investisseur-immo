@@ -80,8 +80,8 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Boulets rouges (3 j) | 85 | 70 % | 56 % | 47 % | 33 % | **21 %** | 8,9 s |
 | Sapin (60 h) | 223 | 75 % | 54 % | 41 % | 25 % | **9 %** | 5,2 s |
 | **Bûche** (60 h) | **222** | 77 % | 57 % | 47 % | **37 %** | **25 %** | **13,7 s** |
-| Réveillon (36 h) | 215 | 74 % | 52 % | 41 % | 31 % | 18 % | 8,9 s |
-| Saga ép. 3 « Rio » (12 h) | — | 60 % | **28 %** | **16 %** | **10 %** | **3 %** | **2,8 s** |
+| Réveillon (3 j) | 221 | 74 % | 52 % | 41 % | 31 % | 18 % | 8,9 s |
+| Saga ép. 3 « Rio » (38 h) | 96 | 61 % | **28 %** | **18 %** | **11 %** | **4 %** | **3,4 s** |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -104,6 +104,12 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - ❌ Rétention à 10 s : 9 % (contre 21 % pour Boulets).
 - 👉 **Les rebondissements doivent servir la question** (un gag lié au mystère, repris plus tard dans l'explication), et **la question doit être posée avant 6 s**.
 → Appliqué à « Bûche » : la bûche flambe à 0,15 s, Bob verse du vin à ~4 s (= la vraie tradition provençale, rappelée à 16 s), question à ~5 s.
+
+### Leçon du 29/12 (Rio à 38 h, Réveillon à 3 j)
+- ❌ Rio est confirmée comme la vidéo la plus faible : 42 vues YouTube, 96 spectateurs TikTok, 5 likes, 0,8 % vue en entier (Bûche et Réveillon : 2 %).
+- ✅ Réveillon : 9 s de moyenne sur TikTok, mais **+6 abonnés sur YouTube** (deuxième meilleur score, à égalité avec Boulets). Les cartoons courts sur une expression ou une tradition restent la valeur sûre.
+- ❌ Défaut trouvé dans le moteur : Bob clignait des yeux **exactement à l'image 0** (`engine.js`, cycle de 3,7 s), donc l'œil fermé sur la miniature quand il est à l'écran au départ. Corrigé le 29/12.
+- 👉 « Bâbord et tribord » : vérifier l'image 0 en grand (œil ouvert, seau visible au-dessus de Coco dès le départ, titre qui ne touche pas le chapeau).
 
 ### Leçon du 28/12 (Saga ép. 3 « Rio » à 12 h)
 - ❌ **Pire rétention de la chaîne sur TikTok** : 60 % à 1 s, 28 % à 2 s, 16 % à 3 s, 10 % à 5 s, 3 % à 10 s, 2,8 s de moyenne, 4 likes. La diffusion est normale (97 % « Pour toi ») : c'est l'image et le rythme qui font partir.
@@ -154,9 +160,9 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Boulets rouges (3 j) | 1 321 | **863** | 29,1 s | 38 % | 20 | **+6** |
 | Père Noël (6 j) | 1 259 | 704 | 25,4 s | 34 % | 19 | +1 |
 | **Bûche** (5 j, lu le 28/12) | **1 550** | **890** | 29,7 s | 41 % | 26 | +4 |
-| Réveillon (38 h, lu le 28/12) | 1 483 | — | — | — | 25 | — |
+| Réveillon (3 j, lu le 29/12) | 1 489 | 760 | 26,8 s | 34 % | 25 | **+6** |
 | Sapin (7 j, lu le 28/12) | 1 305 | 745 | 23,1 s | 31 % | 10 | +2 |
-| Saga ép. 3 « Rio » (14 h, lu le 28/12) | **29** | — | — | — | 2 | — |
+| Saga ép. 3 « Rio » (38 h, lu le 29/12) | **42** | — | — | — | 3 | — |
 | Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
 | Code des pirates | 1 195 | 633 | 35,3 s | 51 % | 49 | +4 |
 - Compote : **15× plus de vues que sur TikTok** (1 135 contre 76), et la meilleure durée moyenne d'un Short de ~1 min.
@@ -177,6 +183,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Débrief du 28/12 : Réveillon à 36 h = 215 spectateurs TikTok, 25 likes (+0 en 24 h), 2 enregistrements, 0 commentaire, 0 partage, 0 abonné, 8,9 s ; courbe inchangée (20 s 11 %, 30 s 9 %, 40 s 6 %, 50 s 5 %). Bûche : 224 spectateurs, 22 likes (plus rien ne bouge). Saga ép. 3 publiée le 27/12 à 19 h 22 : 4 likes, nombre de spectateurs pas encore donné. Aucun nouveau commentaire. YouTube : quota Windsor épuisé (il se recharge à 9 h, heure de Paris) → **débrief décalé de 7 h 47 à 9 h 10 à la demande de Taddeo (28/12)** ; chiffres YouTube lus à 9 h 10.
 - 28/12 à 9 h 10, YouTube : **47 abonnés** (31 le 16/12), 17 595 vues au total. Bûche 1 550 (record de la chaîne, 890 vues engagées, 1 partage = le premier), Réveillon 1 483 (38 h), Saga ép. 2 1 410, Corsaires 1 367, Boulets 1 363, Sapin 1 305, Pommes 1 277, Père Noël 1 274, Surnoms 1 223, Compote 1 213, Code 1 199, Lapin 1 189, Saga ép. 1 111, Ocracoke 48, **Saga ép. 3 29 (14 h)**. Les analyses détaillées ont ~2 jours de retard (rien encore pour Réveillon ni Rio). Quota OK à 9 h 10.
 - Courbe YouTube de Bûche : 82 % à 10 % de la vidéo (~6 s), 60 % à 20 % (~12 s), 38 % à la moitié, 10 % à 90 %. Saga ép. 2 : 39 % à la moitié et encore 34 % à 85 %, d'où ses abonnés (hypothèse).
+- Débrief du 29/12 (9 h 10) : TikTok, Rio à 38 h = 96 spectateurs, 5 likes, 3,4 s, 96,8 % « Pour toi », 0 commentaire, 0 partage, 0 abonné ; Réveillon 221 spectateurs (+6), 25 likes ; Bûche 224, 22 likes. Aucun nouveau commentaire. YouTube : **48 abonnés** (+1), 17 617 vues ; Bûche 1 550, Réveillon 1 489, Rio 42 (+13 en 24 h).
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
@@ -205,6 +212,6 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | dim. 27/12 | **Saga ép. 3 « Rio, 1711 »** (Bob perd son œil et trouve Coco), demandé par Taddeo le 27/12 au matin | baie de Rio dans le brouillard, fort portugais, ville coloniale | script et faits faits (`saga/ep3/script.txt`, flow `QRHRpS6kPJm5D4D272e8`). Devis : A ≈ 7 100 crédits (1 clip Kling), B ≈ 11 300 (3 clips), C ≈ 17 500 (6 clips). **Accord saga : oui, le 27/12 (option B, 3 clips)** ; + p11 refaite (bandage sur l'œil) acceptée le 27/12 (906). **livrée** le 27/12 vers 14 h 25, **publiée le 27/12 à 19 h 22** (64,4 s, −14,0 LUFS, pic −2,1 dBFS ; `saga/ep3/out/saga_ep3_rio1711.mp4`, texte `saga/ep3/publication.txt`) → **rien à produire à 17 h 30**. Story `stories/2026-12-27_saga3.mp4` envoyée à 14 h 20 (en retard sur midi). Dépensé : voix 621, 11 images 4 530, retouche p11 906, 3 clips 6 276, 4 détourages 120 → **12 453 crédits** (devis 11 300, dépassement accepté par Taddeo pour p11). Crédits revenus : 121 580. Story bâbord du 27/12 à ne pas poster. |
 | — | **Épisode spécial anime** « Bob contre le Commodore Sainte-Croix » (Kling 4.0, 9:16, 720p), demandé par Taddeo le 27/12 | deux navires dans la tempête | **arrêté par Taddeo le 27/12** après le test de la séquence 1 : trop de bugs, pas assez épique, un épisode complet coûterait trop cher (~57 000 crédits pour plus d'une minute en 720p). **Ne pas relancer sans demande.** Faits : planches `saga/anime/`, image du combat, séquence 1 (10 s, sur le flow). Flow `QRHRpS6kPJm5D4D272e8` : Bob corrigé `0rSzk1CimXBfm5vX6702`, Commodore corrigé `CDhyp20oIy856UuR4ntY`, combat `t2ewHpOWfygHWLLbYkfv`, séquence 1 `EZZZsUdoIUzbDGDhdUgS`. Kling 4.0 : ~939 crédits/s en 720p, ~1 405 en 1080p. Dépensé : 1 802 + 1 802 + 2 403 + 9 385 = **15 392 crédits**. Bugs vus : plan 4 presque figé ~1,5 s (Kling recopie l'image de référence), jambe de bois qui devient une botte |
 | lun. 28/12 | — | | débrief seul (fait) |
-| mar. 29/12 | Pourquoi dit-on « bâbord » et « tribord » ? (énigme n°14, reportée du 27/12) | port d'Amsterdam (`bt_world.js`) | script, faits, textes et story prêts (`videos/14_babord_tribord/`, `stories/2026-12-27.mp4` réutilisable). Voix ~670 crédits à générer le 29/12. |
+| mar. 29/12 | Pourquoi dit-on « bâbord » et « tribord » ? (énigme n°14, reportée du 27/12) | port d'Amsterdam (`bt_world.js`) | script, faits et textes prêts (`videos/14_babord_tribord/`). Voix **annoncée le 29/12 au matin : 659 crédits** (Bob 546 + Coco 112 ; plafond 725), à générer à 17 h 30. Story `stories/2026-12-29.mp4` envoyée vers 9 h 15 (sondage : « Bâbord, c'est… » gauche / droite). Crédits restants : 93 502 |
 | mer. 30/12 | — | | débrief seul |
 | jeu. 31/12 | Les pirates enterraient-ils vraiment leurs trésors ? (ou un sujet du Nouvel An) | île au trésor | à confirmer |
