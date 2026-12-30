@@ -81,7 +81,8 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Sapin (60 h) | 223 | 75 % | 54 % | 41 % | 25 % | **9 %** | 5,2 s |
 | **Bûche** (60 h) | **222** | 77 % | 57 % | 47 % | **37 %** | **25 %** | **13,7 s** |
 | Réveillon (3 j) | 221 | 74 % | 52 % | 41 % | 31 % | 18 % | 8,9 s |
-| Saga ép. 3 « Rio » (38 h) | 96 | 61 % | **28 %** | **18 %** | **11 %** | **4 %** | **3,4 s** |
+| Saga ép. 3 « Rio » (38 h ; 62 h pour les vues) | 230 | 61 % | **28 %** | **18 %** | **11 %** | **4 %** | **3,4 s** |
+| **Bâbord et tribord** (14 h) | 245 | 72 % | 54 % | 46 % | 31 % | 23 % | **13,7 s** |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -104,6 +105,16 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - ❌ Rétention à 10 s : 9 % (contre 21 % pour Boulets).
 - 👉 **Les rebondissements doivent servir la question** (un gag lié au mystère, repris plus tard dans l'explication), et **la question doit être posée avant 6 s**.
 → Appliqué à « Bûche » : la bûche flambe à 0,15 s, Bob verse du vin à ~4 s (= la vraie tradition provençale, rappelée à 16 s), question à ~5 s.
+
+### Leçon du 30/12 (Bâbord et tribord à 14 h)
+- ✅ TikTok : **245 vues en 14 h**, 13,7 s de moyenne (au niveau de Bûche), 3,1 % vue en entier. Le milieu tient très bien : 23 % à 10 s, 20 % à 20 s, 17 % à 30 s, 13 % à 40 s, **9 % à 50 s** (Bûche 7 %, Réveillon 5 %).
+- ❌ Chute **entre 3 s et 5 s** (46 % → 31 %) : c'est la réplique de Coco « Pourquoi bâbord et tribord, d'abord ? ». Elle répète la question déjà écrite dans le titre depuis l'image 0, sur un plan où rien ne change.
+- ❌ Chute **entre 48 s et 53 s** (12 % → 6 %) : elle commence pile sur « Mon verdict ? », qui annonce la fin.
+- ❌ Seulement 5 likes (2 %), contre 21 à 25 pour Bûche et Réveillon à 12 h. 0 commentaire malgré « gaucher ou droitier ? ».
+- ❌ YouTube : **230 vues en 14 h**, contre 1 370 (Bûche, 12 h) et 1 363 (Réveillon, 1er jour). Publiée à la même heure que d'habitude (19 h 15). Cause inconnue : à relire le 31/12.
+- 👉 **Quand le titre pose déjà la question, ne pas la faire redire** : commencer la réponse dès 2,5 s, avec un changement de décor.
+- 👉 **Garder une surprise après le verdict** (ou l'annoncer avant : « et la fin va te surprendre »), pour que « Mon verdict » ne serve plus de signal de sortie.
+- Correction : Rio est passée de 96 à **230 spectateurs** sur TikTok entre 38 h et 62 h (2e vague, ou compteur en retard). Sa rétention reste la pire ; sa diffusion TikTok, elle, est normale.
 
 ### Leçon du 29/12 (Rio à 38 h, Réveillon à 3 j)
 - ❌ Rio est confirmée comme la vidéo la plus faible : 42 vues YouTube, 96 spectateurs TikTok, 5 likes, 0,8 % vue en entier (Bûche et Réveillon : 2 %).
@@ -160,9 +171,10 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Boulets rouges (3 j) | 1 321 | **863** | 29,1 s | 38 % | 20 | **+6** |
 | Père Noël (6 j) | 1 259 | 704 | 25,4 s | 34 % | 19 | +1 |
 | **Bûche** (5 j, lu le 28/12) | **1 550** | **890** | 29,7 s | 41 % | 26 | +4 |
-| Réveillon (3 j, lu le 29/12) | 1 489 | 760 | 26,8 s | 34 % | 25 | **+6** |
+| Réveillon (4 j, lu le 30/12) | 1 490 | 828 | 27,8 s | 36 % | 25 | **+6** |
+| Bâbord et tribord (14 h, lu le 30/12) | **230** | — | — | — | 1 | — |
 | Sapin (7 j, lu le 28/12) | 1 305 | 745 | 23,1 s | 31 % | 10 | +2 |
-| Saga ép. 3 « Rio » (38 h, lu le 29/12) | **42** | — | — | — | 3 | — |
+| Saga ép. 3 « Rio » (62 h, lu le 30/12) | **42** | 16 | 30,0 s | 50 % | 4 | +1 |
 | Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
 | Code des pirates | 1 195 | 633 | 35,3 s | 51 % | 49 | +4 |
 - Compote : **15× plus de vues que sur TikTok** (1 135 contre 76), et la meilleure durée moyenne d'un Short de ~1 min.
@@ -184,6 +196,9 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - 28/12 à 9 h 10, YouTube : **47 abonnés** (31 le 16/12), 17 595 vues au total. Bûche 1 550 (record de la chaîne, 890 vues engagées, 1 partage = le premier), Réveillon 1 483 (38 h), Saga ép. 2 1 410, Corsaires 1 367, Boulets 1 363, Sapin 1 305, Pommes 1 277, Père Noël 1 274, Surnoms 1 223, Compote 1 213, Code 1 199, Lapin 1 189, Saga ép. 1 111, Ocracoke 48, **Saga ép. 3 29 (14 h)**. Les analyses détaillées ont ~2 jours de retard (rien encore pour Réveillon ni Rio). Quota OK à 9 h 10.
 - Courbe YouTube de Bûche : 82 % à 10 % de la vidéo (~6 s), 60 % à 20 % (~12 s), 38 % à la moitié, 10 % à 90 %. Saga ép. 2 : 39 % à la moitié et encore 34 % à 85 %, d'où ses abonnés (hypothèse).
 - Débrief du 29/12 (9 h 10) : TikTok, Rio à 38 h = 96 spectateurs, 5 likes, 3,4 s, 96,8 % « Pour toi », 0 commentaire, 0 partage, 0 abonné ; Réveillon 221 spectateurs (+6), 25 likes ; Bûche 224, 22 likes. Aucun nouveau commentaire. YouTube : **48 abonnés** (+1), 17 617 vues ; Bûche 1 550, Réveillon 1 489, Rio 42 (+13 en 24 h).
+
+- Débrief du 30/12 (9 h 10) : TikTok, Bâbord à 14 h = 245 vues, 5 likes, 1 enregistrement, 0 commentaire, 0 partage, 0 abonné, 99,6 % « Pour toi » ; Rio 230 spectateurs, 5 likes ; Réveillon 221, 25 likes. Aucun nouveau commentaire. YouTube : 48 abonnés (+0), 17 786 vues ; Bûche 1 552, Réveillon 1 490, Bâbord 230, Rio 42 (+0 en 24 h). Rio : les 16 vrais spectateurs YouTube en ont vu la moitié (50 %), donc c'est la diffusion qui a manqué (très petit échantillon).
+- Courbe YouTube de Réveillon : personne ne part pendant ~5 s, puis on tombe de 108 % à 49 % entre 5 s et 13 s (gag de minuit à 5,6 s, question seulement à 7,7 s), et 27 % à la moitié. 97 % des vues viennent du fil Shorts, 40 vues de la recherche.
 
 ## 6. Idées en réserve
 - « Tirer à boulets rouges » (fort en bord de mer)
@@ -213,5 +228,5 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | — | **Épisode spécial anime** « Bob contre le Commodore Sainte-Croix » (Kling 4.0, 9:16, 720p), demandé par Taddeo le 27/12 | deux navires dans la tempête | **arrêté par Taddeo le 27/12** après le test de la séquence 1 : trop de bugs, pas assez épique, un épisode complet coûterait trop cher (~57 000 crédits pour plus d'une minute en 720p). **Ne pas relancer sans demande.** Faits : planches `saga/anime/`, image du combat, séquence 1 (10 s, sur le flow). Flow `QRHRpS6kPJm5D4D272e8` : Bob corrigé `0rSzk1CimXBfm5vX6702`, Commodore corrigé `CDhyp20oIy856UuR4ntY`, combat `t2ewHpOWfygHWLLbYkfv`, séquence 1 `EZZZsUdoIUzbDGDhdUgS`. Kling 4.0 : ~939 crédits/s en 720p, ~1 405 en 1080p. Dépensé : 1 802 + 1 802 + 2 403 + 9 385 = **15 392 crédits**. Bugs vus : plan 4 presque figé ~1,5 s (Kling recopie l'image de référence), jambe de bois qui devient une botte |
 | lun. 28/12 | — | | débrief seul (fait) |
 | mar. 29/12 | Pourquoi dit-on « bâbord » et « tribord » ? (énigme n°14, reportée du 27/12) | port d'Amsterdam (`bt_world.js`) | **livrée** le 29/12 vers 17 h 30 (64,5 s, −14,0 LUFS, pic −3,1 dBFS) ; voix **659 crédits** (Bob 546 + Coco 112, comme annoncé ; Bob accéléré de 2,2 %). Textes : `videos/14_babord_tribord/publication.txt`. Page `moteur_web/babord.html`, plans `bt_shots.js` (nouveau : Bob vu de dos, `bobBack`). Story `stories/2026-12-29.mp4` envoyée vers 9 h 15 (sondage : « Bâbord, c'est… » gauche / droite). Crédits restants : 93 502 |
-| mer. 30/12 | — | | débrief seul |
-| jeu. 31/12 | Les pirates enterraient-ils vraiment leurs trésors ? (ou un sujet du Nouvel An) | île au trésor | à confirmer |
+| mer. 30/12 | — | | débrief seul (fait) |
+| jeu. 31/12 | **À valider par Taddeo.** Proposé le 30/12 : « Pourquoi l'année commence le 1er janvier ? » (sinon : « Les pirates enterraient-ils vraiment leurs trésors ? ») | à définir selon le sujet | Faits du 1er janvier : avant, l'année changeait à Noël, le 25 mars ou à Pâques selon les villes ; Charles IX fixe le 1er janvier (édit de Paris, janvier 1563, confirmé à Roussillon le 9 août 1564). La date d'application varie selon les sources (1565 ou 1567) : ne pas la citer, ou la vérifier. Script, coût de la voix et story : au débrief du 31/12 |
