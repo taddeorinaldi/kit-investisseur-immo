@@ -21,7 +21,7 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
 - Chaque épisode doit se comprendre SEUL dès l'image 0 (« Partie 2 » du métro : 5,7 % vue en entier) : ouvrir sur l'image la
   plus folle de l'épisode, contexte en une demi-phrase drôle, jamais de « Dans l'épisode précédent » ni de « Partie 2 » en gros ;
   numéro en petit dans le titre (ex. « LE CHAT PRÉSIDENT · 2/4 »).
-- Fin : une vraie chute PUIS une image de suspense d'1–2 s qui lance l'épisode suivant ; en petit « La suite dans 2 jours · abonne-toi »
+- Fin : une vraie chute PUIS une image de suspense d'1–2 s qui lance l'épisode suivant ; en petit « La suite très bientôt · abonne-toi » (depuis le 30 déc. : on alterne chat et contes, donc plus de « dans 2 jours »)
   (dernier épisode : fin complète, « Nouvelle histoire dans 2 jours · abonne-toi »). Toujours pas de « FIN… ou pas ? ».
 - Légende : finir par une question sur l'histoire (« À ton avis, il fait quoi ensuite ? 👇 »), pas sur les pouvoirs.
 - Une idée proposée en commentaire peut devenir un gag de l'épisode suivant ou la prochaine série.
@@ -100,11 +100,14 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | dim. 27 déc. | Mini-série A 1/4 « Mon chat est président » : le chat est élu, EN 3D (`episodes/chat_president_1/`), voix et rendu lancés dès le 26 | story_1227_chat livrée (11,9 s, 0 crédit, images 3D de l'épisode : modèle des prochains teasers) | postée le 27 à 19h18 (37,4 s ✓) : 78 vues en 12 h, 10,2 s de moyenne, 20,7 % vue en entier, 8 j'aime, 1 partage ; livrée le 26 au soir (37,4 s, 304 crédits, -13,8 LUFS) ; le 27 à 17h23 : rappel + légende seulement |
 | lun. 28 déc. | (rien à poster) épisode 2/4 en 3D préparé (`episodes/chat_president_2/`) : voix faites (233 crédits), brouillon envoyé, version finale **envoyée le 28 à 14h40** (30,3 s, -13,8 LUFS) | — | |
 | mar. 29 déc. | posté à 19h18 : « Le village des mensonges » (60,4 s), fait par le créateur dans une autre conversation, à la place du 2/4. Le 2/4 est prêt mais **pas posté** | teaser livré (`episodes/story_1229_chat/`) | |
-| mer. 30 déc. | — (rien à produire ; l'épisode 3 attend la décision du créateur sur la suite) | — | |
-| jeu. 31 déc. | « Mon chat est président » 2/4 : déjà **livrée**, à poster 19h–19h30 sauf avis contraire du créateur (rappel seulement, rien à produire) | teaser du 29 à renvoyer tel quel (« CE SOIR · 19H », 0 crédit) | |
-| ven. 1er janv. | (rien à poster) Si le créateur a confirmé la suite : PRÉPARER l'épisode 3/4 en 3D dès le matin : script, voix, brouillon au créateur, rendu 1080p ≈ 8 h (voir « Épisodes en 3D ») + prolonger le tableau | — | |
-| sam. 2 janv. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
-| lun. 4 janv. | Mini-série A 4/4 : le chat démissionne (fin complète), à préparer le 3 | teaser | |
+| mer. 30 déc. | — (rien à produire). **Le créateur a choisi d'ALTERNER : un épisode du chat, puis un conte « Imagine un village où… »** | — | |
+| jeu. 31 déc. | « Mon chat est président » 2/4 : déjà **livrée** (v2 envoyée le 30, carton de fin « La suite très bientôt »), à poster 19h ou dès 18h (réveillon) : rappel seulement. PRÉPARER dès le matin le conte du 2 janv. (idée choisie par le créateur, sinon « râler = pluie ») : script, estimation des voix, brouillon | teaser du 29 à renvoyer tel quel (« CE SOIR · 19H », 0 crédit) | |
+| ven. 1er janv. | (rien à poster) rendu 1080p du conte, à relancer toutes les 2 h | — | |
+| sam. 2 janv. | Conte n°1 en 3D, 40-45 s, ≈ 300 crédits : « Imagine une ville où, chaque fois que tu râles, il pleut sur toi » (à défaut d'un autre choix) | teaser | |
+| dim. 3 janv. | (rien à poster) PRÉPARER le chat 3/4 en 3D (≈ 8 h de rendu), ouverture « Imagine un pays où le président est un chat » | — | |
+| lun. 4 janv. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
+| mer. 6 janv. | Conte n°2 (à préparer le 5) | teaser | |
+| ven. 8 janv. | Mini-série A 4/4 : le chat démissionne, fin complète (à préparer le 7) | teaser | |
 
 ### Épisodes en 3D : organisation
 - Kit commun : `stick3d/kit3d.py` (bonhomme validé, chat, foule, décors). Modèle d'épisode : `episodes/chat_president_1/` (temps.py, film3d.py, rendu.sh, montage.py).
