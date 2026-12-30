@@ -181,6 +181,9 @@ for k in range(7): c = COLS[k % 6]; x = -3.3 + 1.1 * k; a, b = fleur(c, None, 1.
 
 F_COURT = Foule(P_HAUT, 4, 3, y0=0, dx=2.5, dy=2.6, seed=8)
 
+oasis = mob(); cyl((0, 0, .02), 2.7, .12, GRASS, oasis, n=48)          # au fond du désert : le seul carré vert, sous TON nuage
+for k in range(9): f = fleur(COLS[k % 6], oasis, 1.5 + .3 * (k % 3)); f.location = (2.1 * math.cos(k * .7 + .3), 1.3 * math.sin(k * .7 + .3) + (.6 if k % 2 else -.3), .05)
+
 deco("jardin"); bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 100, -5.14)); fin(SABLE); collines(mat((.90, .62, .32), .9), mat((.84, .52, .26), .9), -4.5); cyl((0, 3, -5.10), 8.5, .10, GRASS, n=64); inst(H_[5], (0, 9.5, -5.1), (1.15, .9, .95))          # chez toi : le seul coin vert
 r_ = random.Random(12)
 for k in range(34):
@@ -303,8 +306,13 @@ def jours(t, u, d):
     look((.2 * (1 - n), (-13.6, -12.8, -12.0)[n] + .5 * t, .6), (0, 0, .62), 46, .06 * math.sin(t * 70) * choc(t, t0, 9)); return "ville"
 
 
+def au_fond(t, x, y):
+    """Le héros, seul au loin, sous sa pluie, sur l'herbe verte."""
+    oasis.location = (x, y, -5.1); toi.at((x, y, 0)); toi.pose(BOUDE, 0, (1, .45), .8, -.05, -1.2, head=(.05, .08 * math.sin(t * 4), 0)); nu(x, y, 2.2, .95, t); pluie.set(t, (x, y - .3), 1.0, .6, 1.9, -5, 15)
+
+
 def fleurs(t, u, d):
-    chaud(1); maman.at((.35, .6, -.05), .1); k = ease((t - .35) / .5); s = 5.6 * max(0, t - 1.25)
+    chaud(1); au_fond(t, -2.7, 8.5); maman.at((.35, .6, -.05), .1); k = ease((t - .35) / .5); s = 5.6 * max(0, t - 1.25)
     maman.pose((lambda s, w: [(s * .12, .03, -1.32), (s * .9, -.6, -1.5), (s * .35, -1.35, -1.25)], lambda s, w: [(s * .12, .03, -1.32), (s * 1.0, -.6, -1.5), (s * .75, -1.35, -1.35)]), 0, (1.1, .5 + .9 * k), 1.2, .10, 1., head=(.20, 0, .3)); visage(maman, 1 if t < .7 else 0); arro.location = (.55, -1.75, -1.35 + .06 * math.sin(t * 30)); arro.rotation_euler = (0, -.75 * k, 0)
     q = t - .95; goutte.location = (-.80, -1.75, -1.62 - 6 * q * q) if 0 < q < .75 else ((-.80, -1.75, -1.60) if .6 < t <= .95 else FAR)
     for i, ((a, x), (b, _)) in enumerate(zip(VIVES, FANEES)):
@@ -313,7 +321,7 @@ def fleurs(t, u, d):
 
 
 def vache_(t, u, d):
-    chaud(1); tp = (5.28 - 4.30) * S; vache.location = (.35, .6, -2.35); vache.scale = (1.18,) * 3; vache.rotation_euler = (0, 0, .05); tv.rotation_euler = (.05 * math.sin(t * 5), .12 * math.sin(t * 3.5), .1); queue.set([(1.95, 0, .3), (2.5, 0, .1 + .3 * math.sin(t * 7)), (2.55, 0, -.8 + .5 * math.sin(t * 7))])
+    chaud(1); au_fond(t, -1.0, 13); tp = (5.28 - 4.30) * S; vache.location = (.35, .6, -2.35); vache.scale = (1.18,) * 3; vache.rotation_euler = (0, 0, .05); tv.rotation_euler = (.05 * math.sin(t * 5), .12 * math.sin(t * 3.5), .1); queue.set([(1.95, 0, .3), (2.5, 0, .1 + .3 * math.sin(t * 7)), (2.55, 0, -.8 + .5 * math.sin(t * 7))])
     voisin.at((2.0, 1.9, .55), -.1); on = t > tp; voisin.pose(HEAD if on else DOWN, math.sin(t * 40) * .4 * on, (1.3, 1.9 if on else .5), 1.3 if on else 1, .12 * on, 1., head=(.15, 0, -.3)); visage(voisin, 0 if on else 1); seau.location = (.95, -1.35, -4.45); seau.rotation_euler = (0, .05 * math.sin(t * 40) * on, 0)
     for o, k in POUF:
         q = t - tp - .012 * k; a = k * 2.4; r = 2.6 * (1 - math.exp(-3.2 * max(0, q))) * (.4 + .6 * (k % 5) / 4); o.location = (.95 + math.cos(a) * r, -1.5 + math.sin(a) * r * .5, -3.7 + 1.7 * r * (.4 + .5 * (k % 3) / 2)) if q > 0 else FAR; o.scale = (max(.02, (.20 + .32 * clamp(q * 3)) * (1 - .4 * clamp(q - .5))),) * 3

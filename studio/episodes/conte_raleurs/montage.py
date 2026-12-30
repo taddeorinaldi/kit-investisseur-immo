@@ -8,11 +8,11 @@ SUBS = {
     "v01": [(0, "Imagine *une ville*"), (1.04, "où, dès que *tu râles…*"), (2.32, "#il pleut sur toi !#")],
     "v02": [(0, "Ton café est froid ?"), (1.39, "*Averse.*"), (2.24, "Ton bus est en retard ?"), (3.60, "*Orage.*"), (4.56, "C'est lundi ?"), (5.36, "#Tsunami !#")],
     "v03": [(0, "Alors tout le monde"), (1.12, "*sourit.*"), (1.84, "Tout le temps."), (2.64, "Même chez *le dentiste.*")],
-    "v04": [(0, "#Sauf toi.#"), (.88, "Toi, tu es *le pire râleur*"), (2.44, "de la ville."), (3.20, "Tu dors avec *des palmes.*")],
+    "v04": [(0, "#Sauf toi.#"), (.88, "Toi, tu es *le pire râleur*"), (2.44, "de la ville."), (3.20, "Tu dors avec"), (3.92, "*des palmes.*")],
     "v05": [(0, "Un matin,"), (.68, "on te met *dehors.*"), (1.80, "Et là…"), (2.72, "*grand soleil !*")],
     "v06": [(2.0, "Les fleurs *sèchent.*"), (4.32, "Les vaches donnent"), (5.16, "#du lait en poudre.#")],
     "v07": [(0, "Alors toute la ville"), (1.24, "vient *te chercher.*"), (2.32, "#À genoux !#"), (3.33, "Pitié…"), (4.48, "#râle !#")],
-    "v08": [(0, "Mais pour la première fois,"), (1.32, "on a *besoin de toi.*"), (2.60, "Alors toi…"), (3.92, "*tu souris.*")],
+    "v08": [(0, "Mais pour"), (.40, "la première fois,"), (1.32, "on a *besoin de toi.*"), (2.60, "Alors toi…"), (3.92, "*tu souris.*")],
     "v09": [(0, "#Zut.#"), (.96, "Heureusement…"), (2.08, "quelqu'un a fini"), (2.80, "#ta pizza.#")],
     "v10": [(0, "Depuis, *quand il pleut…*"), (1.96, "toute la ville"), (2.72, "te dit *merci.*")],
 }
@@ -29,7 +29,7 @@ def habille(im, t):
         if a <= t < b: R.draw_caption(f, x, t - a, b - t, 1400, 104)
     if t < 5.0: R.draw_caption(f, "LA VILLE DES RÂLEURS", 1, 5.0 - t, 165, 46)
     if t > G0 + 1.35: R.draw_caption(f, "#Grmbl…#", t - G0 - 1.35, 9, 1400, 84)
-    if t > G0 + .25: R.draw_caption(f, "Nouvelle histoire dans 2 jours · *abonne-toi*", t - G0 - .25, 9, 1535, 44)
+    if t > G0 + .25: R.draw_caption(f, "Nouvelle histoire très bientôt · *abonne-toi*", t - G0 - .25, 9, 1535, 44)
     return f.convert("RGB")
 
 
