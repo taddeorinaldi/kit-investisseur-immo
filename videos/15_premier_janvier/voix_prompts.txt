@@ -1,0 +1,10 @@
+Consignes exactes de la voix « 1er janvier » (eleven_v4, 1 prise chacune). Estimation du 30/12 à 22 h : voir script.txt.
+
+BOB (Capitaine Bob, uiqgyPTTbqMIzt4t34Uc) — flow bPLAM1B6d0Lr0LymJFTA, case IqCYElqJAPDwTaLaEfgy (créée par l'estimation, rien de généré) :
+[shouting] Bonne année ? Reviens à Pâques ! [pause] [storytelling] Avant, on changeait d'année… selon la ville ! [pause] À Lyon, c'était à Noël. À Paris… à Pâques ! [pause] [excited] Justement ! Certaines années avaient deux fois le dix avril ! [pause] [mocking] Ou jamais ! D'autres années… n'en avaient pas ! [pause] [storytelling] Un vrai bazar… Alors un roi ado tranche : Charles IX ! [pause] [proud] « L'année commence le premier janvier. Partout ! » [pause] [cheerful] Comme chez les Romains ! Janvier, c'est Janus, leur dieu à deux visages. [pause] [storytelling] Un visage regarde l'année finie, l'autre… celle qui arrive ! [pause] [confident] Mon verdict ? Ton premier janvier, c'est un roi… qui rangeait le calendrier ! [pause] [excited] Mais attends, le plus fou : « décembre », ça vient de… « dix » ! [pause] [laughs] Au tout début, les Romains commençaient l'année en mars ! Compte sur tes doigts ! [pause] [cheerful] Et toi, matelot, tu es né quel mois ? Réponds en un mot ! [pause] Envoie ça au premier à qui tu diras « bonne année » ! [pause] Abonne-toi, moussaillon… et bonne année !
+
+COCO (Jojo, Y5gRXpOutKnKQg3SmkiA) :
+[high voice] [mocking] Croâ ! Mais Pâques, ça bouge ! [pause] [excited] Croâ ! Deux fois mon anniversaire ?! [pause] [curious] Croâ ! Et pourquoi janvier ? [pause] [outraged] Croâ ! C'est le douzième !
+
+Ordre des répliques (bob/coco) : bob, bob, bob, coco, bob, coco, bob, bob, bob, coco, bob, bob, bob, bob, coco, bob, bob, bob, bob
+À vérifier à l'écoute : « Charles IX » doit être dit « Charles neuf ».

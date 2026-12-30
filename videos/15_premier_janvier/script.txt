@@ -1,0 +1,41 @@
+« Pourquoi l'année commence le 1er janvier ? » — Énigme pirate n°15 (jeu. 31/12). Sujet validé par Taddeo le 30/12 au soir.
+Décor : une place de Paris au matin du 1er janvier (maisons à colombages pastel, guirlandes, ciel clair, confettis) avec une GRANDE ROUE DES 12 MOIS
+(aiguille qui saute de Pâques à Noël puis à janvier). Flash-back : salle du roi ado, puis temple romain avec Janus à deux visages. Préfixe des fichiers : pj_.
+Voix : Bob = Capitaine Bob (uiqgyPTTbqMIzt4t34Uc), Coco = Jojo (Y5gRXpOutKnKQg3SmkiA), eleven_v4, 1 prise chacun.
+Coût estimé le 30/12 à 22 h (estimate_only, 0 crédit dépensé) : Bob 542,5 + Coco 99,1 = 642 crédits (plafond du soir : 706).
+Durée estimée : ~62–64 s (à recaler sur la vraie voix).
+
+FAITS VÉRIFIÉS (30/12)
+- Avant l'édit, l'année changeait à une date différente selon les lieux : 25 décembre à Lyon, Pâques pour la chancellerie royale à Paris, 25 mars ailleurs (Hérodote ; Guichet du savoir ; IMCCE).
+- Pâques est une fête mobile : l'année n'avait pas toujours la même longueur, « avec parfois deux mois d'avril » (IMCCE, « Notre calendrier »).
+  Calcul fait le 30/12 (Pâques julien, 1300–1562) : de 350 à 385 jours ; le 10 avril tombait deux fois dans 96 années sur 263, et jamais dans 95. (L'IMCCE écrit 330 à 400 jours : ne pas citer de chiffre.)
+- Charles IX (né en juin 1550) fixe le 1er janvier pour tout le royaume : édit de Paris de janvier 1563 (1564 dans notre calendrier), article 39, confirmé à Roussillon le 9 août 1564. Il a 13 ou 14 ans → « un roi ado ».
+  La date d'application varie selon les sources (1565 ou 1567) : ne pas la citer.
+- Le 1er janvier ouvrait déjà l'année des Romains (consuls dès 153 av. J.-C., puis calendrier de Jules César) (Hérodote ; Encyclopaedia Romana).
+- Janvier = Januarius, le mois de Janus, dieu à deux visages, l'un vers l'arrière, l'autre vers l'avant (Wiktionnaire ; Académie française ; Etymonline).
+- Décembre vient de decem, « dix » : le tout premier calendrier romain commençait en mars (Wiktionnaire ; Hérodote).
+Non retenu : l'origine du poisson d'avril par cet édit (légende discutée) → idée de vidéo pour le 1er avril.
+
+SCRIPT (B = Bob, C = Coco) — minutage estimé
+0,1  B  Bonne année ? Reviens à Pâques !                       [gros plan Bob, Coco tire un canon à confettis : POUF en pleine figure de Bob ; titre « POURQUOI L'ANNÉE COMMENCE LE 1er JANVIER ? »]
+2,3  B  Avant, on changeait d'année… selon la ville !           [WHOOSH, nouveau décor tout de suite : la grande roue des mois, l'aiguille s'affole] → la réponse démarre avant 3 s, sans redire la question
+5,4  B  À Lyon, c'était à Noël. À Paris… à Pâques !             [l'aiguille claque sur DÉCEMBRE (sapin), puis sur AVRIL (œuf en chocolat)]
+9,2  C  Croâ ! Mais Pâques, ça bouge !                          [l'œuf roule, Coco lui court après]
+11,3 B  Justement ! Certaines années avaient deux fois le dix avril !   [2 feuilles de calendrier « 10 AVRIL »]
+15,0 C  Croâ ! Deux fois mon anniversaire ?!                    [Coco ravi, 2 gâteaux]
+17,3 B  Ou jamais ! D'autres années… n'en avaient pas !         [POUF, les gâteaux disparaissent, Coco pleure] → rebondissement
+20,4 B  Un vrai bazar… Alors un roi ado tranche : Charles IX !  [salle du trône, un tout jeune roi, couronne trop grande]
+24,6 B  « L'année commence le premier janvier. Partout ! »      [parchemin qui se déroule, coup de tampon BONG]
+28,0 C  Croâ ! Et pourquoi janvier ?                            [Coco penche la tête, « ? »]
+29,8 B  Comme chez les Romains ! Janvier, c'est Janus, leur dieu à deux visages.   [temple, buste de Janus]
+34,8 B  Un visage regarde l'année finie, l'autre… celle qui arrive !   [deux flèches, ancienne et nouvelle année]
+38,6 B  Mon verdict ? Ton premier janvier, c'est un roi… qui rangeait le calendrier !   [tampon VERDICT]
+43,0 B  Mais attends, le plus fou : « décembre », ça vient de… « dix » !   [SURPRISE après le verdict : le 12 de DÉCEMBRE se change en 10]
+47,0 C  Croâ ! C'est le douzième !                              [Coco compte sur ses plumes]
+48,8 B  Au tout début, les Romains commençaient l'année en mars ! Compte sur tes doigts !   [la roue tourne : MARS = 1 … DÉCEMBRE = 10, DING]
+53,3 B  Et toi, matelot, tu es né quel mois ? Réponds en un mot !    [roue des mois, « EN 1 MOT ! »]
+56,6 B  Envoie ça au premier à qui tu diras « bonne année » !   [avion en papier]
+59,4 B  Abonne-toi, moussaillon… et bonne année !               [feu de confettis ; Bob se venge avec le canon ; fin ~62–64 s]
+
+Leçons appliquées (Bâbord et tribord, 29/12) : le titre pose la question, personne ne la redit ; la réponse démarre dès 2,3 s avec un nouveau décor ;
+une surprise APRÈS « Mon verdict » (décembre = dix) pour éviter le départ de 48–53 s ; un seul roi, aucune année citée ; question en 1 mot que tout le monde peut remplir (son mois de naissance).
