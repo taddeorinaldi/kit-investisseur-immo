@@ -68,6 +68,9 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
   Ce qui tenait : **une promesse comprise dès la 1re phrase** (une règle simple, « et toi tu ferais quoi ? »). À garder dans l'absurde :
   1re phrase = la règle folle de l'épisode, 1re conséquence avant 3 s, nouvelle conséquence toutes les 2-3 s jusqu'à 10 s.
   Bilan de la série à faire après le 2/4 (débrief du 30 déc.) avant d'écrire la suite.
+- « Le village des mensonges » (29 déc., 60 s, 93 vues en 12 h) : **record du compte** en temps moyen (22,8 s) et en vidéo complète (28,9 %) ; 86 % à 1 s, 61 % à 3 s,
+  41 % à 10 s, 32 % à 30 s, 19 % à la fin ; mais 1 seul j'aime (chat 1/4 : 8 pour 83 vues). « Imagine un village où [règle folle] » = la promesse claire dès la 1re phrase.
+  Piste : garder les gags et la 3D du chat, avec cette ouverture (« Imagine un pays où le président est un chat »).
 - Nouveau style à tester (créateur, 24 déc.) : couleurs vives de jour, histoires absurdes mais divertissantes,
   escalade comique (une idée folle poussée jusqu'au bout), un rebondissement toutes les 2–4 s, coupes sèches.
   Personnages colorés (episodes/imagine07_voler/style_test.py : SUN, PINK, MINT, LILA). Si #7 marche mieux que
@@ -96,9 +99,9 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | sam. 26 déc. | — (pas de vidéo) · ESSAI 3D Blender : NOTRE bonhomme en 3D et en couleurs (PAS de style manga, choix du créateur le 24/12), 5 s d’envol, à partir de episodes/essai3d_blender/notre_style_test.py, 0 crédit. Personnage VALIDÉ par le créateur : ne rien changer (cheveux compris) ; seul le décor du fond peut être enrichi (collines, arbres) | — | livré (envol.py + montage.py, 5 s) : 57 min de calcul pour 120 images en 1080×1920, soit 28,5 s par image ; un épisode de 45 s à 24 i/s ≈ 8 h 30. **Le créateur aime la 3D (26/12)** : on passe les épisodes en 3D |
 | dim. 27 déc. | Mini-série A 1/4 « Mon chat est président » : le chat est élu, EN 3D (`episodes/chat_president_1/`), voix et rendu lancés dès le 26 | story_1227_chat livrée (11,9 s, 0 crédit, images 3D de l'épisode : modèle des prochains teasers) | postée le 27 à 19h18 (37,4 s ✓) : 78 vues en 12 h, 10,2 s de moyenne, 20,7 % vue en entier, 8 j'aime, 1 partage ; livrée le 26 au soir (37,4 s, 304 crédits, -13,8 LUFS) ; le 27 à 17h23 : rappel + légende seulement |
 | lun. 28 déc. | (rien à poster) épisode 2/4 en 3D préparé (`episodes/chat_president_2/`) : voix faites (233 crédits), brouillon envoyé, version finale **envoyée le 28 à 14h40** (30,3 s, -13,8 LUFS) | — | |
-| mar. 29 déc. | « Mon chat est président » 2/4 : **livrée** le 28 avec sa légende, à poster 19h–19h30 (rien à produire : rappel seulement) | teaser **livré** à 10h45 (`episodes/story_1229_chat/`) | |
-| mer. 30 déc. | (rien à poster) PRÉPARER l'épisode 3/4 en 3D dès le matin : script, voix, brouillon au créateur, rendu 1080p ≈ 8 h (voir « Épisodes en 3D ») | — | |
-| jeu. 31 déc. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
+| mar. 29 déc. | posté à 19h18 : « Le village des mensonges » (60,4 s), fait par le créateur dans une autre conversation, à la place du 2/4. Le 2/4 est prêt mais **pas posté** | teaser livré (`episodes/story_1229_chat/`) | |
+| mer. 30 déc. | — (rien à produire ; l'épisode 3 attend la décision du créateur sur la suite) | — | |
+| jeu. 31 déc. | « Mon chat est président » 2/4 : déjà **livrée**, à poster 19h–19h30 sauf avis contraire du créateur (rappel seulement, rien à produire) | teaser du 29 à renvoyer tel quel (« CE SOIR · 19H », 0 crédit) | |
 | ven. 1er janv. | (rien à poster) PRÉPARER l'épisode 4/4 en 3D dès le matin : script, voix, brouillon au créateur, rendu 1080p ≈ 8 h (voir « Épisodes en 3D ») + prolonger le tableau | — | |
 | sam. 2 janv. | Mini-série A 4/4 : le chat démissionne (fin complète) | teaser | |
 
