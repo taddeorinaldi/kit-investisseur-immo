@@ -1,4 +1,4 @@
-"""Story TikTok du 02/01 — teaser du conte « La ville des râleurs », avec les images 3D déjà calculées (0 crédit, sans voix).
+"""Story TikTok du 02/01 — teaser du conte « La ville des râleurs », avec les images du dessin animé 3D (toon/, 30 i/s) (0 crédit, sans voix).
 Usage : python3 story.py dossier_images sortie.mp4"""
 import os, subprocess, sys, tempfile
 import numpy as np
@@ -6,10 +6,10 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "stick3d"))
 from montage3d import R, MJ, SR, ecrit, pop, ding, whoosh, thud, crash, boing, bruit
 
-src, out = sys.argv[1], sys.argv[2]; FPS = 24; NB = "\u00a0"
+src, out = sys.argv[1], sys.argv[2]; FPS = 30; NB = "\u00a0"
 va = lambda a, b: list(range(a, b + 1))
-titre = va(298, 314) + va(317, 364)     # jamais d'images à l'envers : la pluie remonterait
-PLANS = [("douche", va(0, 26)), ("rale", va(32, 73)), ("cafe", va(84, 121)), ("bus", va(132, 171)), ("lundi", va(176, 209)), ("titre", titre)]     # ni le soleil ni la pizza : on garde la suite pour la vidéo
+titre = va(396, 455)     # jamais d'images à l'envers : la pluie remonterait
+PLANS = [("douche", va(0, 33)), ("rale", va(40, 92)), ("cafe", va(105, 153)), ("bus", va(168, 215)), ("lundi", va(220, 262)), ("titre", titre)]     # ni le soleil ni la pizza : on garde la suite pour la vidéo
 IM, P = [], {}
 for n, L in PLANS: P[n] = (len(IM) / FPS, (len(IM) + len(L)) / FPS); IM += L
 TOTAL = len(IM) / FPS
@@ -20,7 +20,7 @@ def image(k):
     t = k / FPS; f = Image.open(f"{src}/f{IM[k]:04d}.jpg").convert("RGBA")
     for n, x in SUBS:
         a, b = P[n]
-        if a <= t < b: R.draw_caption(f, x, t - a if a else 1, b - t, 1400, 78)
+        if a <= t < b: R.draw_caption(f, x, t - a if a else 1, b - t, 1500, 78)
     T0 = P["titre"][0]
     if t < T0: R.draw_caption(f, "CE SOIR 19H · #NOUVELLE HISTOIRE#", 1, 9, 180, 46)
     else:
