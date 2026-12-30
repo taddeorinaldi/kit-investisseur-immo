@@ -225,7 +225,7 @@ def bus_(t, u, d):
     tp = (3.6 - 2.24) * S; on = t > tp; x = 1.0 + 1.5 * t + 9 * max(0, t - .35) ** 2; bus.location = (x + 1.5, 3.6, -4.25 + .05 * math.sin(t * 40)); arret.location = (-1.75, 2.2, .3); toi.at((-.3 + .9 * ease(t / .9), -.4, .18 * abs(math.sin(t * 13)) * (t < 1)), .5 if t < 1 else 0)
     if not on: toi.pose((DOWN, POING), math.sin(t * 22), (1.4, .8 + 1.2 * abs(math.sin(t * 15))), 1, 0, -1.3, step=math.sin(t * 13) * (t < 1), head=(0, 0, .3))
     else: toi.pose(lambda s, w: [(s * .12, .03, -1.32), (s * 1.2, -.1, -1.25), (s * 1.95, -.2, -.85 + .25 * math.sin(t * 60 + s))], 0, (1.8, 2.3), 1.5, .16, 1., head=(0, .06 * math.sin(t * 70), 0))
-    nu(.6, -.3, 3.0, 1.25 * back((t - tp + .45) / .25), t); fl = choc(t, tp, 6) if on else 0; eclair.location = (2.0, -.8, 1.1) if on and (t - tp) % .16 < .10 and t - tp < .5 else FAR
+    nu(.6, -.3, 3.0, 1.25 * back((t - tp + .45) / .25), t); fl = choc(t, tp, 6) if on else 0; eclair.location = (1.40, -.8, .95) if on and (t - tp) % .16 < .10 and t - tp < .5 else FAR
     if t > tp - .1: pluie.set(t, (.6, -.3), 1.8, 1.0, 2.8, -5, 18, tp - .1, 1.2)
     gris(ease((t - tp + .4) / .3) * .9)
     if fl > .1: sun.set(sky=(.80, .84, 1), sun=3 + 4 * fl, col=(.95, .96, 1), amb=.7 + .4 * fl)
