@@ -57,12 +57,12 @@ def bruitages():
     [put(tap(), p("cherche", .05 + .09 * k), .4 + .03 * k) for k in range(21)]; put(foule_(1.9), p("cherche"), .16); put(thud(), p("genoux", .26), 1.4); put(boing(), p("pitie", .05), .4); put(ouin(.6, 260), p("pitie", .25), .10)
     [put(ding(f), p("besoin", .9 + .12 * k), .5) for k, f in enumerate((1047, 1319, 1568))]; put(ding(2093), p("souris", 1.0), .7); put(pop(), p("souris", 1.33), 1.2); put(sweep(.5, 500, 1200) * np.exp(-T(.5) / .3) * .10, p("souris", .85))
     put(thud(), p("zut"), 1.2); put(ding(247), p("zut"), 1.4); put(whoosh(), p("pizza"), .5); put(pop(), p("pizza", 1.0), .9); put(miaou(.45, 480), p("pizza", 1.10), .14)
-    put(sweep(.8, 160, 620) * np.linspace(.2, 1, int(.8 * SR)) * .14, p("colere")); put(tonnerre(1.3), p("deluge", -.12), .8); put(foule_(1.7), p("deluge", .1), .08); pl("deluge", 0, g=.12); put(tonnerre(.8), p("deluge", .62), .28)
-    pl("merci", 0, g=.07); put(foule_(1.3), p("merci", .1), .06); [put(pop(), p("merci", .05 + .07 * k), .6) for k in range(4)]
+    put(sweep(.8, 160, 620) * np.linspace(.2, 1, int(.8 * SR)) * .14, p("colere")); put(tonnerre(1.3), p("deluge", -.12), .8); put(foule_(1.7), p("deluge", .1), .18); pl("deluge", 0, g=.12); put(tonnerre(.8), p("deluge", .62), .28)
+    pl("merci", 0, g=.10); put(foule_(1.3), p("merci", .1), .14); [put(pop(), p("merci", .05 + .07 * k), .6) for k in range(4)]
     pl("grmbl", 0, .62, .22); [put(ding(f), G0 + .60 + .08 * k, .9) for k, f in enumerate((1047, 1319, 1568, 2093))]; put(tonnerre(.8), G0 + 1.35, .8); put(grogne(.8), G0 + 1.40, .40); put(averse(TOTAL - G0 - 1.4), G0 + 1.4, .30); return s.fin()
 
 
 if __name__ == "__main__":
     src, out, pas = sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1
-    d = tempfile.mkdtemp(); a = os.path.join(d, "son.wav"); z, q = P["zut"], P["deluge"]; env = [(0, 1), (P["fleurs"], 1), (P["fleurs"] + .3, .55), (P["cherche"], .55), (P["cherche"] + .2, 1), (z - .05, 1), (z, 0), (P["pizza"], 0), (P["pizza"] + .2, .5), (P["colere"], .5), (P["colere"] + .4, 0), (q - .02, 0), (q, .42), (P["grmbl"], .42), (P["grmbl"] + .1, 1.1), (TOTAL - .5, 1.1), (TOTAL, .3)]
-    son(a, os.path.join(HERE, "audio"), START, TEMPO, TOTAL, bruitages(), env, d); video(src, out, a, N, FPS, habille, pas)
+    d = tempfile.mkdtemp(); a = os.path.join(d, "son.wav"); z, q = P["zut"], P["deluge"]; env = [(0, 1), (P["fleurs"], 1), (P["fleurs"] + .3, .55), (P["cherche"], .55), (P["cherche"] + .2, 1), (z - .05, 1), (z, 0), (P["pizza"], 0), (P["pizza"] + .2, .5), (P["colere"], .5), (P["colere"] + .4, 0), (q - .02, 0), (q, .75), (P["grmbl"], .75), (P["grmbl"] + .1, 1.1), (TOTAL - .5, 1.1), (TOTAL, .3)]
+    son(a, os.path.join(HERE, "audio"), START, TEMPO, TOTAL, bruitages(), env, d, START["v10"] + FIN["v10"] / TEMPO + .12); video(src, out, a, N, FPS, habille, pas)

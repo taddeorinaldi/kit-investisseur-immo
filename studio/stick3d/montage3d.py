@@ -74,8 +74,8 @@ def rms(f):
     return 20 * math.log10(math.sqrt((x ** 2).mean()))
 
 
-def son(out, audio, START, TEMPO, TOTAL, fx_, env, stems=None):
-    """Répliques au même niveau ; musique (enveloppe env = [(t, gain)]) et bruitages s'effacent sous la voix. stems = dossier : écrit aussi voix.wav et reste.wav (contrôle)."""
+def son(out, audio, START, TEMPO, TOTAL, fx_, env, stems=None, fin=None):
+    """Répliques au même niveau ; musique (enveloppe env = [(t, gain)]) et bruitages s'effacent sous la voix. stems = dossier : écrit aussi voix.wav et reste.wav (contrôle) ; fin = fin de la dernière parole, pour ne pas mesurer le gag muet qui suit."""
     d = tempfile.mkdtemp(); fx, mu = os.path.join(d, "fx.wav"), os.path.join(d, "mu.wav"); ecrit(fx, fx_); m = MJ.make(TOTAL); m = m if m.ndim == 2 else np.repeat(m[:, None], 2, 1)
     ecrit(mu, m * np.interp(np.arange(len(m)) / SR, *zip(*env))[:, None]); args, ch = ["ffmpeg", "-y", "-loglevel", "error"], []
     for n, (c, a) in enumerate(START.items()):
@@ -89,7 +89,7 @@ def son(out, audio, START, TEMPO, TOTAL, fx_, env, stems=None):
     if stems:
         v, r = os.path.join(stems, "voix.wav"), os.path.join(stems, "reste.wav"); subprocess.run(args + ["-filter_complex", fc + ";[md][fd]amix=inputs=2:normalize=0[r]", "-map", "[vo]", v, "-map", "[r]", r], check=True)
         rd = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16) / 32768
-        V, Q = rd(v), rd(r); L = list(START.items()) + [("", TOTAL)]
+        V, Q = rd(v), rd(r); L = list(START.items()) + [("", fin or TOTAL)]
         for (c, a), (_, b) in zip(L, L[1:]): i, j = int(a * 16000), int(min(b - .12, a + 5.0) * 16000); print(c, "voix au-dessus du reste :", round(10 * math.log10((V[i:j] ** 2).mean() / (Q[i:j] ** 2).mean()), 1), "dB")
 
 

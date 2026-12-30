@@ -100,10 +100,10 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | dim. 27 déc. | Mini-série A 1/4 « Mon chat est président » : le chat est élu, EN 3D (`episodes/chat_president_1/`), voix et rendu lancés dès le 26 | story_1227_chat livrée (11,9 s, 0 crédit, images 3D de l'épisode : modèle des prochains teasers) | postée le 27 à 19h18 (37,4 s ✓) : 78 vues en 12 h, 10,2 s de moyenne, 20,7 % vue en entier, 8 j'aime, 1 partage ; livrée le 26 au soir (37,4 s, 304 crédits, -13,8 LUFS) ; le 27 à 17h23 : rappel + légende seulement |
 | lun. 28 déc. | (rien à poster) épisode 2/4 en 3D préparé (`episodes/chat_president_2/`) : voix faites (233 crédits), brouillon envoyé, version finale **envoyée le 28 à 14h40** (30,3 s, -13,8 LUFS) | — | |
 | mar. 29 déc. | posté à 19h18 : « Le village des mensonges » (60,4 s), fait par le créateur dans une autre conversation, à la place du 2/4. Le 2/4 est prêt mais **pas posté** | teaser livré (`episodes/story_1229_chat/`) | |
-| mer. 30 déc. | — (rien à produire). **Le créateur a choisi d'ALTERNER : un épisode du chat, puis un conte « Imagine un village où… »** | — | |
-| jeu. 31 déc. | « Mon chat est président » 2/4 : déjà **livrée** (v2 envoyée le 30, carton de fin « La suite très bientôt »), à poster 19h ou dès 18h (réveillon) : rappel seulement. PRÉPARER dès le matin le conte du 2 janv. (idée choisie par le créateur, sinon « râler = pluie ») : script, estimation des voix, brouillon | teaser du 29 à renvoyer tel quel (« CE SOIR · 19H », 0 crédit) | |
-| ven. 1er janv. | (rien à poster) rendu 1080p du conte, à relancer toutes les 2 h | — | |
-| sam. 2 janv. | Conte n°1 en 3D, 40-45 s, ≈ 300 crédits : « Imagine une ville où, chaque fois que tu râles, il pleut sur toi » (à défaut d'un autre choix) | teaser | |
+| mer. 30 déc. | — (rien à produire). **Le créateur a choisi d'ALTERNER : un épisode du chat, puis un conte « Imagine un village où… »**. Conte choisi par lui : « La ville des râleurs » (`episodes/conte_raleurs/`) : voix faites (**321 crédits**, ne pas les refaire), scènes et montage écrits | — | |
+| jeu. 31 déc. | « Mon chat est président » 2/4 : déjà **livrée** (v2 envoyée le 30, carton de fin « La suite très bientôt »), à poster 19h ou dès 18h (réveillon) : rappel seulement. Conte du 2 janv. : tenir compte du retour du créateur sur le brouillon, puis rendu 1080p s'il n'est pas déjà lancé | teaser du 29 à renvoyer tel quel (« CE SOIR · 19H », 0 crédit) | |
+| ven. 1er janv. | (rien à poster) finir le rendu 1080p du conte si besoin (1 066 images, à relancer toutes les 2 h) | — | |
+| sam. 2 janv. | Conte n°1 en 3D « La ville des râleurs » (`episodes/conte_raleurs/`, 44,4 s, 321 crédits) | teaser | |
 | dim. 3 janv. | (rien à poster) PRÉPARER le chat 3/4 en 3D (≈ 8 h de rendu), ouverture « Imagine un pays où le président est un chat » | — | |
 | lun. 4 janv. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
 | mer. 6 janv. | Conte n°2 (à préparer le 5) | teaser | |
