@@ -69,6 +69,9 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
   1re phrase = la règle folle de l'épisode, 1re conséquence avant 3 s, nouvelle conséquence toutes les 2-3 s jusqu'à 10 s.
   Bilan de la série à faire après le 2/4 (débrief du 30 déc.) avant d'écrire la suite.
 - « Le village des mensonges » (29 déc., 60 s, 93 vues en 12 h) : **record du compte** en temps moyen (22,8 s) et en vidéo complète (28,9 %) ; 86 % à 1 s, 61 % à 3 s,
+- **Style préféré du créateur (30 déc. au soir) : celui du « Village des mensonges »** (« J'aime bien la vidéo mais je préfère ce style ») : dessin animé 3D aux contours encrés, maisons à colombages, pavés, personnages variés à gros nez.
+  Moteur : `studio/toon3d/` (three.js, `kit.js` tiré de la vidéo d'origine ; `construit.py scene.js dossier`, `apercu.sh`, `rendu.sh` ; il faut `npm i three` dans le dossier de travail). 30 i/s, 1080×1920, **≈ 4 images/s : une vidéo de 45 s en 6 à 10 min**, contre 10 h avec Blender.
+  Essai envoyé : début des râleurs (`episodes/conte_raleurs/toon/essai.js` + `montage_essai.py`, 263 images, 0 crédit, voix de Pierre déjà payée). **Attendre son accord sur l'essai (nouveau bonhomme compris)** avant de refaire tout le conte dans ce style pour le 2 janvier ; sinon la version Blender déjà livrée reste valable.
   41 % à 10 s, 32 % à 30 s, 19 % à la fin ; mais 1 seul j'aime (chat 1/4 : 8 pour 83 vues). « Imagine un village où [règle folle] » = la promesse claire dès la 1re phrase.
   Piste : garder les gags et la 3D du chat, avec cette ouverture (« Imagine un pays où le président est un chat »).
 - Nouveau style à tester (créateur, 24 déc.) : couleurs vives de jour, histoires absurdes mais divertissantes,
