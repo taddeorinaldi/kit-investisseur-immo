@@ -198,6 +198,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Débrief du 29/12 (9 h 10) : TikTok, Rio à 38 h = 96 spectateurs, 5 likes, 3,4 s, 96,8 % « Pour toi », 0 commentaire, 0 partage, 0 abonné ; Réveillon 221 spectateurs (+6), 25 likes ; Bûche 224, 22 likes. Aucun nouveau commentaire. YouTube : **48 abonnés** (+1), 17 617 vues ; Bûche 1 550, Réveillon 1 489, Rio 42 (+13 en 24 h).
 
 - Débrief du 30/12 (9 h 10) : TikTok, Bâbord à 14 h = 245 vues, 5 likes, 1 enregistrement, 0 commentaire, 0 partage, 0 abonné, 99,6 % « Pour toi » ; Rio 230 spectateurs, 5 likes ; Réveillon 221, 25 likes. Aucun nouveau commentaire. YouTube : 48 abonnés (+0), 17 786 vues ; Bûche 1 552, Réveillon 1 490, Bâbord 230, Rio 42 (+0 en 24 h). Rio : les 16 vrais spectateurs YouTube en ont vu la moitié (50 %), donc c'est la diffusion qui a manqué (très petit échantillon).
+- 30/12 au soir, **Instagram** (compte `les.histoires.de.bob`, pas connecté à Windsor : Taddeo envoie des captures) : 1er commentaire sur « Bâbord », un abonné donne sa propre astuce (2e lettre : dRoite / tRibord, gAuche / bÂbord ; vérifiée, elle est juste). Réponse proposée à Taddeo, à copier. 👉 Une **astuce à retenir** donne envie d'ajouter la sienne : tester comme question finale « Et toi, c'est quoi ton astuce ? ».
 - Courbe YouTube de Réveillon : personne ne part pendant ~5 s, puis on tombe de 108 % à 49 % entre 5 s et 13 s (gag de minuit à 5,6 s, question seulement à 7,7 s), et 27 % à la moitié. 97 % des vues viennent du fil Shorts, 40 vues de la recherche.
 
 ## 6. Idées en réserve
