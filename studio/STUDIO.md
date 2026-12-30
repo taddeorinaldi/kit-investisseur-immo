@@ -102,8 +102,9 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | mar. 29 déc. | posté à 19h18 : « Le village des mensonges » (60,4 s), fait par le créateur dans une autre conversation, à la place du 2/4. Le 2/4 est prêt mais **pas posté** | teaser livré (`episodes/story_1229_chat/`) | |
 | mer. 30 déc. | — (rien à produire ; l'épisode 3 attend la décision du créateur sur la suite) | — | |
 | jeu. 31 déc. | « Mon chat est président » 2/4 : déjà **livrée**, à poster 19h–19h30 sauf avis contraire du créateur (rappel seulement, rien à produire) | teaser du 29 à renvoyer tel quel (« CE SOIR · 19H », 0 crédit) | |
-| ven. 1er janv. | (rien à poster) PRÉPARER l'épisode 4/4 en 3D dès le matin : script, voix, brouillon au créateur, rendu 1080p ≈ 8 h (voir « Épisodes en 3D ») + prolonger le tableau | — | |
-| sam. 2 janv. | Mini-série A 4/4 : le chat démissionne (fin complète) | teaser | |
+| ven. 1er janv. | (rien à poster) Si le créateur a confirmé la suite : PRÉPARER l'épisode 3/4 en 3D dès le matin : script, voix, brouillon au créateur, rendu 1080p ≈ 8 h (voir « Épisodes en 3D ») + prolonger le tableau | — | |
+| sam. 2 janv. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
+| lun. 4 janv. | Mini-série A 4/4 : le chat démissionne (fin complète), à préparer le 3 | teaser | |
 
 ### Épisodes en 3D : organisation
 - Kit commun : `stick3d/kit3d.py` (bonhomme validé, chat, foule, décors). Modèle d'épisode : `episodes/chat_president_1/` (temps.py, film3d.py, rendu.sh, montage.py).
