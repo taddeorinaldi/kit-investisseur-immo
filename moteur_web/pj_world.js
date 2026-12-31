@@ -52,7 +52,7 @@ function monthWheel(t, x, y, r, o = {}) {
     ctx.restore(); }
   ctx.restore();
   for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; circle(Math.cos(a) * (r + 17), Math.sin(a) * (r + 17), 7, (i + Math.floor(t * 5)) % 2 ? '#fff6c8' : '#ffb52e', OUT, 2); }
-  if (o.month != null) { ctx.save(); ctx.rotate(o.month * A + (o.rot || 0)); poly([[-15, 30], [-9, -r * 0.42], [-34, -r * 0.42], [0, -r * 0.62], [34, -r * 0.42], [9, -r * 0.42], [15, 30]], '#d3202b', OUT, 6); ctx.restore(); }
+  if (o.month != null) { ctx.save(); ctx.rotate(o.month * A + (o.rot || 0)); const nl = o.nl || 0.62; poly([[-15, 30], [-9, -r * (nl - 0.2)], [-34, -r * (nl - 0.2)], [0, -r * nl], [34, -r * (nl - 0.2)], [9, -r * (nl - 0.2)], [15, 30]], '#d3202b', OUT, 6); ctx.restore(); }
   circle(0, 0, r * 0.11, GOLD, OUT, 6); ctx.restore();
 }
 // ---------- canon à confettis, jet et pluie de confettis ----------
