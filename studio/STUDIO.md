@@ -69,11 +69,13 @@ Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /t
   1re phrase = la règle folle de l'épisode, 1re conséquence avant 3 s, nouvelle conséquence toutes les 2-3 s jusqu'à 10 s.
   Bilan de la série à faire après le 2/4 (débrief du 30 déc.) avant d'écrire la suite.
 - « Le village des mensonges » (29 déc., 60 s, 93 vues en 12 h) : **record du compte** en temps moyen (22,8 s) et en vidéo complète (28,9 %) ; 86 % à 1 s, 61 % à 3 s,
+  41 % à 10 s, 32 % à 30 s, 19 % à la fin ; mais 1 seul j'aime (chat 1/4 : 8 pour 83 vues). « Imagine un village où [règle folle] » = la promesse claire dès la 1re phrase.
+  Débrief du 31 déc. (96 vues, 36 h, distribution presque arrêtée) : 22,4 s de moyenne, 28 % vue en entier, 62 % à 3 s, 40 % à 10 s. Décrochages : 3→5 s (62 → 45 %) et 32→35 s (31 → 24 %) ; plateau très solide de 15 à 32 s.
+  Il retient mais ne fait pas réagir (1 j'aime, 0 commentaire, 0 abonné) : placer la question du conte dans la dernière réplique ou à l'écran, pas seulement dans la légende. À tester sur le conte n°2 (le conte n°1 est déjà livré).
 - **Style préféré du créateur (30 déc. au soir) : celui du « Village des mensonges »** (« J'aime bien la vidéo mais je préfère ce style ») : dessin animé 3D aux contours encrés, maisons à colombages, pavés, personnages variés à gros nez.
   Moteur : `studio/toon3d/` (three.js, `kit.js` tiré de la vidéo d'origine ; `construit.py scene.js dossier`, `apercu.sh`, `rendu.sh` ; il faut `npm i three` dans le dossier de travail). 30 i/s, 1080×1920, **≈ 4 images/s : une vidéo de 45 s en 6 à 10 min**, contre 10 h avec Blender.
   **Essai approuvé par le créateur le 30 déc. au soir (« Super on fait ça ! ») : style et bonhomme (tee-shirt jaune, pantalon bleu, chaussures rouges, gros nez, mèche brune) = référence pour toutes les nouvelles vidéos.** Conte complet refait : `episodes/conte_raleurs/toon/conte.js` (27 plans) + `montage_toon.py` (reprend le son déjà fait). Le héros doit être visible dans chaque plan, même au fond sous son nuage.
   Chat 3/4 et 4/4 : on suppose le nouveau style (`mkChat` est dans `kit.js`), le créateur n'a pas répondu précisément : lui montrer une image du chat avant de produire. Le 2/4 (31 déc.) reste dans l'ancien style.
-  41 % à 10 s, 32 % à 30 s, 19 % à la fin ; mais 1 seul j'aime (chat 1/4 : 8 pour 83 vues). « Imagine un village où [règle folle] » = la promesse claire dès la 1re phrase.
   Piste : garder les gags et la 3D du chat, avec cette ouverture (« Imagine un pays où le président est un chat »).
 - Nouveau style à tester (créateur, 24 déc.) : couleurs vives de jour, histoires absurdes mais divertissantes,
   escalade comique (une idée folle poussée jusqu'au bout), un rebondissement toutes les 2–4 s, coupes sèches.
