@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Story du 31/12 : teaser « Pourquoi l'année commence le 1er janvier ? » (13 s, sans voix, 0 crédit). Pose la question, ne donne pas la réponse.
+window.EP = { total: 13, frame: t => storyFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+window.STORY_HOUR = window.STORY_HOUR || '19H';
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="pn_world.js"></script>
+<script src="cc_world.js"></script>
+<script src="br_world.js"></script>
+<script src="sa_world.js"></script>
+<script src="sa_shots.js"></script>
+<script src="bu_world.js"></script>
+<script src="bc_world.js"></script>
+<script src="bt_world.js"></script>
+<script src="pj_world.js"></script>
+<script>
+const sBob = (t, x, y, s, pose, mood, o = {}) => drawBobFigure(t, { x, y, s, pose, mood, m: 0, coco: false, flip: o.flip });
+const T1 = 3.2, T2 = 6.6, T3 = 9.4, POUF = 0.7;
+const SHY = pz([[-150, 20], [-90, -120]], [[150, 20], [90, -120]]);   // Bob se protège
+function storyFrame(t) {
+  ctx.save();
+  if (t < T1) { // gros plan : Coco tire son canon à confettis en pleine figure de Bob
+    const [sx, sy] = abShake(t, POUF, 20, 0.4); abCam(530, 1010, lerp(1.7, 1.45, easeOut(t / 0.6)), sx, sy); parisSquare(t, { h0: 1230 });
+    sBob(t, 390, 1100, 0.95, t < POUF ? EXPLAIN : (t < POUF + 0.9 ? UP : SHRUG), t < POUF ? 'curious' : (t < POUF + 0.9 ? 'shock' : 'mis'));
+    const rec = t > POUF ? 26 * Math.exp(-(t - POUF) * 6) : 0; confettiCannon(700 + rec, 1290, 0.8, Math.PI + 0.62); drawCocoTalk(t, 805 + rec, 1080, 0.5, 0);
+    if (t < POUF) { circle(752, 1318, 9 + Math.sin(t * 50) * 4, '#ffd93b', '#ff6a1e', 5); }
+    if (t > POUF + 0.28) { confettiOn(390, 830, 250, 12, 0.9); confettiOn(390, 1130, 170, 9, 0.9); } confettiBurst(t, POUF - 0.05, 610, 1210, -2.2, 1.15, 90, 2.4);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > POUF) stampText(t, POUF + 0.15, 540, 1470, 'BONNE ANNÉE ? PAS SI VITE !', 860);
+  } else if (t < T2) { // la grande roue des mois s'affole
+    const u = (t - T1) / (T2 - T1); abCam(540, 1010, lerp(1.0, 1.06, u)); parisSquare(t, { h0: 1230 });
+    const spin = 14 * easeOut(u * 1.05) + 0.25 * Math.sin(t * 9); monthWheel(t, 540, 800, 330, { month: spin });
+    sBob(t, 210, 1330, 0.6, SHRUG, 'worried'); drawCocoTalk(t, 880, 1390, 0.42, 0); qmarks(t, 860, 1170, 0.7);
+  } else if (t < T3) { // un roi mystérieux, en ombre chinoise
+    const u = (t - T2) / (T3 - T2); abCam(540, lerp(1010, 980, u), lerp(1.0, 1.12, u)); throneRoom(t); throne(540, 1320, 1.0);
+    ctx.save(); ctx.filter = 'brightness(0)'; youngKing(t, 540, 1210, 1.0, { arm: u > 0.4 ? 'up' : 'down' }); ctx.restore();
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(20,10,40,.28)'; ctx.fillRect(0, 0, 1080, 1920); qmarks(t, 540, 380, 1.1);
+  } else { abCam(540, 1060, 1.0 + 0.02 * (t - T3)); parisSquare(t, { h0: 1230 }); sBob(t, 380, 1130, 0.85, SHRUG, 'curious'); confettiOn(380, 890, 200, 8, 0.8); drawCocoTalk(t, 800, 1150, 0.5, 0); confettiRain(t, 26); }
+  ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if ([T1, T2, T3].some(a => t >= a && t - a < 1 / 30)) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, 1080, 1920); }
+  boxCard([["POURQUOI L'ANNÉE COMMENCE", '#FFFFFF', 58], ['LE 1er JANVIER ?', '#FFD93B', 86]], t, -99, T1 - 0.1, 'Énigme pirate n°15');
+  if (t >= T1 && t < T2) caption('ET SI C\'ÉTAIT UN AUTRE JOUR ?', '#FFFFFF', 540, 1660, 66, popScale(t, T1 + 0.5), 1);
+  if (t >= T2 && t < T3) caption('QUELQU\'UN A DÉCIDÉ…', '#FFFFFF', 540, 1660, 80, popScale(t, T2 + 0.4), 1);
+  if (t >= T3) {
+    const k = backOut(clamp((t - T3) / 0.35, 0, 1)), pulse = 1 + 0.04 * Math.sin((t - T3) * 7);
+    ctx.save(); ctx.translate(540, 420); ctx.scale(k * pulse, k * pulse); ctx.rotate(-0.04);
+    rr(-470, -190, 940, 380, 40); fs('#d3202b', OUT, 12);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = '900 150px Pop'; ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.strokeText('CE SOIR', 0, -60); ctx.fillStyle = '#FFFFFF'; ctx.fillText('CE SOIR', 0, -60);
+    ctx.font = '900 130px Pop'; ctx.strokeText('· ' + window.STORY_HOUR + ' ·', 0, 95); ctx.fillStyle = '#FFD93B'; ctx.fillText('· ' + window.STORY_HOUR + ' ·', 0, 95);
+    ctx.restore();
+    caption("POURQUOI L'ANNÉE COMMENCE", '#FFFFFF', 540, 1560, 62, popScale(t, T3 + 0.5), 1);
+    caption('LE 1er JANVIER ?', '#FFD93B', 540, 1655, 92, popScale(t, T3 + 0.6), 1);
+    caption('Énigme pirate n°15', '#FFD93B', 540, 1780, 56, popScale(t, T3 + 0.8), 1);
+  }
+}
+window.STORY_SFX = (function () {
+  const E = [], add = (k, t, g) => E.push([k, +t.toFixed(3), g]);
+  add('whoosh', 0, 0.16); add('hiss', 0.05, 0.05); add('boom', POUF, 0.16); add('flutter', POUF + 0.1, 0.14); add('squawk', POUF + 0.15, 0.13); add('cheer', POUF + 0.2, 0.06); add('thudbig', POUF + 0.15, 0.16);
+  add('whoosh', T1, 0.15); for (let i = 0; i < 22; i++) { const u = i / 22; add('tick', T1 + 3.1 * u * u, 0.13); } add('pop', T1 + 0.5, 0.14); add('boing', T1 + 3.0, 0.12);
+  add('whoosh', T2, 0.15); add('ghost', T2 + 0.1, 0.08); add('thudbig', T2 + 0.4, 0.2); add('sparkle', T2 + 1.3, 0.1);
+  add('whoosh', T3, 0.15); add('thudbig', T3 + 0.05, 0.3); add('ding', T3 + 0.5, 0.2); add('pop', T3 + 0.6, 0.14); add('cheer', T3 + 0.2, 0.05);
+  return { total: 13, off: 0, events: E, music: { from: 0, to: 12.6, bpm: 112, gain: 0.09 } };
+})();
+</script>
+<script>window.EP.total = 13;</script>
+<script src="engine.js"></script>
+</body></html>

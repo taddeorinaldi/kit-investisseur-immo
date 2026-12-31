@@ -82,7 +82,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | **Bûche** (60 h) | **222** | 77 % | 57 % | 47 % | **37 %** | **25 %** | **13,7 s** |
 | Réveillon (3 j) | 221 | 74 % | 52 % | 41 % | 31 % | 18 % | 8,9 s |
 | Saga ép. 3 « Rio » (38 h ; 62 h pour les vues) | 230 | 61 % | **28 %** | **18 %** | **11 %** | **4 %** | **3,4 s** |
-| **Bâbord et tribord** (14 h) | 245 | 72 % | 54 % | 46 % | 31 % | 23 % | **13,7 s** |
+| **Bâbord et tribord** (38 h) | 235 | 73 % | 54 % | 45 % | 31 % | 23 % | **13,5 s** |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -105,6 +105,11 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - ❌ Rétention à 10 s : 9 % (contre 21 % pour Boulets).
 - 👉 **Les rebondissements doivent servir la question** (un gag lié au mystère, repris plus tard dans l'explication), et **la question doit être posée avant 6 s**.
 → Appliqué à « Bûche » : la bûche flambe à 0,15 s, Bob verse du vin à ~4 s (= la vraie tradition provençale, rappelée à 16 s), question à ~5 s.
+
+### Leçon du 31/12 (Bâbord et tribord à 38 h)
+- Une seule vague, comme toujours : TikTok 245 → 248 vues en 24 h (235 spectateurs), courbe inchangée. YouTube : 230 → 341 (+111 en 24 h), donc **pas de 2e vague** pour l'instant.
+- ✅ La rétention (23 % à 10 s, 17 % à 30 s, 9 % à 50 s) et le temps moyen restent parmi les meilleurs. ❌ 5 likes (2 %), 0 commentaire TikTok, 0 partage, 0 abonné ; un seul commentaire, sur Instagram (une astuce).
+- 👉 Appliqué à « 1er janvier » : le titre pose la question et personne ne la redit ; nouveau décor à ~2,3 s ; surprise après le verdict (« décembre » = dix) ; question en 1 mot que tout le monde peut remplir (son mois de naissance).
 
 ### Leçon du 30/12 (Bâbord et tribord à 14 h)
 - ✅ TikTok : **245 vues en 14 h**, 13,7 s de moyenne (au niveau de Bûche), 3,1 % vue en entier. Le milieu tient très bien : 23 % à 10 s, 20 % à 20 s, 17 % à 30 s, 13 % à 40 s, **9 % à 50 s** (Bûche 7 %, Réveillon 5 %).
@@ -172,7 +177,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Père Noël (6 j) | 1 259 | 704 | 25,4 s | 34 % | 19 | +1 |
 | **Bûche** (5 j, lu le 28/12) | **1 550** | **890** | 29,7 s | 41 % | 26 | +4 |
 | Réveillon (4 j, lu le 30/12) | 1 490 | 828 | 27,8 s | 36 % | 25 | **+6** |
-| Bâbord et tribord (14 h, lu le 30/12) | **230** | — | — | — | 1 | — |
+| Bâbord et tribord (38 h, lu le 31/12) | **341** | — | — | — | 3 | — |
 | Sapin (7 j, lu le 28/12) | 1 305 | 745 | 23,1 s | 31 % | 10 | +2 |
 | Saga ép. 3 « Rio » (62 h, lu le 30/12) | **42** | 16 | 30,0 s | 50 % | 4 | +1 |
 | Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
@@ -201,6 +206,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - 30/12 au soir, **Instagram** (compte `les.histoires.de.bob`, pas connecté à Windsor : Taddeo envoie des captures) : 1er commentaire sur « Bâbord », un abonné donne sa propre astuce (2e lettre : dRoite / tRibord, gAuche / bÂbord ; vérifiée, elle est juste). Réponse proposée à Taddeo, à copier. 👉 Une **astuce à retenir** donne envie d'ajouter la sienne : tester comme question finale « Et toi, c'est quoi ton astuce ? ».
 - 30/12 à 22 h, **pourquoi Bâbord ne fait que ~325 vues sur YouTube ?** (question de Taddeo ; 321 lues dans Windsor à 26 h, 2 likes). Chaque Short cartoon d'environ 1 min reçoit ~1 200 à 1 550 vues, à ~97 % du fil Shorts et presque toutes en 1 ou 2 jours, puis s'arrête : c'est la vague de test de YouTube, pas un public acquis. Bâbord n'a pas reçu cette vague. Aucun réglage différent (catégorie, HD, durée, heure, tags). **Hypothèse, 2 cas seulement** : la vidéo qui suit un épisode réaliste raté démarre moins fort (ép. 1 à 111 vues → Lapin 594 le 1er jour, puis 512 le lendemain ; Rio à 42 → Bâbord). Une vague en retard reste possible (Lapin, Surnoms, Père Noël ont eu une 2e poussée). Il manque la donnée clé, visible seulement dans YouTube Studio : « ont regardé / ont balayé » et les affichages dans le fil → demandée à Taddeo. Ne pas supprimer ni republier la vidéo.
 - Courbe YouTube de Réveillon : personne ne part pendant ~5 s, puis on tombe de 108 % à 49 % entre 5 s et 13 s (gag de minuit à 5,6 s, question seulement à 7,7 s), et 27 % à la moitié. 97 % des vues viennent du fil Shorts, 40 vues de la recherche.
+- Débrief du 31/12 (9 h 10) : TikTok, Bâbord 235 spectateurs, 13,5 s, 3 % vue en entier, 5 likes, 1 enregistrement, 99 % « Pour toi » ; Rio 230 ; Réveillon 222, 25 likes. Aucun nouveau commentaire TikTok. YouTube : 48 abonnés (+0), 17 952 vues ; Bûche 1 552, Réveillon 1 490, Bâbord 341, Rio 45. Analyses détaillées de Bâbord pas encore disponibles.
 
 ## 6. Idées en réserve
 - 1er avril : l'édit de Charles IX a-t-il créé le poisson d'avril ? (légende discutée, à vérifier)
@@ -232,4 +238,6 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | lun. 28/12 | — | | débrief seul (fait) |
 | mar. 29/12 | Pourquoi dit-on « bâbord » et « tribord » ? (énigme n°14, reportée du 27/12) | port d'Amsterdam (`bt_world.js`) | **livrée** le 29/12 vers 17 h 30 (64,5 s, −14,0 LUFS, pic −3,1 dBFS) ; voix **659 crédits** (Bob 546 + Coco 112, comme annoncé ; Bob accéléré de 2,2 %). Textes : `videos/14_babord_tribord/publication.txt`. Page `moteur_web/babord.html`, plans `bt_shots.js` (nouveau : Bob vu de dos, `bobBack`). Story `stories/2026-12-29.mp4` envoyée vers 9 h 15 (sondage : « Bâbord, c'est… » gauche / droite). Crédits restants : 93 502 |
 | mer. 30/12 | — | | débrief seul (fait) |
-| jeu. 31/12 | **Pourquoi l'année commence le 1er janvier ?** (énigme n°15), **validé par Taddeo le 30/12 au soir** | place de Paris au matin du 1er janvier, grande roue des 12 mois, salle du roi ado, temple de Janus (`pj_`) | faits vérifiés, script et consignes de voix prêts (`videos/15_premier_janvier/`). Voix **annoncée le 30/12 au soir : 642 crédits** (Bob 543 + Coco 99 ; plafond 706), à générer à 17 h 30. Reste à faire au débrief du 31/12 : `pj_world.js`, story, publication.txt. Crédits restants relevés le 30/12 à 22 h : 89 252 |
+| jeu. 31/12 | **Pourquoi l'année commence le 1er janvier ?** (énigme n°15), **validé par Taddeo le 30/12 au soir** | place de Paris au matin du 1er janvier, grande roue des 12 mois, salle du roi ado, temple de Janus (`pj_`) | faits vérifiés, script et consignes de voix prêts (`videos/15_premier_janvier/`). Voix **annoncée le 30/12 au soir : 642 crédits** (Bob 543 + Coco 99 ; plafond 706), à générer à 17 h 30. Décor `pj_world.js` et `publication.txt` prêts. Story `stories/2026-12-31.mp4` envoyée vers 9 h 20 (13 s, sondage : « Le jour de l'An a toujours été le 1er janvier ? » vrai / faux). Crédits restants relevés le 30/12 à 22 h : 89 252 |
+| ven. 01/01 | — | | débrief seul |
+| sam. 02/01 | Les pirates enterraient-ils vraiment leurs trésors ? (à confirmer par Taddeo) | île au trésor | proposé ; faits déjà vérifiés dans `livre/liste_tome1.md` |
