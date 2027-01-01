@@ -82,7 +82,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | **Bûche** (60 h) | **222** | 77 % | 57 % | 47 % | **37 %** | **25 %** | **13,7 s** |
 | Réveillon (3 j) | 221 | 74 % | 52 % | 41 % | 31 % | 18 % | 8,9 s |
 | Saga ép. 3 « Rio » (38 h ; 62 h pour les vues) | 230 | 61 % | **28 %** | **18 %** | **11 %** | **4 %** | **3,4 s** |
-| **Bâbord et tribord** (38 h) | 235 | 73 % | 54 % | 45 % | 31 % | 23 % | **13,5 s** |
+| **Bâbord et tribord** (62 h) | 241 | 73 % | 55 % | 46 % | 31 % | 23 % | **13,6 s** |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -105,6 +105,12 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - ❌ Rétention à 10 s : 9 % (contre 21 % pour Boulets).
 - 👉 **Les rebondissements doivent servir la question** (un gag lié au mystère, repris plus tard dans l'explication), et **la question doit être posée avant 6 s**.
 → Appliqué à « Bûche » : la bûche flambe à 0,15 s, Bob verse du vin à ~4 s (= la vraie tradition provençale, rappelée à 16 s), question à ~5 s.
+
+### Leçon du 01/01 (Bâbord et tribord à 62 h, premières analyses YouTube)
+- ✅ Sur YouTube, ceux qui restent regardent **plus longtemps que pour Réveillon et Bûche** le 1er jour ou au total : 30,5 s et 44 % vus (Réveillon 27,6 s et 35 %, Bûche 29,7 s et 41 %). À la moitié de la vidéo : 40 % encore là (Bûche 38 %, Réveillon 27 %). Le contenu n'est donc pas en cause dans la faible diffusion.
+- ❌ **Part de vues engagées le 1er jour** (vues engagées ÷ vues : ceux qui ne balayent pas tout de suite) : Bâbord **49 %**, le plus bas des cartoons. Les autres : Père Noël 52 %, Code 53 %, Surnoms 53 %, Lapin 55 %, Compote et Réveillon 56 %, Sapin 57 %, Bûche 59 %, Boulets 66 %. Plus cette part est haute, plus la vidéo est montrée le 1er jour (corrélation 0,7 sur 13 vidéos). **Indice, pas une preuve** : la marge d'erreur de Bâbord est de ±6 points, et la capture YouTube Studio (« ont regardé / ont balayé ») manque toujours.
+- ❌ Départs YouTube de Bâbord : 104 % → 60 % entre 4,5 s et 13 s (début de l'explication : « les Hollandais », puis « Autrefois… la grande rame »), et 29 % → 10 % entre 50 s et 58 s (après « Mon verdict ? », comme sur TikTok).
+- 👉 **Nouvel indicateur à suivre à chaque débrief : la part de vues engagées du 1er jour. Objectif : 56 % ou plus.** Elle se joue sur l'image 0 et la 1re seconde.
 
 ### Leçon du 31/12 (Bâbord et tribord à 38 h)
 - Une seule vague, comme toujours : TikTok 245 → 248 vues en 24 h (235 spectateurs), courbe inchangée. YouTube : 230 → 341 (+111 en 24 h), donc **pas de 2e vague** pour l'instant.
@@ -177,7 +183,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Père Noël (6 j) | 1 259 | 704 | 25,4 s | 34 % | 19 | +1 |
 | **Bûche** (5 j, lu le 28/12) | **1 550** | **890** | 29,7 s | 41 % | 26 | +4 |
 | Réveillon (4 j, lu le 30/12) | 1 490 | 828 | 27,8 s | 36 % | 25 | **+6** |
-| Bâbord et tribord (38 h, lu le 31/12) | **341** | — | — | — | 3 | — |
+| Bâbord et tribord (62 h, lu le 01/01 ; analyses du 1er jour seulement, 252 vues) | **345** | 124 | 30,5 s | 44 % | 4 | 0 |
 | Sapin (7 j, lu le 28/12) | 1 305 | 745 | 23,1 s | 31 % | 10 | +2 |
 | Saga ép. 3 « Rio » (62 h, lu le 30/12) | **42** | 16 | 30,0 s | 50 % | 4 | +1 |
 | Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
@@ -207,6 +213,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - 30/12 à 22 h, **pourquoi Bâbord ne fait que ~325 vues sur YouTube ?** (question de Taddeo ; 321 lues dans Windsor à 26 h, 2 likes). Chaque Short cartoon d'environ 1 min reçoit ~1 200 à 1 550 vues, à ~97 % du fil Shorts et presque toutes en 1 ou 2 jours, puis s'arrête : c'est la vague de test de YouTube, pas un public acquis. Bâbord n'a pas reçu cette vague. Aucun réglage différent (catégorie, HD, durée, heure, tags). **Hypothèse, 2 cas seulement** : la vidéo qui suit un épisode réaliste raté démarre moins fort (ép. 1 à 111 vues → Lapin 594 le 1er jour, puis 512 le lendemain ; Rio à 42 → Bâbord). Une vague en retard reste possible (Lapin, Surnoms, Père Noël ont eu une 2e poussée). Il manque la donnée clé, visible seulement dans YouTube Studio : « ont regardé / ont balayé » et les affichages dans le fil → demandée à Taddeo. Ne pas supprimer ni republier la vidéo.
 - Courbe YouTube de Réveillon : personne ne part pendant ~5 s, puis on tombe de 108 % à 49 % entre 5 s et 13 s (gag de minuit à 5,6 s, question seulement à 7,7 s), et 27 % à la moitié. 97 % des vues viennent du fil Shorts, 40 vues de la recherche.
 - Débrief du 31/12 (9 h 10) : TikTok, Bâbord 235 spectateurs, 13,5 s, 3 % vue en entier, 5 likes, 1 enregistrement, 99 % « Pour toi » ; Rio 230 ; Réveillon 222, 25 likes. Aucun nouveau commentaire TikTok. YouTube : 48 abonnés (+0), 17 952 vues ; Bûche 1 552, Réveillon 1 490, Bâbord 341, Rio 45. Analyses détaillées de Bâbord pas encore disponibles.
+- Débrief du 01/01 (9 h 10) : **« 1er janvier » (prévue le 31/12 à 19 h) absente de TikTok et de YouTube** (YouTube relu à 9 h 11) → sans doute pas publiée, à confirmer avec Taddeo. TikTok : Bâbord 241 spectateurs (+6), 13,6 s, 5 likes, 1 enregistrement, 3 % vue en entier, 98,9 % « Pour toi » ; Rio 233, 5 likes ; Réveillon 223, 25 likes. Aucun nouveau commentaire, donc aucune réponse. YouTube : 48 abonnés (+0), 17 975 vues (+23) ; Bûche 1 552, Réveillon 1 490, Bâbord 345 (+4), Rio 46. Bâbord : 99 % des vues du 1er jour viennent du fil Shorts.
 
 ## 6. Idées en réserve
 - 1er avril : l'édit de Charles IX a-t-il créé le poisson d'avril ? (légende discutée, à vérifier)
@@ -238,6 +245,6 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | lun. 28/12 | — | | débrief seul (fait) |
 | mar. 29/12 | Pourquoi dit-on « bâbord » et « tribord » ? (énigme n°14, reportée du 27/12) | port d'Amsterdam (`bt_world.js`) | **livrée** le 29/12 vers 17 h 30 (64,5 s, −14,0 LUFS, pic −3,1 dBFS) ; voix **659 crédits** (Bob 546 + Coco 112, comme annoncé ; Bob accéléré de 2,2 %). Textes : `videos/14_babord_tribord/publication.txt`. Page `moteur_web/babord.html`, plans `bt_shots.js` (nouveau : Bob vu de dos, `bobBack`). Story `stories/2026-12-29.mp4` envoyée vers 9 h 15 (sondage : « Bâbord, c'est… » gauche / droite). Crédits restants : 93 502 |
 | mer. 30/12 | — | | débrief seul (fait) |
-| jeu. 31/12 | **Pourquoi l'année commence le 1er janvier ?** (énigme n°15), validé par Taddeo le 30/12 au soir | place de Paris au matin du 1er janvier, grande roue des 12 mois, salle du roi ado, temple de Janus (`pj_world.js`) | **livrée** le 31/12 vers 17 h 25 (64,6 s, −14,0 LUFS, pic −3,0 dBFS) ; voix **642 crédits** (Bob 543 + Coco 99, comme annoncé ; Bob accéléré de 2,8 %). Textes : `videos/15_premier_janvier/publication.txt`. Page `moteur_web/janvier.html`, plans `pj_shots.js`. Story `stories/2026-12-31.mp4` envoyée vers 9 h 20 (13 s, sondage : « Le jour de l'An a toujours été le 1er janvier ? » vrai / faux). Crédits restants : 87 999 |
-| ven. 01/01 | — | | débrief seul |
+| jeu. 31/12 | **Pourquoi l'année commence le 1er janvier ?** (énigme n°15), validé par Taddeo le 30/12 au soir | place de Paris au matin du 1er janvier, grande roue des 12 mois, salle du roi ado, temple de Janus (`pj_world.js`) | **livrée** le 31/12 vers 17 h 25 (64,6 s, −14,0 LUFS, pic −3,0 dBFS) ; voix **642 crédits** (Bob 543 + Coco 99, comme annoncé ; Bob accéléré de 2,8 %). Textes : `videos/15_premier_janvier/publication.txt`. Page `moteur_web/janvier.html`, plans `pj_shots.js`. Story `stories/2026-12-31.mp4` envoyée vers 9 h 20 (13 s, sondage : « Le jour de l'An a toujours été le 1er janvier ? » vrai / faux). Crédits restants : 87 999. **Pas encore en ligne le 01/01 à 9 h 10** (à confirmer par Taddeo) |
+| ven. 01/01 | — (proposé à Taddeo : publier aujourd'hui « 1er janvier », déjà livrée) | | débrief seul (fait) ; rien à produire le soir. Si Taddeo publie : la story du 31/12 (« CE SOIR · 19H », sans date) peut resservir |
 | sam. 02/01 | Les pirates enterraient-ils vraiment leurs trésors ? (à confirmer par Taddeo) | île au trésor | proposé ; faits déjà vérifiés dans `livre/liste_tome1.md` |
