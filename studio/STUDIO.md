@@ -120,7 +120,7 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | jeu. 31 déc. | **Pas visible sur le compte le 1er janv. à 7h50 : reproposée pour le 1er janv. à 19h, sans décaler le conte du 2.** « Mon chat est président » 2/4 : déjà **livrée** (v2 envoyée le 30, carton de fin « La suite très bientôt »), à poster 19h ou dès 18h (réveillon) : rappel seulement. Conte du 2 janv. déjà livré : ne refaire une scène que si le créateur le demande | teaser du 29 à renvoyer tel quel (« CE SOIR · 19H », 0 crédit) | |
 | ven. 1er janv. | posté par le créateur à 15h01 : vidéo style anime « Noa, celui qui n'a pas d'ombre » (68 s, faite ailleurs), départ record. Conseillé de garder le chat 2/4 pour le 4 janv. (3/4 le 8, 4/4 le 12) : attendre son choix | — | |
 | sam. 2 janv. | **Noa partie 2 « Mon ombre est un GÉANT » vers 18 h** (autre conversation) : rien d'autre ce soir-là. Conseillé, à confirmer par le créateur | plus de teaser des râleurs ce jour (il annonce « CE SOIR 19H ») | |
-| dim. 3 janv. | (proposé) « La ville des râleurs » **version blocs** (`conte_raleurs/blocs/`, 39 s, 0 crédit) à 19 h. Les versions Blender et dessin animé sont périmées | teaser à refaire en blocs | |
+| dim. 3 janv. | (proposé) « La ville des râleurs » **version blocs** (`conte_raleurs/blocs/`, 39 s, 0 crédit) à 19 h. Les versions Blender et dessin animé sont périmées | teaser en blocs prêt (`story_0102_raleurs/`, 8,8 s, « CE SOIR 19H »), à poster le 3 vers 12h30 si le créateur confirme la date | |
 | lun. 4 janv. | À décider : chat 2/4 jamais posté (ancien style) ; la suite du chat est à faire en blocs | | |
 | mer. 6 janv. | Conte n°2 (à préparer le 5) | teaser | |
 | ven. 8 janv. | Mini-série A 4/4 : le chat démissionne, fin complète (à préparer le 7) | teaser | |
