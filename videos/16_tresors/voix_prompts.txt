@@ -1,0 +1,42 @@
+Consignes exactes de la voix « Les trésors » (eleven_v4, 1 prise chacune). Estimation du 02/01 au matin : Bob 836,5 + Coco 143,0 = 980 crédits.
+Flow sLR8OfJRHh2ia1x8Zz7w : Bob = case DUtOvOmL6LT5GgCGFkKx, Coco = case XEzhnz31nSoXLjARG3Mz (créées par l'estimation, rien de généré).
+Une ligne vide entre les répliques (pas de [pause] : chaque caractère est payé).
+
+BOB (Capitaine Bob, uiqgyPTTbqMIzt4t34Uc) :
+[shouting] Ton trésor de pirate ? Des médicaments !
+
+Le butin ? Partagé tout de suite, entre tous !
+
+[mocking] Tu cachais une pièce ? Abandonné… sur une île !
+
+Et l'or, c'était rare ! On volait surtout des voiles, de la corde, du sucre !
+
+[excited] Barbe Noire bloque un port entier ! Sa rançon ? Un coffre… de médicaments !
+
+Si ! Un seul connu : le capitaine Kidd, près de New York !
+
+Mais son or est vite déterré… comme preuve contre lui !
+
+Mon verdict ? L'or d'un pirate ne dormait pas… il filait à la taverne !
+
+[excited] Mais le plus fou : la carte avec une croix rouge… vient d'un roman !
+
+« L'Île au trésor » ! Et sa première carte… a été perdue. Jamais retrouvée !
+
+[cheerful] Et toi, ton trésor : enterré, ou dépensé ? Réponds en un mot !
+
+Envoie ça au pote qui claque toute sa paie !
+
+Abonne-toi, moussaillon, la prochaine énigme arrive !
+
+COCO (Jojo, Y5gRXpOutKnKQg3SmkiA) :
+[high voice] Croâ ! C'était pour rire !
+
+Croâ ! Alors personne n'a rien enterré ?
+
+[mocking] Croâ ! Quel maladroit !
+
+Croâ ! Et ma carte, alors ?
+
+Ordre des répliques (bob/coco) : bob, bob, bob, coco, bob, bob, coco, bob, bob, coco, bob, bob, coco, bob, bob, bob, bob
+À vérifier à l'écoute : « Kidd » (dit « Kid ») et la pause entre « médicaments ! » et « Le butin ».

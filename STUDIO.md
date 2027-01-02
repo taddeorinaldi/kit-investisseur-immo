@@ -44,6 +44,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - À 17 h 30, la voix est générée **seulement si le coût ≤ 1 000 crédits et ≤ l'annonce du matin + 10 %**. Sinon : on n'y touche pas, et on prévient Taddeo.
 - Un épisode réaliste de la saga (~8 400 crédits) ou toute image/vidéo IA : **jamais sans son accord écrit**, donné dans la conversation du débrief et noté ici dans le planning (« accord saga : oui, le JJ/MM »).
 - Une seule prise par génération.
+- **Prix doublé (constaté le 02/01)** : la même réplique de Coco est estimée à 198 crédits, contre 99 le 30/12 (eleven_v4 et eleven_v3 : même prix, ~1 crédit par caractère, espaces et balises compris). Un épisode complet passe de ~640 à ~1 300 crédits. Pour rester sous 1 000 : **~1 000 caractères au total**, une ligne vide à la place de `[pause]`, 5 ou 6 balises d'émotion au maximum, Bob à vitesse normale.
 
 ## 3. Commentaires (au nom de Taddeo, voix de Bob)
 - Réponses **courtes, chaleureuses, pas enfantines, 1 emoji max**, qui finissent par **une question** qui relance.
@@ -52,7 +53,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Une idée proposée par un abonné → ajoutée aux idées (§ 6), programmée dans le planning ; quand la vidéo sort, on lui répond sous son commentaire pour la lui signaler.
 - Ne jamais commenter ou liker avec un second compte.
 - Chaque réponse publiée est listée dans le débrief.
-- YouTube : la connexion Windsor est en **lecture seule** → commentaires YouTube inaccessibles tant que la chaîne n'est pas reconnectée avec toutes les autorisations.
+- YouTube : lecture **et** réponse aux commentaires fonctionnent via Windsor (constaté le 02/01 : champs `comment_id`, `comment_video_id`, `comment_text`, puis `youtube_reply_to_comment`). À relire à chaque débrief, mêmes règles que TikTok.
 
 ## 4. Sécurité
 - Jamais de mot de passe ni de secret dans la discussion : TikTok et YouTube passent par Windsor.ai, la voix par ElevenLabs.
@@ -83,6 +84,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | Réveillon (3 j) | 221 | 74 % | 52 % | 41 % | 31 % | 18 % | 8,9 s |
 | Saga ép. 3 « Rio » (38 h ; 62 h pour les vues) | 230 | 61 % | **28 %** | **18 %** | **11 %** | **4 %** | **3,4 s** |
 | **Bâbord et tribord** (62 h) | 241 | 73 % | 55 % | 46 % | 31 % | 23 % | **13,6 s** |
+| 1er janvier (12 h) | 221 vues | 67 % | 50 % | 40 % | 31 % | 24 % | 10,4 s |
 
 ### Ce qui marche
 - **L'accroche « compote »** : gros plan de Bob + objet qui saute dès 0,2 s (POP) + phrase choc de 5 mots qui parle au spectateur (« Ta compote, c'était du pigeon ! ») → **74 % à 2 s** (record, contre ~52 % en moyenne).
@@ -105,6 +107,13 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - ❌ Rétention à 10 s : 9 % (contre 21 % pour Boulets).
 - 👉 **Les rebondissements doivent servir la question** (un gag lié au mystère, repris plus tard dans l'explication), et **la question doit être posée avant 6 s**.
 → Appliqué à « Bûche » : la bûche flambe à 0,15 s, Bob verse du vin à ~4 s (= la vraie tradition provençale, rappelée à 16 s), question à ~5 s.
+
+### Leçon du 02/01 (1er janvier à 12 h)
+- ✅ YouTube : **1 184 vues en 12 h**, retour au niveau habituel (Bâbord : 252 le 1er jour). Chaîne : 50 abonnés (+2). Un commentaire (« Le 10 avril, c'est ma fête »). TikTok : 221 vues, **21 likes** (Bâbord : 5 à 14 h).
+- ❌ TikTok, départ plus faible : 67 % à 1 s, 50 % à 2 s, 40 % à 3 s (Bâbord 73 / 55 / 46). L'accroche « Bonne année ? Reviens à Pâques ! » est une **idée abstraite** ; Compote (81 / 74 / 59) montrait un **objet** qui sort d'un bocal.
+- ❌ Chute **entre 10 s et 20 s** : 24 % → 14 % (Bâbord : 23 % → 20 %). C'est le passage « Pâques bouge… deux fois le 10 avril… ou jamais » : un raisonnement à suivre, pas une action.
+- Publiée à 20 h 52 (d'habitude vers 19 h 15). Effet inconnu.
+- 👉 Accroche = un objet concret qui surgit et que la phrase nomme. Entre 10 et 20 s : des objets, un personnage, une action ; pas de calcul. Appliqué à « Les trésors » (fioles qui jaillissent du coffre ; voile, corde et sucre qui tombent ; Barbe Noire à 16 s).
 
 ### Leçon du 01/01 (Bâbord et tribord à 62 h, premières analyses YouTube)
 - ✅ Sur YouTube, ceux qui restent regardent **plus longtemps que pour Réveillon et Bûche** le 1er jour ou au total : 30,5 s et 44 % vus (Réveillon 27,6 s et 35 %, Bûche 29,7 s et 41 %). À la moitié de la vidéo : 40 % encore là (Bûche 38 %, Réveillon 27 %). Le contenu n'est donc pas en cause dans la faible diffusion.
@@ -184,6 +193,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | **Bûche** (5 j, lu le 28/12) | **1 550** | **890** | 29,7 s | 41 % | 26 | +4 |
 | Réveillon (4 j, lu le 30/12) | 1 490 | 828 | 27,8 s | 36 % | 25 | **+6** |
 | Bâbord et tribord (62 h, lu le 01/01 ; analyses du 1er jour seulement, 252 vues) | **345** | 124 | 30,5 s | 44 % | 4 | 0 |
+| 1er janvier (12 h, lu le 02/01 ; analyses pas encore disponibles) | **1 184** | — | — | — | 15 | — |
 | Sapin (7 j, lu le 28/12) | 1 305 | 745 | 23,1 s | 31 % | 10 | +2 |
 | Saga ép. 3 « Rio » (62 h, lu le 30/12) | **42** | 16 | 30,0 s | 50 % | 4 | +1 |
 | Saga ép. 2, surnom Bob | 1 408 | 855 | 34,0 s | 49 % | 42 | **+10** |
@@ -214,6 +224,7 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 - Courbe YouTube de Réveillon : personne ne part pendant ~5 s, puis on tombe de 108 % à 49 % entre 5 s et 13 s (gag de minuit à 5,6 s, question seulement à 7,7 s), et 27 % à la moitié. 97 % des vues viennent du fil Shorts, 40 vues de la recherche.
 - Débrief du 31/12 (9 h 10) : TikTok, Bâbord 235 spectateurs, 13,5 s, 3 % vue en entier, 5 likes, 1 enregistrement, 99 % « Pour toi » ; Rio 230 ; Réveillon 222, 25 likes. Aucun nouveau commentaire TikTok. YouTube : 48 abonnés (+0), 17 952 vues ; Bûche 1 552, Réveillon 1 490, Bâbord 341, Rio 45. Analyses détaillées de Bâbord pas encore disponibles.
 - Débrief du 01/01 (9 h 10) : **« 1er janvier » (prévue le 31/12 à 19 h) absente de TikTok et de YouTube** (YouTube relu à 9 h 11) → sans doute pas publiée, à confirmer avec Taddeo. TikTok : Bâbord 241 spectateurs (+6), 13,6 s, 5 likes, 1 enregistrement, 3 % vue en entier, 98,9 % « Pour toi » ; Rio 233, 5 likes ; Réveillon 223, 25 likes. Aucun nouveau commentaire, donc aucune réponse. YouTube : 48 abonnés (+0), 17 975 vues (+23) ; Bûche 1 552, Réveillon 1 490, Bâbord 345 (+4), Rio 46. Bâbord : 99 % des vues du 1er jour viennent du fil Shorts.
+- Débrief du 02/01 (9 h 10) : **« 1er janvier » publiée le 01/01 à 20 h 52** (TikTok et YouTube). TikTok : 221 vues, 10,4 s, 2 % vue en entier, 97 % « Pour toi », 21 likes ; Bâbord 253 vues, 14,2 s, 6 likes ; Rio 236, 6 likes. YouTube : 50 abonnés (+2), 19 025 vues ; 1er janvier 1 184, Bûche 1 553, Réveillon 1 492, Bâbord 352, Rio 48. Crédits ElevenLabs : 86 742. **3 réponses publiées** : gnousgnous sous « Compote » (le pigeon voyageur et le courrier des Romains), gnousgnous sous « Bâbord » (l'astuce d'école de voile), et le 1er commentaire YouTube sous « 1er janvier » (fête le 10 avril). Aucun spam.
 
 ## 6. Idées en réserve
 - 1er avril : l'édit de Charles IX a-t-il créé le poisson d'avril ? (légende discutée, à vérifier)
@@ -245,6 +256,8 @@ Sources : Windsor.ai — `tiktok_organic` (compte `histoires.de.bob`, id `_000vX
 | lun. 28/12 | — | | débrief seul (fait) |
 | mar. 29/12 | Pourquoi dit-on « bâbord » et « tribord » ? (énigme n°14, reportée du 27/12) | port d'Amsterdam (`bt_world.js`) | **livrée** le 29/12 vers 17 h 30 (64,5 s, −14,0 LUFS, pic −3,1 dBFS) ; voix **659 crédits** (Bob 546 + Coco 112, comme annoncé ; Bob accéléré de 2,2 %). Textes : `videos/14_babord_tribord/publication.txt`. Page `moteur_web/babord.html`, plans `bt_shots.js` (nouveau : Bob vu de dos, `bobBack`). Story `stories/2026-12-29.mp4` envoyée vers 9 h 15 (sondage : « Bâbord, c'est… » gauche / droite). Crédits restants : 93 502 |
 | mer. 30/12 | — | | débrief seul (fait) |
-| jeu. 31/12 | **Pourquoi l'année commence le 1er janvier ?** (énigme n°15), validé par Taddeo le 30/12 au soir | place de Paris au matin du 1er janvier, grande roue des 12 mois, salle du roi ado, temple de Janus (`pj_world.js`) | **livrée** le 31/12 vers 17 h 25 (64,6 s, −14,0 LUFS, pic −3,0 dBFS) ; voix **642 crédits** (Bob 543 + Coco 99, comme annoncé ; Bob accéléré de 2,8 %). Textes : `videos/15_premier_janvier/publication.txt`. Page `moteur_web/janvier.html`, plans `pj_shots.js`. Story `stories/2026-12-31.mp4` envoyée vers 9 h 20 (13 s, sondage : « Le jour de l'An a toujours été le 1er janvier ? » vrai / faux). Crédits restants : 87 999. **Pas encore en ligne le 01/01 à 9 h 10** (à confirmer par Taddeo) |
+| jeu. 31/12 | **Pourquoi l'année commence le 1er janvier ?** (énigme n°15), validé par Taddeo le 30/12 au soir | place de Paris au matin du 1er janvier, grande roue des 12 mois, salle du roi ado, temple de Janus (`pj_world.js`) | **livrée** le 31/12 vers 17 h 25 (64,6 s, −14,0 LUFS, pic −3,0 dBFS) ; voix **642 crédits** (Bob 543 + Coco 99, comme annoncé ; Bob accéléré de 2,8 %). Textes : `videos/15_premier_janvier/publication.txt`. Page `moteur_web/janvier.html`, plans `pj_shots.js`. Story `stories/2026-12-31.mp4` envoyée vers 9 h 20 (13 s, sondage : « Le jour de l'An a toujours été le 1er janvier ? » vrai / faux). Crédits restants : 87 999. **publiée le 01/01 à 20 h 52** |
 | ven. 01/01 | — (proposé à Taddeo : publier aujourd'hui « 1er janvier », déjà livrée) | | débrief seul (fait) ; rien à produire le soir. Si Taddeo publie : la story du 31/12 (« CE SOIR · 19H », sans date) peut resservir |
-| sam. 02/01 | Les pirates enterraient-ils vraiment leurs trésors ? (à confirmer par Taddeo) | île au trésor | proposé ; faits déjà vérifiés dans `livre/liste_tome1.md` |
+| sam. 02/01 | **Les pirates enterraient-ils vraiment leurs trésors ?** (énigme n°16 ; proposé le 31/12, pas encore confirmé par Taddeo) | île au trésor : lagon, rocher-crâne, croix rouge (`tr_world.js`) | script et faits : `videos/16_tresors/script.txt`, textes de la voix : `voix_prompts.txt`. Voix estimée : **980 crédits** (Bob 837 + Coco 143 ; plafond du soir 1 000). Story `stories/2027-01-02.mp4` envoyée (sondage : « enterrer ou dépenser ? »). **À produire à 17 h 30**, sauf avis contraire de Taddeo |
+| dim. 03/01 | — | | débrief seul |
+| lun. 04/01 | à choisir (proposition : Pourquoi les marins mangeaient des citrons ?) | à définir | proposé ; faits à relire dans `livre/liste_tome1.md` |

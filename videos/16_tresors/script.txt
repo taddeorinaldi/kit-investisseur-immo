@@ -1,0 +1,39 @@
+« Les pirates enterraient-ils vraiment leurs trésors ? » — Énigme pirate n°16 (sam. 02/01).
+Décor : une ÎLE AU TRÉSOR de carte postale (lagon turquoise, rocher en forme de crâne avec une cascade dans l'œil, jungle, palmiers, grande croix rouge dans le sable). Nouveau décor : `moteur_web/tr_world.js`. Préfixe des fichiers : tr_.
+Autres lieux : pont du Joli Rouge (partage), îlot minuscule (Coco abandonné), port bloqué par Barbe Noire, taverne (verdict), bureau de l'écrivain.
+Voix : Bob = Capitaine Bob (uiqgyPTTbqMIzt4t34Uc), Coco = Jojo (Y5gRXpOutKnKQg3SmkiA), eleven_v4, 1 prise chacun.
+Coût estimé le 02/01 au matin (estimate_only, 0 crédit dépensé) : Bob 836,5 + Coco 143,0 = 980 crédits (plafond du soir : 1 000).
+ATTENTION : ElevenLabs a doublé le prix au caractère (même réplique de Coco : 99 crédits le 30/12, 198 le 02/01). Le script a donc été resserré (993 caractères au lieu de 1 301).
+Durée estimée : ~61–62 s SANS accélérer Bob (à recaler sur la vraie voix ; il faut 61 s au minimum : élargir les silences si besoin).
+
+FAITS VÉRIFIÉS (02/01)
+- Un seul pirate est connu pour avoir enterré de l'or : William Kidd, à Gardiners Island, près de New York, en 1699 (Wikipédia « Buried treasure » et « Gardiners Island » ; History.com). Dire « un seul connu », pas « un seul ».
+- Ce butin a été récupéré presque aussitôt (inventaire du gouverneur Bellomont daté du 25 juillet 1699) et a servi de preuve contre lui à son procès (Wikipédia ; BU Sequitur ; History.com). Ne pas parler de sa pendaison (thème sensible).
+- Le butin était partagé entre les membres de l'équipage (History.com ; Rediker). Les articles de Bartholomew Roberts punissaient celui qui volait la compagnie : abandonné sur une île (Johnson, 1724).
+- Le butin était surtout pratique : vivres, tissus, sucre, cordages, voiles, médicaments ; l'or et l'argent étaient les plus recherchés, mais rares (World History Encyclopedia ; National Geographic).
+- Barbe Noire bloque le port de Charleston en 1718 et réclame un coffre de médicaments contre ses otages (Royal Museums Greenwich ; NCpedia ; qaronline.org). Ne pas dire pourquoi (c'est une supposition), ni combien de jours (les sources divergent).
+- Aucune vraie carte au trésor de pirate n'est connue ; la carte avec une croix vient du roman « L'Île au trésor » de Stevenson, 1883 (Wikipédia « Treasure map » ; Bancroft Library).
+- La toute première carte, dessinée à l'été 1881, s'est perdue en route vers l'éditeur et n'a jamais été retrouvée ; celle du livre est une deuxième version (Google Arts & Culture ; Big Think). Ne pas dire qui l'a dessinée : Stevenson et son beau-fils la revendiquent tous les deux.
+
+SCRIPT (B = Bob, C = Coco) — minutage estimé
+0,1  B  Ton trésor de pirate ? Des médicaments !                [gros plan Bob + coffre ; à 0,7 s le couvercle saute : POP, des fioles jaillissent, un bouchon sur le nez de Bob ; titre « LES PIRATES ENTERRAIENT LEURS TRÉSORS ? »]
+2,5  B  Le butin ? Partagé tout de suite, entre tous !           [WHOOSH, nouveau décor : le pont, des piles de pièces qui claquent devant chaque matelot]
+5,6  B  Tu cachais une pièce ? Abandonné… sur une île !          [Coco glisse une pièce sous son aile → POUF, seul sur un îlot minuscule]
+9,1  C  Croâ ! C'était pour rire !                               [Coco sur son îlot, un crabe le regarde]
+11,0 B  Et l'or, c'était rare ! On volait surtout des voiles, de la corde, du sucre !   [3 objets qui tombent l'un après l'autre : voile sur Bob, corde, sac de sucre qui éclate sur Coco]
+15,9 B  Barbe Noire bloque un port entier ! Sa rançon ? Un coffre… de médicaments !    [port bloqué, Barbe Noire ouvre le coffre : rappel de l'accroche]
+21,0 C  Croâ ! Alors personne n'a rien enterré ?                 [Coco, pelle sous l'aile, à côté de 12 trous]
+23,5 B  Si ! Un seul connu : le capitaine Kidd, près de New York !    [Kidd creuse la nuit, lanterne]
+27,6 B  Mais son or est vite déterré… comme preuve contre lui !  [pelle, coffre qui ressort, tampon PREUVE]
+31,4 C  Croâ ! Quel maladroit !                                  [Coco rit et tombe dans un de ses trous]
+33,0 B  Mon verdict ? L'or d'un pirate ne dormait pas… il filait à la taverne !   [taverne, chopes, tampon VERDICT]
+38,0 B  Mais le plus fou : la carte avec une croix rouge… vient d'un roman !      [SURPRISE : la grande carte se plie et devient un livre]
+43,2 C  Croâ ! Et ma carte, alors ?                              [Coco tient sa carte, l'encre coule]
+45,1 B  « L'Île au trésor » ! Et sa première carte… a été perdue. Jamais retrouvée !   [une enveloppe s'envole, cadre vide « ? »]
+50,6 B  Et toi, ton trésor : enterré, ou dépensé ? Réponds en un mot !    [deux panneaux ENTERRÉ / DÉPENSÉ]
+55,0 B  Envoie ça au pote qui claque toute sa paie !             [bourse vide, une mite s'envole]
+57,8 B  Abonne-toi, moussaillon, la prochaine énigme arrive !    [Coco a creusé trop profond : geyser ; fin ~61–62 s]
+
+Leçons appliquées (« 1er janvier », 01/01) : accroche concrète (un objet surgit et on le voit) au lieu d'une idée abstraite (« Reviens à Pâques ! ») ;
+entre 10 et 20 s, des objets qui tombent et un personnage, pas un raisonnement ; l'accroche (médicaments) n'est expliquée qu'à ~19 s ;
+surprise après le verdict ; question en 1 mot avec deux choix ; une seule personne nommée par idée, aucune date dite.

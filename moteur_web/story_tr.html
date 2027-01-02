@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Story du 02/01 : teaser « Les pirates enterraient leurs trésors ? » (13 s, sans voix, 0 crédit). Pose la question, ne donne pas la réponse.
+window.EP = { total: 13, frame: t => storyFrame(t), scenes: [{ a: 0, cam: 'wide', title: '', sub: '' }], keys: [], poses: [[0, 'rest']], moods: [], hook: { lines: [], until: -1 }, end: { lines: [], from: 999 } };
+window.STORY_HOUR = window.STORY_HOUR || '19H';
+</script>
+<script src="ab_tools.js"></script>
+<script src="ab_crew.js"></script>
+<script src="sn_world.js"></script>
+<script src="lp_world.js"></script>
+<script src="rg_world.js"></script>
+<script src="oc_world.js"></script>
+<script src="cc_world.js"></script>
+<script src="br_world.js"></script>
+<script src="sa_world.js"></script>
+<script src="sa_shots.js"></script>
+<script src="bc_world.js"></script>
+<script src="bt_world.js"></script>
+<script src="tr_world.js"></script>
+<script>
+const sBob = (t, x, y, s, pose, mood, o = {}) => drawBobFigure(t, { x, y, s, pose, mood, m: 0, coco: false, flip: o.flip });
+const T1 = 3.2, T2 = 6.6, T3 = 9.4, CLANG = 0.55, OPEN = 1.35;
+const DIG = pz([[-60, 90], [60, 130]], [[130, 60], [150, 150]]);   // Bob tient la pelle
+function storyFrame(t) {
+  ctx.save();
+  if (t < T1) { // gros plan : la pelle cogne un coffre, il s'ouvre… et Bob n'en croit pas son œil
+    const [sx, sy] = abShake(t, CLANG, 22, 0.35); abCam(540, 1030, lerp(1.62, 1.36, easeOut(t / 0.6)) + 0.05 * clamp((t - OPEN) / 1.6, 0, 1), sx, sy); treasureIsle(t, { h0: 1190, skullX: 800 });
+    const open = easeOut((t - OPEN) / 0.22), dig = t < CLANG ? lerp(-190, 0, ease(t / CLANG)) : 0;
+    sandHeap(215, 1530, 0.9); sBob(t, 390, 1110, 0.92, t < OPEN ? DIG : UP, t < CLANG ? 'serious' : (t < OPEN ? 'curious' : 'shock'));
+    sandHole(700, 1520, 1.02); const jig = t > CLANG + 0.2 && t < OPEN ? Math.sin(t * 60) * 5 : 0; trChest(t, 700 + jig, 1450, 0.84, open, { glow: open * (0.85 + 0.15 * Math.sin(t * 9)) });
+    ctx.beginPath(); ctx.moveTo(440, 1535); ctx.quadraticCurveTo(700, 1610, 960, 1535); ctx.lineTo(960, 1680); ctx.lineTo(440, 1680); ctx.closePath(); ctx.fillStyle = '#ffe2a0'; ctx.fill(); ctx.beginPath(); ctx.moveTo(440, 1535); ctx.quadraticCurveTo(700, 1610, 960, 1535); ctx.strokeStyle = OUT; ctx.lineWidth = 6; ctx.stroke();
+    if (t < OPEN) shovel(528, 1180 + dig, -0.2, 0.62); sandSpray(t, CLANG, 640, 1470, 24, 0.9); if (t < 0.5) sandSpray(t, -0.12, 600, 1480, 16, 0.8);
+    drawCocoTalk(t, 845, 1085 - (t > OPEN ? 60 * Math.abs(Math.sin((t - OPEN) * 9)) * Math.exp(-(t - OPEN) * 1.5) : 0), 0.44, t > OPEN && t < OPEN + 0.5 ? 0.9 : 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (t > OPEN) stampText(t, OPEN + 0.3, 540, 1690, "C'EST QUOI, ÇA ?!", 720);
+  } else if (t < T2) { // la grande carte et sa croix rouge
+    const u = (t - T1) / (T2 - T1); abCam(540, 1010, lerp(1.0, 1.07, u)); treasureIsle(t, { h0: 1190, noSkull: true });
+    treasureMap(t, 540, 760, 1.16, { k: backOut(clamp((t - T1) / 0.4, 0, 1)), path: clamp((t - T1 - 0.4) / 1.3, 0, 1), cross: t > T1 + 1.75 ? (1 + 0.14 * Math.sin((t - T1) * 9)) * popScale(t, T1 + 1.75) * 1.25 : 0 });
+    sBob(t, 250, 1330, 0.6, t < T1 + 1.75 ? EXPLAIN : SHRUG, t < T1 + 1.75 ? 'curious' : 'mis'); drawCocoTalk(t, 830, 1380, 0.46, 0); qmarks(t, 830, 1180, 0.65);
+  } else if (t < T3) { // un pirate en ombre chinoise et SON coffre
+    const u = (t - T2) / (T3 - T2); abCam(540, lerp(1010, 1060, u), lerp(1.0, 1.14, u)); const g = ctx.createLinearGradient(0, 0, 0, 1400); g.addColorStop(0, '#3b1d5e'); g.addColorStop(0.6, '#c2413f'); g.addColorStop(1, '#ffb347'); ctx.fillStyle = g; ctx.fillRect(-400, -400, 1900, 1800);
+    circle(540, 880, 330, '#ffd76a'); ctx.fillStyle = '#3a1838'; ctx.fillRect(-400, 1290, 1900, 1200); for (let i = 0; i < 9; i++) line(-300 + i * 210, 1290, -460 + i * 250, 2100, '#2a1029', 8); line(-400, 1290, 1500, 1290, OUT, 8);
+    pirateShade(t, 540, 960, 1.12); const op = easeOut((u - 0.35) / 0.15); ctx.save(); trChest(t, 540, 1500, 1.02, op, { glow: op * (0.85 + 0.15 * Math.sin(t * 11)) }); ctx.restore();
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (u > 0.42) qmarks(t, 540, 1130, 1.0);
+  } else { abCam(540, 1060, 1.0 + 0.02 * (t - T3)); treasureIsle(t, { h0: 1230, skullX: 790 }); redCross(640, 1425, 0.95); sBob(t, 350, 1120, 0.85, SHRUG, 'curious'); sandHeap(930, 1560, 0.7); drawCocoTalk(t, 800, 1180, 0.5, 0); }
+  ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if ([T1, T2, T3].some(a => t >= a && t - a < 1 / 30)) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, 1080, 1920); }
+  boxCard([['LES PIRATES ENTERRAIENT', '#FFFFFF', 64], ['LEURS TRÉSORS ?', '#FFD93B', 92]], t, -99, T1 - 0.32, 'Énigme pirate n°16');
+  if (t >= T1 && t < T2) { caption('UNE CROIX = UN TRÉSOR…', '#FFFFFF', 540, 1680, 72, popScale(t, T1 + 0.4), 1); caption('VRAIMENT ?', '#FFD93B', 540, 1785, 96, popScale(t, T1 + 1.9), 1); }
+  if (t >= T2 && t < T3) { caption('ET DANS LE COFFRE', '#FFFFFF', 540, 250, 78, popScale(t, T2 + 0.3), 1); caption('DE BARBE NOIRE ?', '#FFD93B', 540, 350, 92, popScale(t, T2 + 0.55), 1); }
+  if (t >= T3) {
+    const k = backOut(clamp((t - T3) / 0.35, 0, 1)), pulse = 1 + 0.04 * Math.sin((t - T3) * 7);
+    ctx.save(); ctx.translate(540, 420); ctx.scale(k * pulse, k * pulse); ctx.rotate(-0.04);
+    rr(-470, -190, 940, 380, 40); fs('#d3202b', OUT, 12);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = '900 150px Pop'; ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.strokeText('CE SOIR', 0, -60); ctx.fillStyle = '#FFFFFF'; ctx.fillText('CE SOIR', 0, -60);
+    ctx.font = '900 130px Pop'; ctx.strokeText('· ' + window.STORY_HOUR + ' ·', 0, 95); ctx.fillStyle = '#FFD93B'; ctx.fillText('· ' + window.STORY_HOUR + ' ·', 0, 95);
+    ctx.restore();
+    caption('LES PIRATES ENTERRAIENT', '#FFFFFF', 540, 1560, 66, popScale(t, T3 + 0.5), 1);
+    caption('LEURS TRÉSORS ?', '#FFD93B', 540, 1660, 96, popScale(t, T3 + 0.6), 1);
+    caption('Énigme pirate n°16', '#FFD93B', 540, 1785, 56, popScale(t, T3 + 0.8), 1);
+  }
+}
+window.STORY_SFX = (function () {
+  const E = [], add = (k, t, g) => E.push([k, +t.toFixed(3), g]);
+  add('whoosh', 0, 0.16); add('scrape', 0.05, 0.14); add('clang', CLANG, 0.3); add('thudbig', CLANG, 0.22); add('knock', 0.9, 0.16); add('knock', 1.1, 0.16); add('pop', OPEN, 0.26); add('sparkle', OPEN + 0.05, 0.16); add('squawk', OPEN + 0.15, 0.14); add('boing', OPEN + 0.3, 0.14);
+  add('whoosh', T1, 0.15); add('flutter', T1 + 0.05, 0.14); for (let i = 0; i < 12; i++) add('tick', T1 + 0.45 + i * 0.105, 0.14); add('thudbig', T1 + 1.75, 0.26); add('pop', T1 + 1.9, 0.16); add('boing', T1 + 2.3, 0.12);
+  add('whoosh', T2, 0.15); add('ghost', T2 + 0.1, 0.08); add('poplow', T2 + 0.3, 0.14); add('poplow', T2 + 0.55, 0.14); add('knock', T2 + 0.95, 0.18); add('sparkle', T2 + 1.1, 0.16); add('thudbig', T2 + 1.1, 0.16);
+  add('whoosh', T3, 0.15); add('thudbig', T3 + 0.05, 0.3); add('ding', T3 + 0.5, 0.2); add('pop', T3 + 0.6, 0.14); add('gull', T3 + 1.4, 0.06); add('cheer', T3 + 0.2, 0.05);
+  return { total: 13, off: 0, events: E, music: { from: 0, to: 12.6, bpm: 112, gain: 0.09 } };
+})();
+</script>
+<script>window.EP.total = 13;</script>
+<script src="engine.js"></script>
+</body></html>
