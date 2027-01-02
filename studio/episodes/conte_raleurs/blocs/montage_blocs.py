@@ -34,7 +34,7 @@ def courts():
         i = 0
         while i < len(g):                                                      # jamais moins d'un quart de seconde à l'écran
             if (g[i + 1][1] if i + 1 < len(g) else M.FIN[c]) - g[i][1] < .36 * M.TEMPO and len(g) > 1:
-                V = [j for j in (i - 1, i) if 0 <= j < len(g) - 1 and g[j][0].strip("*#")[-1] not in ".!?…"]
+                V = [j for j in (i - 1, i) if 0 <= j < len(g) - 1 and g[j][0].strip("*#")[-1] not in ".!?…" and len(re.sub("[*#]", "", g[j][0] + g[j + 1][0])) < 19]
                 if V: j = min(V, key=lambda j: len(g[j][0] + g[j + 1][0])); g[j:j + 2] = [[g[j][0] + " " + g[j + 1][0], g[j][1], g[j + 1][2], ""]]; i = max(0, j - 1); continue
             i += 1
         for i, (w, a, b, k) in enumerate(g):
@@ -49,7 +49,7 @@ CAPS = courts()
 def habille(im, t):
     f = im.convert("RGBA")
     for a, b, x in CAPS:
-        if a <= t < b: R.draw_caption(f, x, t - a if a > 0 else 1, b - t, Y, 92)
+        if a <= t < b: R.draw_caption(f, x, t - a if a > 0 else 1, 9, Y, 92)        # pas de fondu de sortie : les mots s'enchaînent sec
     for a, b, x in M.JOURS:
         if a <= t < b: R.draw_caption(f, x, t - a, b - t, Y, 112)
     if t < 4: R.draw_caption(f, "LA VILLE DES RÂLEURS", 1, 4 - t, 120, 44)
