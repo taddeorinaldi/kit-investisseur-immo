@@ -74,16 +74,16 @@ def rms(f):
     return 20 * math.log10(math.sqrt((x ** 2).mean()))
 
 
-def son(out, audio, START, TEMPO, TOTAL, fx_, env, stems=None, fin=None):
+def son(out, audio, START, TEMPO, TOTAL, fx_, env, stems=None, fin=None, musique=None, vol=0.20):
     """Répliques au même niveau ; musique (enveloppe env = [(t, gain)]) et bruitages s'effacent sous la voix. stems = dossier : écrit aussi voix.wav et reste.wav (contrôle) ; fin = fin de la dernière parole, pour ne pas mesurer le gag muet qui suit."""
-    d = tempfile.mkdtemp(); fx, mu = os.path.join(d, "fx.wav"), os.path.join(d, "mu.wav"); ecrit(fx, fx_); m = MJ.make(TOTAL); m = m if m.ndim == 2 else np.repeat(m[:, None], 2, 1)
+    d = tempfile.mkdtemp(); fx, mu = os.path.join(d, "fx.wav"), os.path.join(d, "mu.wav"); ecrit(fx, fx_); m = (musique or MJ.make)(TOTAL); m = m if m.ndim == 2 else np.repeat(m[:, None], 2, 1)
     ecrit(mu, m * np.interp(np.arange(len(m)) / SR, *zip(*env))[:, None]); args, ch = ["ffmpeg", "-y", "-loglevel", "error"], []
     for n, (c, a) in enumerate(START.items()):
         f = os.path.join(audio, c + ".mp3"); args += ["-i", f]; ms = round(a * 1000)
         ch.append(f"[{n}:a]atempo={TEMPO},aresample={SR},aformat=channel_layouts=stereo,volume={-17 - rms(f):.2f}dB,adelay={ms}|{ms}[v{n}]")
     n = len(START); args += ["-i", mu, "-i", fx]; st = f"aresample={SR},aformat=channel_layouts=stereo"
     fc = ";".join(ch) + ";" + "".join(f"[v{i}]" for i in range(n)) + (f"amix=inputs={n}:normalize=0,acompressor=threshold=0.13:ratio=2.5:attack=5:release=90,apad,atrim=0:{TOTAL},asplit=3[vo][s1][s2]"
-        f";[{n}:a]{st},volume=0.20[mu];[mu][s1]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[md]"
+        f";[{n}:a]{st},volume={vol}[mu];[mu][s1]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[md]"
         f";[{n + 1}:a]{st},volume=0.42[fx];[fx][s2]sidechaincompress=threshold=0.022:ratio=9:attack=4:release=160[fd]")
     subprocess.run(args + ["-filter_complex", fc + ";[vo][md][fd]amix=inputs=3:normalize=0,volume=8.4dB,alimiter=limit=0.72:attack=3:release=60:level=0[a]", "-map", "[a]", "-ar", str(SR), out], check=True)
     if stems:

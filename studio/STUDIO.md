@@ -14,6 +14,14 @@ Tout est procédural (pycairo + numpy + PIL + ffmpeg) : **seules les voix coûte
 
 Rendu : `python3 <dossier>/film.py <sortie.mp4>` ; aperçu : `python3 film.py /tmp/x.mp4 t1,t2,...` (planche de contrôle).
 
+## RÈGLES DU 2 JANV. 2027 (créateur) — prioritaires sur tout le reste
+- **TOUTES les vidéos en personnages-blocs, comme Noa** (tête, torse, bras et jambes en blocs arrondis, grands yeux brillants, cheveux en mèches, tenue en relief). Jamais de logo ni de nom de jeu, ni de #roblox.
+  Moteur : `toon3d/blocs.js`, activé par `construit.py scene.js dossier --blocs` (même interface que `person()` : toutes les scènes existantes fonctionnent). `tenue(P, capuche|bretelles|veste|rayures|tablier|cravate)`, `epis(P, couleur)` pour le héros.
+- **Rythme** : créature géante ou gag physique dès l'image 0 ; un plan toutes les 1 à 1,5 s (référence Moussa City : 1,8 s) ; coups de zoom secs dans les plans longs ; voix à 1,24 ; sous-titres de 1 à 3 mots ; plein jour, couleurs vives ;
+  dernière phrase adressée au spectateur, en question ; 3 parties maximum par histoire, espacées de 1 à 2 jours.
+- **Musique très entraînante** : `musique_energie.py` (150 BPM, originale, 0 crédit). Pour Noa, le créateur veut la musique du début de la vidéo de Moussa City (≈ 92 BPM, mi mineur, accords dramatiques) : ne jamais l'extraire de la vidéo d'un autre, passer par le son officiel TikTok ou composer dans le même esprit.
+- Les vidéos de Noa sont faites dans une AUTRE conversation : ne pas y toucher, mais en tenir compte dans le planning (jamais deux vidéos le même soir).
+
 ## NOUVELLE FORMULE (créateur, 25 déc., après « Voler ») — prioritaire sur les règles plus anciennes
 - **Fini les pouvoirs, « Imagine que tu puisses… » et « Alors… tu le choisirais quand même ? »** (ne plus utiliser f12.mp3).
 - **Mini-séries absurdes de 3 ou 4 épisodes**, même genre et même rythme que « Voler » (episodes/imagine07_voler/voler.py) :
@@ -111,9 +119,9 @@ Budget : ≈ 300 crédits par vidéo (≈ 270 réels pour un « Imagine… » de
 | mer. 30 déc. | — (rien à produire). **Le créateur a choisi d'ALTERNER : un épisode du chat, puis un conte « Imagine un village où… »**. Conte choisi par lui : « La ville des râleurs » (`episodes/conte_raleurs/`) : voix faites (**321 crédits**, ne pas les refaire), scènes et montage écrits, brouillon envoyé au créateur, rendu 1080p lancé le 30 au matin (copie figée : chemin dans scratchpad/gel3.txt, images dans scratchpad/conte_1080, commande `rendu.sh python_bpy conte_1080 1080`, à relancer toutes les 2 h) | — | |
 | jeu. 31 déc. | **Pas visible sur le compte le 1er janv. à 7h50 : reproposée pour le 1er janv. à 19h, sans décaler le conte du 2.** « Mon chat est président » 2/4 : déjà **livrée** (v2 envoyée le 30, carton de fin « La suite très bientôt »), à poster 19h ou dès 18h (réveillon) : rappel seulement. Conte du 2 janv. déjà livré : ne refaire une scène que si le créateur le demande | teaser du 29 à renvoyer tel quel (« CE SOIR · 19H », 0 crédit) | |
 | ven. 1er janv. | posté par le créateur à 15h01 : vidéo style anime « Noa, celui qui n'a pas d'ombre » (68 s, faite ailleurs), départ record. Conseillé de garder le chat 2/4 pour le 4 janv. (3/4 le 8, 4/4 le 12) : attendre son choix | — | |
-| sam. 2 janv. | Conte n°1 en 3D « La ville des râleurs » (`episodes/conte_raleurs/`, 44,4 s, 321 crédits) : **LIVRÉ le 30 déc. au soir** en Blender, puis **REFAIT ET RELIVRÉ le même soir en dessin animé 3D (`toon/`) : c'est cette version qu'il faut poster**. Ne rien refaire sauf demande du créateur ; le 2 à 17h23, rappel seulement avec la légende « Une ville où il pleut sur toi dès que tu râles 🌧️😤 Et chez toi, il pleuvrait combien de jours par semaine ? #histoire #humour #3d #imagine #pourtoi » | teaser prêt : `episodes/story_0102_raleurs/` (10,3 s, 0 crédit), à envoyer à 10h41 ; sondage « Tu râles souvent ? » : « Jamais ! » / « Tout le temps » | |
-| dim. 3 janv. | (rien à poster) PRÉPARER le chat 3/4 avec `toon3d/` (≈ 10 min de rendu), ouverture « Imagine un pays où le président est un chat » | — | |
-| lun. 4 janv. | Mini-série A 3/4 : les chiens font la révolution | teaser | |
+| sam. 2 janv. | **Noa partie 2 « Mon ombre est un GÉANT » vers 18 h** (autre conversation) : rien d'autre ce soir-là. Conseillé, à confirmer par le créateur | plus de teaser des râleurs ce jour (il annonce « CE SOIR 19H ») | |
+| dim. 3 janv. | (proposé) « La ville des râleurs » **version blocs** (`conte_raleurs/blocs/`, 39 s, 0 crédit) à 19 h. Les versions Blender et dessin animé sont périmées | teaser à refaire en blocs | |
+| lun. 4 janv. | À décider : chat 2/4 jamais posté (ancien style) ; la suite du chat est à faire en blocs | | |
 | mer. 6 janv. | Conte n°2 (à préparer le 5) | teaser | |
 | ven. 8 janv. | Mini-série A 4/4 : le chat démissionne, fin complète (à préparer le 7) | teaser | |
 
