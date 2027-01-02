@@ -40,3 +40,6 @@ Croâ ! Et ma carte, alors ?
 
 Ordre des répliques (bob/coco) : bob, bob, bob, coco, bob, bob, coco, bob, bob, coco, bob, bob, coco, bob, bob, bob, bob
 À vérifier à l'écoute : « Kidd » (dit « Kid ») et la pause entre « médicaments ! » et « Le butin ».
+
+Prises du 02/01 : flow sLR8OfJRHh2ia1x8Zz7w ; Bob = nœud s901i14aQbDs8bHn1LOC (837 crédits, 52,1 s), Coco = nœud WWC6USyQM1utOhTIe5RT (143 crédits, 8,5 s).
+Minutage de Bob calculé gratuitement à partir des silences de la prise (voir moteur_web/tr_build.py) ; la transcription datée coûte maintenant ~10 crédits.

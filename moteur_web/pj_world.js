@@ -4,7 +4,7 @@ const PJ_MOIS = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT',
 const PJ_COL = ['#4f9fe0', '#6db7ea', '#7ccf6a', '#a6d94f', '#d6dc45', '#ffd23c', '#ffb52e', '#ff9130', '#f2703a', '#d9583c', '#a86bb8', '#5f7fd0'];
 const PJ_CONF = ['#ff3b4e', '#ffd93b', '#3ddc6e', '#36a9ff', '#ff7ad1', '#ffffff'];
 // ---------- maison à colombages ----------
-function timberHouse(x, base, w, h, col, i) {
+function timberHouse(x, base, w, h, col, i, snow = true) {
   ctx.save(); ctx.translate(x, base);
   rr(0, -h, w, h, 4); fs(col, OUT, 6);
   const B = '#6b4326', rows = Math.max(2, Math.round(h / 170)), rh = h / rows;
@@ -16,7 +16,7 @@ function timberHouse(x, base, w, h, col, i) {
     else { rr(x0 + w * 0.12, -112, w * 0.26, 112, 20); fs('#8a3b2a', OUT, 5); circle(x0 + w * 0.32, -52, 5, GOLD); }
   }
   poly([[-22, -h + 4], [w / 2, -h - 150], [w + 22, -h + 4]], ['#5b6f8a', '#7a4a3a', '#4f7a6a'][i % 3], OUT, 6);
-  ctx.beginPath(); ctx.moveTo(-26, -h + 8); ctx.lineTo(w / 2, -h - 158); ctx.lineTo(w + 26, -h + 8); ctx.quadraticCurveTo(w * 0.8, -h - 22, w * 0.72, -h - 34); ctx.quadraticCurveTo(w * 0.6, -h - 60, w / 2, -h - 92); ctx.quadraticCurveTo(w * 0.36, -h - 50, w * 0.26, -h - 36); ctx.quadraticCurveTo(w * 0.1, -h - 6, -26, -h + 8); ctx.closePath(); fs('#ffffff', OUT, 4);   // neige sur le toit
+  if (snow) { ctx.beginPath(); ctx.moveTo(-26, -h + 8); ctx.lineTo(w / 2, -h - 158); ctx.lineTo(w + 26, -h + 8); ctx.quadraticCurveTo(w * 0.8, -h - 22, w * 0.72, -h - 34); ctx.quadraticCurveTo(w * 0.6, -h - 60, w / 2, -h - 92); ctx.quadraticCurveTo(w * 0.36, -h - 50, w * 0.26, -h - 36); ctx.quadraticCurveTo(w * 0.1, -h - 6, -26, -h + 8); ctx.closePath(); fs('#ffffff', OUT, 4); } // neige sur le toit
   circle(w / 2, -h - 34 + 10, 18, '#dff3ff', OUT, 4);
   ctx.restore();
 }
